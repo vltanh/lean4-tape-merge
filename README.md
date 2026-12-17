@@ -1,6 +1,6 @@
 # When is tape merge optimal?
 
-[31/19 extension](hand31/proof31.pdf) · [Complete 31/19 proof](hand31/tape_merge_31_19.pdf) · [31/19 reading guide](hand31/README.md)
+[Complete proof through 31/19, 69 pages](short/tape_merge_short.pdf) · [Reading guide](short/README.md) · [Row references](short/references.txt) · [13-page extension](hand31/proof31.pdf)
 
 [Complete 13/8 manuscript](hand13/tape_merge_13_8.pdf) · [Guide to the cases](hand13/README.md) · [Ten-page 8/5 proof](manuscript/tape_merge.pdf) · [LaTeX source](manuscript/tape_merge.tex) · [Guide to the proof](manuscript/README.md)
 
@@ -14,7 +14,9 @@ $$M(m,n)=m+n-1 \qquad (1\le m\le n,\quad 19n\le31m).$$
 
 For $m\ge15$ the argument gives $19n\le31m+8$. The key identity $8\cdot31-19\cdot13=1$ limits the possible lengths of an instance beyond the earlier endpoint bounds. Just five uses of unavailable short suffixes survive the length and slack tests. Two cuts in row 3 cover all five.
 
-The [complete proof](hand31/tape_merge_31_19.pdf) includes the 13/8 argument and its printed deductions. Software helped find and check the cases. A reader can verify them on paper, with substantial casework. This argument is independent of the earlier 31/19 calculation below. See the [reading guide](hand31/README.md) for the page ranges, source, and optional checker.
+The [69-page proof](short/tape_merge_short.pdf) reduces the earlier 156-page appendix to 34 pages. A common interval bound proves 5,995 short claims. Four cuts handle many cases with a known comparison, and one answer can cover an entire rectangle of queries. The number of auxiliary deductions falls from 2,539 to 1,665. The [guide](short/README.md) explains the reductions and gives the optional check. The [earlier 190-page version](hand31/tape_merge_31_19.pdf) remains available.
+
+Computer searches helped discover the proof and software checked the finite deductions. The complete argument can be followed on paper, with substantial casework. Independent review remains open.
 
 ## A proof by cases through 13/8
 
