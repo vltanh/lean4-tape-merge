@@ -1,0 +1,484 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,top=1.04in,bottom=1in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,booktabs,xcolor,fancyhdr}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\definecolor{link}{HTML}{1C5267}
+\definecolor{grayblue}{HTML}{405967}
+\usepackage[pdftitle={One more key in the tape merge bound},colorlinks,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape One more key in the tape merge bound}
+\fancyhead[R]{\small\color{grayblue}Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pf}{\par\noindent\textit{Proof.}\enspace}
+\newcommand{\fin}{\unskip\nobreak\hfill\rule{5pt}{5pt}\par}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}[1]{[#1]}
+\newcommand{\secx}[2]{\pdfbookmark[1]{#1. #2}{sec#1}\noindent{\Large\bfseries #1\quad #2}\par\medskip}
+\newcommand{\ord}{\mathbin{/}}
+\newcommand{\sh}{\mathbin{*}}
+\newcommand{\Score}{\mathcal S}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{One more key}{sec1}
+\begin{center}
+{\fontsize{21}{25}\selectfont\bfseries One more key in the tape merge bound\par}
+\smallskip
+{\small A supplement to \emph{Optimality of tape merge through a length ratio of \(8/5\)}}
+\end{center}
+\noindent
+For two increasing lists of distinct keys let \(M(m,n)\) be the optimal worst-case number of deterministic comparisons. The companion paper, denoted by [A], proves \(M(m,n)=m+n-1\) for \(m\le n\) and \(5n\le8m+2\). We extend that interval by one key in a residue class.
+
+\begin{theorem}
+For all \(1\le m\le n\) with \(5n\le8m+3\) and \((m,n)\ne(9,15)\),
+\[
+                      M(m,n)=m+n-1.
+\]
+In particular this holds throughout \(m\le n\le31m/19\) for \(m\le26\), and throughout \(m\le n\le13m/8\) for \(m\le31\).
+\end{theorem}
+Indeed the extended pairs have \(m=5t-1,\ n=8t-1\). At \(t=1\) use [A, Section 4]. We make no assertion here for \(t=2\). For the first consequence, \(5n-8m\le3m/19\) gives at most 3 for \(m\le25\). At \(m=26\) use \(n\le42\). For the second, \(5n-8m\le m/8\). Neither includes \((9,15)\). The first pair in the \(31/19\) interval outside this theorem is \((27,44)\).
+
+\hd{The induction}
+As in [A], \(F\) means a free end and \(C\) means a privately prescribed \(B\) allowing one comparison of deficit. Here a deficit \(d\) promises \(m+n-1-d\) further comparisons, even in the presence of any public fact specified in a claim. A private prescription constrains only the adversary's intended word. Write \(X=5n-8m\). We prove these three statements in increasing total length.
+\[
+\begin{array}{c|c|c|c|c}
+\text{ends}&(m,n)&X& d &\text{range}\\\hline
+ FF &(5t-1,8t-1)&3&0&t\ge3\\
+ FC &(5t-1,8t+1)&13&1&t\ge2\\
+ CC &(5t-1,8t+3)&23&2&t\ge2
+\end{array}                                                        \tag{1}
+\]
+Reversal supplies \(CF\). A query on row 5 can lead from \(FF\) to \(CF\), and from \(FC\) to \(CC\). The reason the three lines fit together is that a shared cut after five and seven keys raises the remaining excess by ten.
+
+\hd{Conventions}
+A plain cut \(x/y\) removes \(x,y\) keys. A shared cut \(x*y\) uses pieces of lengths \(x,y\) and \(m-x,n-y+1\), identifying one privately prescribed \(B\). Write \(c=0,1\) respectively. A low cut answers \(A_i>B_j\) for \(i>x,\ j\le y-c\), a high cut \(A_i<B_j\) for \(i\le x,\ j>y\). By [A, Lemma 2] deficits \(h,k\) suffice for an answer if \(h+k\le d+c\), including when the answered comparison stays public inside a piece. A voluntary cut needs \(h+k\le d+c-1\).
+\newpage
+\secx{2}{All rows for the three families}
+\noindent
+Use the endpoint weights \(s_F=0\) and \(s_C=10\) of [A]. For a query on row \(i\) write \(k=m+1-i\), so \(i+k=5t\). We first consider \(i,k\ge2\). Recall the row proof of [A, Lemma 4]. At an end \(a\) and row \(i\), the two available quantities before small corrections are both
+\[
+             g_a(i)=\fl{(8i+s_a-1)/5}.
+\]
+The first is the available length for \(aB\) at \(i\), where \(B\) prescribes a \(B\) with zero deficit. The second is the available length for \(aC\) at \(i-1\), less one. Only the second decreases, by one at \(C2,C4\). The lower size requirements in that lemma hold, since \(n-m\ge6\).
+
+For ends \(a,b\) the two numerators sum to \(5n+3\). The remainders sum to 3 or 8. The latter requires two remainders of 4, exactly when \(5\mid i\) and \(5\mid k\). Unless this happens, and away from \(C2,C4\), the common quantities sum to \(n\) and the row is covered. In the divisible case the sum is \(n-1\). If both indices are at least 10, raise each second quantity by one. This uses exactly \(FC\) or \(CC\) of (1) at the smaller first lengths \(i-1,k-1\). All intermediate lengths follow from [A]. Each of the three sums in [A, (5)] now reaches \(n\).
+
+\hd{The remaining rows}
+Orient from the indicated end. First take row 1, then \(C2,C4\), then row 5 from either end. A subscript is the prefix deficit. The letter after the cut gives the new left symbol of the suffix. An inside reply fills the one uncovered column, with its deficit measured after the comparison. For now set aside \(t=2\).
+\[
+\begin{array}{c|cc|cl}
+ &\text{low}&\text{high}&j&\text{inside}\\\hline
+ F1&0/1_0\,F&1*1_0\,C&&\\
+ C1&0/2_1\,F&1*3_1\,C&3&{<}\ 1*3_1\,C\\
+ C2&1/4_1\,F&2*5_1\,C&5&{<}\ 3*6_1\,C\\
+ C4&3/7_1\,F&4*8_1\,C&8&{<}\ 5*9_1\,C\\
+ F5&4/7_0\,F&5*7_0\,C&&\\
+ C5&4*8_1\,C&5/8_0\,F&8&{>}\ 7*15_2\,B
+\end{array}                                                       \tag{2}
+\]
+All prefix bounds except \(7*15\) are from [A, Sections 3–6]. In the last line, the public fact \(A_5>B_8\) still permits 19 further comparisons in the prefix, by Section 4 below. The high cut there leaves an \(F\) end but saves a unit of deficit for the suffix, so prescribe that end as \(C\). This is the smaller \(CF\) or \(CC\) claim in (1).
+\newpage
+\secx{3}{Suffix bounds and the first two cases}
+\noindent
+The change in \(X\) on passing to the suffix is \(8x-5(y-c)\). In the order low, high, inside, the six lines of (2) give
+\[
+ (-5,8),\quad(-10,-2,-2),\quad(-12,-4,-1),\quad
+ (-11,-3,0),\quad(-3,10),\quad(-3,0,-14).
+\]
+For \(C1\) low we use the preceding line of (1) at the same \(m\). For \(C4\) inside and \(C5\) high we use (1) at \(m-5\), and for \(F5\) high we use the next line at \(m-5\). All other suffixes follow from [A, (2)]. For instance, the \(C5\) inside cut leaves \(BF\) with excess \(-1\) or \(BC\) with excess 9. For \(t\ge3\) every suffix has first length at least 7, and removing the prefix lowers the difference of the lengths by at most 7. Indeed \(t\ge3\) gives \(n-m\ge9\).
+
+\hd{First cases}
+There are two cases at \(t=2\). All rows not discussed below use the same proof. In particular, the inside cut on \(C2\) leaves \(6,12\) or \(6,14\) in [A]. For \(C4\) the low and high cuts leave first lengths 6 and 5, with ends \(Fb,Cb\), respectively. Neither is subject to a cap correction.
+
+\emph{At \(FC(9,17)\)}, read row 1 from \(C\) using \(0/1_0,1/1_0\). The suffixes are \(FF(9,16)\) and \(FF(8,16)\), each at deficit 1. On row 4 from \(C\), the missing column 8 is \(A_6:B_{10}\) in the original orientation. Answer \(>\) inside \(7*15\) at deficit 2 with free left end. This leaves an alternating \(2,3\). On the middle row, reading from \(F\), use \(4/9_1\) (line 25) and \(5*8_0\). The suffixes use \(FB(5,8)\) at zero deficit and \(CC(4,10)\) at deficit 2.
+
+\emph{At \(CC(9,19)\)}, the \(C1\) low cut now uses \(FC(9,17)\). On row 4 answer the missing comparison \(A_4>B_8\) inside \(8*18\) at deficit 3, leaving an alternating \(1,2\). On the middle row use \(4*10_2\) and its reflection, with \(5,10\) at deficit 1. For \(j=10\) answer \(A_5<B_{10}\) inside \(8*16\) at deficit 2. This is the reflected fact \(A_4>B_7\). The suffix is \(1,4\) at deficit 1. All additional bounds used in these two cases are given next. This finishes the induction subject to those local bounds.
+\newpage
+\secx{4}{Six short bounds}
+\noindent
+Write \(L(r,s)\) for the public information \(A_r>B_s\). All scores are further comparisons. The final column points to the deductions on the following pages.
+\[
+\begin{array}{c|c|c|r|r|r}
+(m,n)&\text{ends}&\text{information}&d&\text{score}&\text{line}\\\hline
+(7,15)& BB&L(5,8)&2&19&135\\
+(7,15)& FB&L(6,10)&2&19&132\\
+(8,18)& BB&L(4,8)&3&22&146\\
+(8,16)& BB&L(4,7)&2&21&144\\
+(8,16)& FF&\text{none}&1&22&143\\
+(5,10)& BB&\text{none}&1&13&49
+\end{array}
+\]
+
+\hd{Proof by cut pairs}
+Pass \(L(r,s)\) unchanged to the prefix if \(r\le x\) and \(s\le y\). If \(r>x\) and \(s>y-c\), pass \(L(r-x,s-y+c)\) to the suffix. If \(r>x\) and \(s\le y-c\), the cut itself gives the fact. The remaining possibility is excluded. A stronger fact \(L(r',s')\) with \(r'\le r,\ s'\ge s\) suffices. Private requirements may be strengthened and the two pieces may separately use reversal.
+
+Each entry \(x/y_h^{p,q}\) or \(x*y_h^{p,q}\) gives the prefix deficit \(h\) and two references for the children. A dot means an elementary bound listed below. A lone cut is voluntary and needs suffix deficit \(d+c-1-h\). Otherwise each pair in parentheses gives a low and a high cut, with suffix deficits \(d+c-h\). A pair with first coordinates \(x,u\) covers every row \(x<i\le u\), since the low column bound \(y-c\) reaches the high cut's second coordinate. Read the pairs in order, reflecting when both ends agree and there is no fact. All listed children have smaller total length.
+
+\hd{Elementary bounds}
+Use pure lists, alternation and [A, (2), Sections 4–5]. An alternating word may carry a public fact it satisfies nonadjacently. A marked bound in [A] can be used by reversal. The only extra calculation allowed at a dot is \(BF(3,11)\) at deficit 3. First establish \(BF(3,9)\) at deficit 2 by the pairs
+\[
+ (0/2_1,1/2_0),\quad (1/5_2,2/5_1),\quad (2/7_2,3/7_1).
+\]
+At \(3,11\) use \((0/2_1,1/2_0)\) and \((2/9_3,3/9_2)\) for rows 1 and 3. On row 2 use \(1/5_2\) (line 2 gives \(FF(2,6)\) at deficit 1) and \(2/7_2\), with gaps \(j=6,7\). At 6 answer \(>\) by line 31, at 7 answer \(<\) by the reflection of line 30. This bound is used only at strictly larger total lengths.
+\newpage
+\secx{5}{Reading the deductions}
+\noindent
+For example, take line 135. Its first pair is \(0/2_1,1/2_0\). The low answer leaves \(7,13\) with ends \(FB\) and fact \(L(5,6)\). Its deficit is 1 and it scores 18. The high answer puts the fact \(L(4,6)\) in the \(6,13\) suffix with deficit 2, scoring 16. The two totals are \(1+0+18=19\) and \(1+2+16=19\). In its fifth pair, \(4*12_3,5*11_2\), the fact crosses in the first cut and belongs to the prefix in the second.
+
+\hd{Source of the cuts}
+A computer search helped choose these short deductions. Their proof consists of the displayed cuts and score inequalities. It does not require a search, an external table of merging numbers or the computer-assisted argument through \(31/19\). This supplement improves the additive term at slope \(8/5\). The \(C4\) inside reply still removes five keys and eight keys without changing the endpoint. It cannot by itself sustain a larger slope.
+
+\hd{Guide to the elementary references}
+Here are the forms of [A] used at dots. For unmarked pieces at \(m\le n\), use the thresholds for \(X\) below, subject to the three corrections directly following them. With both ends prescribed require \(n\ge m+1\).
+\[
+\begin{array}{c|rrr}
+      & FF& FB\text{ or }BF& BB\\\hline
+ d=0&2&-1&-4\\
+ d=1&12&12&9\\
+ d=2&22&22&22
+\end{array}
+\]
+At \(BB\) omit \(5,7\) from the zero-deficit line. From the last line omit \(1,6\) and \(3,9\) in all columns. Requiring an additional private end can prove a free-end bound when the lengths allow it. Also use [A, Section 4] for \(1,n\), \(FF(2,4)\), \(FF(4,7)\), \(BB(3,7)\), \(FB(5,8)\) and \(BB(6,9)\). The short scores at \(2,9\), \(3,10\) and \(4,12\) have deficit 3.
+
+The marked bounds of [A, Section 5] use \(L(2,1)\) or \(L(2,2)\) after reflection. In particular \(BB(6,8)\) with \(L(2,1)\) has score 13. Giving up a fact is always allowed without changing a proved score. The column headed \(L\) gives just the ranks, with a dash when no comparison is given. Entries on each numbered line, including continuations, form one argument.
+
+\medskip
+\noindent [A] \emph{Optimality of tape merge through a length ratio of \(8/5\)}. Companion manuscript, 17 December 2026, Sections 2–6.
+
+\newpage
+\pdfbookmark[2]{Deductions 1 to 24}{cuts0}
+\noindent{\large\bfseries Local deductions \quad 1--24}\hfill{\small A single cut is voluntary.}
+\begin{center}
+\fontsize{9.6}{11.8}\selectfont\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.39}
+\begin{tabular}{@{}rrcccl@{}}\toprule
+No.& $m,n$&Ends&$L$&$d$& Cuts with child references\\\midrule
+1 & $1,5$ & $FF$ & $1,1$ & 2 & $0/1_{0}^{\cdot,\cdot}$\\
+2 & $2,6$ & $FF$ & --- & 1 & $(0/2_{1}^{\cdot,\cdot},\,1*2_{0}^{\cdot,\cdot})$\\
+3 & $3,5$ & $FF$ & $3,2$ & 0 & $(0/1_{0}^{\cdot,\cdot},\,1*1_{0}^{\cdot,\cdot})\qquad (1*4_{1}^{\cdot,\cdot},\,2*3_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2*5_{1}^{\cdot,\cdot},\,3/4_{0}^{\cdot,\cdot})$\\
+4 & $3,6$ & $FB$ & $3,3$ & 1 & $2*5_{1}^{\cdot,\cdot}$\\
+5 & $2,8$ & $BB$ & $1,2$ & 4 & $0/3_{2}^{\cdot,\cdot}$\\
+6 & $2,8$ & $BF$ & $1,3$ & 4 & $0/4_{3}^{\cdot,\cdot}$\\
+7 & $2,8$ & $BB$ & $2,6$ & 4 & $1/6_{3}^{\cdot,\cdot}$\\
+8 & $3,7$ & $FB$ & $3,2$ & 1 & $(0/2_{1}^{\cdot,\cdot},\,1/2_{0}^{\cdot,\cdot})\qquad (1/4_{1}^{\cdot,\cdot},\,2/3_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/6_{1}^{2,\cdot},\,3/5_{0}^{3,\cdot})$\\
+9 & $3,7$ & $FF$ & $3,3$ & 1 & $(0/2_{1}^{\cdot,\cdot},\,1/2_{0}^{\cdot,\cdot})\qquad (1/4_{1}^{\cdot,\cdot},\,2/3_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2*7_{2}^{\cdot,\cdot},\,3/6_{1}^{4,\cdot})$\\
+10 & $3,7$ & $BB$ & $2,1$ & 1 & $(0/2_{1}^{\cdot,\cdot},\,1/2_{0}^{\cdot,\cdot})\qquad (1/4_{1}^{\cdot,\cdot},\,2/3_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/5_{1}^{\cdot,\cdot},\,3/5_{0}^{\cdot,\cdot})$\\
+11 & $4,6$ & $FF$ & $3,2$ & 0 & $1*2_{0}^{\cdot,\cdot}$\\
+12 & $4,6$ & $FB$ & $4,2$ & 0 & $3*5_{0}^{\cdot,\cdot}$\\
+13 & $2,9$ & $FF$ & $2,5$ & 4 & $1*8_{4}^{\cdot,\cdot}$\\
+14 & $3,8$ & $BB$ & $2,3$ & 2 & $1*4_{1}^{\cdot,\cdot}$\\
+15 & $3,8$ & $BB$ & $3,6$ & 2 & $2*7_{2}^{\cdot,\cdot}$\\
+16 & $3,9$ & $FF$ & $2,5$ & 3 & $1/5_{2}^{\cdot,\cdot}$\\
+17 & $3,9$ & $FB$ & $3,3$ & 2 & $(0/2_{1}^{\cdot,10},\,1/2_{0}^{\cdot,\cdot})\qquad (1*5_{2}^{\cdot,\cdot},\,2/4_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/7_{2}^{\cdot,\cdot},\,3/7_{1}^{9,\cdot})$\\
+18 & $4,8$ & $FF$ & $3,3$ & 1 & $2/4_{0}^{\cdot,\cdot}$\\
+19 & $4,8$ & $BB$ & $4,6$ & 1 & $3*7_{1}^{\cdot,\cdot}$\\
+20 & $5,7$ & $FB$ & $3,2$ & 0 & $(0/1_{0}^{\cdot,\cdot},\,1*1_{0}^{\cdot,\cdot})\qquad (1*3_{1}^{\cdot,\cdot},\,2/2_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/4_{0}^{\cdot,\cdot},\,3*4_{0}^{\cdot,\cdot})\qquad (3/5_{0}^{3,\cdot},\,4*5_{0}^{\cdot,\cdot})$\\
+ & & & & & $(4/6_{0}^{11,\cdot},\,5/6_{0}^{\cdot,\cdot})$\\
+21 & $2,11$ & $BB$ & $2,6$ & 5 & $1*8_{4}^{\cdot,\cdot}$\\
+22 & $3,10$ & $BF$ & $2,4$ & 3 & $1/4_{1}^{\cdot,2}$\\
+23 & $3,10$ & $BF$ & $2,6$ & 4 & $1*8_{4}^{\cdot,\cdot}$\\
+24 & $3,10$ & $BB$ & $3,6$ & 3 & $2*9_{3}^{\cdot,\cdot}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\pdfbookmark[2]{Deductions 25 to 47}{cuts1}
+\noindent{\large\bfseries Local deductions \quad 25--47}\hfill{\small A single cut is voluntary.}
+\begin{center}
+\fontsize{9.6}{11.8}\selectfont\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.39}
+\begin{tabular}{@{}rrcccl@{}}\toprule
+No.& $m,n$&Ends&$L$&$d$& Cuts with child references\\\midrule
+25 & $4,9$ & $FF$ & --- & 1 & $(0/2_{1}^{\cdot,\cdot},\,1*1_{0}^{\cdot,17})\qquad (1/4_{1}^{\cdot,\cdot},\,2*3_{0}^{\cdot,\cdot})$\\
+26 & $4,9$ & $BB$ & $4,7$ & 2 & $3*8_{2}^{\cdot,\cdot}$\\
+27 & $5,8$ & $FF$ & $3,2$ & 0 & $(0/1_{0}^{\cdot,\cdot},\,1*1_{0}^{\cdot,\cdot})\qquad (1*4_{1}^{\cdot,\cdot},\,2*3_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2*5_{1}^{\cdot,\cdot},\,3*4_{0}^{\cdot,\cdot})\qquad (3*7_{1}^{8,\cdot},\,4*5_{0}^{\cdot,\cdot})$\\
+ & & & & & $(4*8_{1}^{\cdot,\cdot},\,5/7_{0}^{20,\cdot})$\\
+28 & $5,8$ & $FB$ & $4,5$ & 1 & $3*6_{1}^{\cdot,\cdot}$\\
+29 & $5,8$ & $BB$ & $2,2$ & 1 & $4*7_{1}^{\cdot,\cdot}$\\
+30 & $3,11$ & $FB$ & $2,5$ & 4 & $(0/4_{3}^{\cdot,10},\,1*4_{1}^{\cdot,5})\qquad (1/8_{4}^{\cdot,\cdot},\,2*8_{4}^{7,\cdot})$\\
+ & & & & & $(2/9_{4}^{13,\cdot},\,3/9_{3}^{16,\cdot})$\\
+31 & $3,11$ & $BF$ & $2,6$ & 4 & $(0/4_{3}^{\cdot,\cdot},\,1*4_{1}^{\cdot,6})\qquad (1/8_{4}^{\cdot,\cdot},\,2*8_{4}^{7,\cdot})$\\
+ & & & & & $(2*11_{5}^{21,\cdot},\,3/10_{4}^{23,\cdot})$\\
+32 & $4,10$ & $BB$ & $2,3$ & 2 & $1*4_{1}^{\cdot,\cdot}$\\
+33 & $4,10$ & $BF$ & $3,4$ & 2 & $1*4_{1}^{\cdot,\cdot}$\\
+34 & $4,10$ & $BB$ & $4,6$ & 2 & $3*7_{1}^{\cdot,\cdot}$\\
+35 & $5,9$ & $FB$ & $3,3$ & 1 & $2/4_{0}^{\cdot,\cdot}$\\
+36 & $5,9$ & $FF$ & $4,5$ & 1 & $3*7_{1}^{\cdot,\cdot}$\\
+37 & $5,9$ & $FB$ & $5,6$ & 1 & $4*8_{1}^{\cdot,\cdot}$\\
+38 & $5,9$ & $BB$ & $4,4$ & 1 & $3*7_{1}^{\cdot,\cdot}$\\
+39 & $6,8$ & $FB$ & $3,2$ & 0 & $5*7_{0}^{20,\cdot}$\\
+40 & $3,12$ & $BB$ & $3,6$ & 4 & $2*9_{3}^{\cdot,\cdot}$\\
+41 & $3,12$ & $BF$ & $3,8$ & 4 & $2*9_{3}^{\cdot,\cdot}$\\
+42 & $4,11$ & $FF$ & --- & 2 & $(0/1_{0}^{\cdot,\cdot},\,1*1_{0}^{\cdot,\cdot})\qquad (1/4_{1}^{\cdot,\cdot},\,2*3_{0}^{\cdot,\cdot})$\\
+43 & $4,11$ & $BB$ & $3,6$ & 3 & $2*9_{3}^{\cdot,\cdot}$\\
+44 & $4,11$ & $BB$ & $4,8$ & 3 & $3*10_{3}^{\cdot,\cdot}$\\
+45 & $5,10$ & $FB$ & $3,2$ & 1 & $(0/2_{1}^{\cdot,\cdot},\,1/2_{0}^{\cdot,\cdot})\qquad (1/4_{1}^{\cdot,\cdot},\,3*4_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/6_{1}^{2,\cdot},\,4/6_{0}^{11,\cdot})\qquad (4/8_{1}^{\cdot,\cdot},\,5/8_{0}^{27,\cdot})$\\
+46 & $5,10$ & $FF$ & $3,3$ & 1 & $(0/2_{1}^{\cdot,27},\,1/2_{0}^{\cdot,\cdot})\qquad (1/4_{1}^{\cdot,\cdot},\,2/3_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/6_{1}^{2,\cdot},\,3/6_{1}^{4,\cdot})\qquad (3*9_{2}^{17,\cdot},\,4/8_{1}^{18,\cdot})$\\
+ & & & & & $(4*10_{2}^{32,\cdot},\,5/9_{1}^{35,\cdot})$\\
+47 & $5,10$ & $FF$ & $4,4$ & 1 & $(0/1_{0}^{\cdot,38},\,1*1_{0}^{\cdot,33})\qquad (1*5_{2}^{\cdot,\cdot},\,3/4_{0}^{\cdot,2})$\\
+ & & & & & $(3*9_{2}^{17,\cdot},\,4/8_{1}^{19,\cdot})\qquad (4*10_{2}^{34,\cdot},\,5/9_{1}^{38,\cdot})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\pdfbookmark[2]{Deductions 48 to 67}{cuts2}
+\noindent{\large\bfseries Local deductions \quad 48--67}\hfill{\small A single cut is voluntary.}
+\begin{center}
+\fontsize{9.6}{11.8}\selectfont\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.39}
+\begin{tabular}{@{}rrcccl@{}}\toprule
+No.& $m,n$&Ends&$L$&$d$& Cuts with child references\\\midrule
+48 & $5,10$ & $FB$ & $5,6$ & 1 & $(0/1_{0}^{\cdot,37},\,1*1_{0}^{\cdot,34})\qquad (1/4_{1}^{\cdot,12},\,2/4_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/6_{1}^{2,\cdot},\,4/6_{0}^{\cdot,\cdot})\qquad (4/9_{1}^{25,\cdot},\,5/9_{1}^{37,\cdot})$\\
+49 & $5,10$ & $BB$ & --- & 1 & $(0/2_{1}^{\cdot,\cdot},\,1/2_{0}^{\cdot,\cdot})\qquad (1/4_{1}^{\cdot,\cdot},\,3*4_{0}^{\cdot,\cdot})$\\
+50 & $5,10$ & $BF$ & $2,2$ & 1 & $(0/2_{1}^{\cdot,\cdot},\,1/2_{0}^{\cdot,\cdot})\qquad (1*5_{2}^{\cdot,\cdot},\,2*4_{1}^{\cdot,\cdot})$\\
+ & & & & & $(2*7_{2}^{\cdot,\cdot},\,3*6_{1}^{\cdot,\cdot})\qquad (3/7_{1}^{\cdot,\cdot},\,4*7_{1}^{\cdot,\cdot})$\\
+ & & & & & $(4*10_{2}^{32,\cdot},\,5/9_{1}^{\cdot,\cdot})$\\
+51 & $6,9$ & $FF$ & $3,2$ & 0 & $(0/1_{0}^{\cdot,\cdot},\,1*1_{0}^{\cdot,\cdot})\qquad (1*4_{1}^{\cdot,\cdot},\,2/3_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/4_{0}^{\cdot,\cdot},\,3/4_{0}^{\cdot,\cdot})\qquad (3*7_{1}^{8,\cdot},\,5*6_{0}^{\cdot,\cdot})$\\
+ & & & & & $(5*9_{1}^{\cdot,\cdot},\,6/8_{0}^{39,\cdot})$\\
+52 & $4,12$ & $BF$ & $3,6$ & 3 & $(0/2_{1}^{\cdot,33},\,1/2_{0}^{\cdot,22})\qquad (1*8_{4}^{\cdot,\cdot},\,2/6_{2}^{\cdot,2})$\\
+ & & & & & $(2/9_{3}^{\cdot,\cdot},\,3*8_{2}^{15,\cdot})\qquad (3*12_{4}^{40,\cdot},\,4/11_{3}^{43,\cdot})$\\
+53 & $4,12$ & $BB$ & $4,7$ & 3 & $(0/2_{1}^{\cdot,34},\,1/2_{0}^{\cdot,24})\qquad (1/5_{2}^{\cdot,8},\,2/5_{1}^{\cdot,\cdot})$\\
+ & & & & & $(2/9_{3}^{\cdot,\cdot},\,3/9_{2}^{17,\cdot})\qquad (3/11_{3}^{\cdot,\cdot},\,4/11_{3}^{44,\cdot})$\\
+54 & $4,12$ & $BF$ & $4,8$ & 3 & $(0/2_{1}^{\cdot,34},\,1/2_{0}^{\cdot,24})\qquad (1*8_{4}^{\cdot,\cdot},\,3/7_{1}^{\cdot,1})$\\
+ & & & & & $(3/11_{3}^{\cdot,\cdot},\,4/11_{3}^{44,\cdot})$\\
+55 & $5,11$ & $FB$ & $4,6$ & 2 & $3*9_{2}^{17,\cdot}$\\
+56 & $5,11$ & $BF$ & $2,3$ & 2 & $1*4_{1}^{\cdot,\cdot}$\\
+57 & $5,11$ & $BB$ & $3,4$ & 2 & $2*5_{1}^{\cdot,\cdot}$\\
+58 & $5,11$ & $BF$ & $4,7$ & 2 & $3/7_{1}^{\cdot,\cdot}$\\
+59 & $5,11$ & $BB$ & $5,8$ & 2 & $4*10_{2}^{\cdot,\cdot}$\\
+60 & $6,10$ & $FF$ & $3,2$ & 0 & $(0/1_{0}^{\cdot,51},\,1*1_{0}^{\cdot,50})\qquad (1*4_{1}^{\cdot,\cdot},\,2*3_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2*5_{1}^{\cdot,\cdot},\,3*4_{0}^{\cdot,\cdot})\qquad (3*7_{1}^{8,\cdot},\,4/6_{0}^{11,\cdot})$\\
+ & & & & & $(4*8_{1}^{\cdot,\cdot},\,5*7_{0}^{20,\cdot})\qquad (5*10_{1}^{45,\cdot},\,6/9_{0}^{51,\cdot})$\\
+61 & $6,10$ & $FB$ & $3,3$ & 1 & $5*9_{1}^{35,\cdot}$\\
+62 & $6,10$ & $FB$ & $4,5$ & 1 & $3*7_{1}^{\cdot,\cdot}$\\
+63 & $6,10$ & $FB$ & $5,6$ & 1 & $5*9_{1}^{37,\cdot}$\\
+64 & $6,10$ & $BF$ & $2,2$ & 1 & $5*9_{1}^{\cdot,\cdot}$\\
+65 & $6,10$ & $BB$ & $4,3$ & 1 & $3*7_{1}^{\cdot,\cdot}$\\
+66 & $4,13$ & $BB$ & $2,4$ & 4 & $1/4_{1}^{\cdot,17}$\\
+67 & $4,13$ & $BB$ & $3,8$ & 4 & $2*9_{3}^{\cdot,\cdot}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\pdfbookmark[2]{Deductions 68 to 87}{cuts3}
+\noindent{\large\bfseries Local deductions \quad 68--87}\hfill{\small A single cut is voluntary.}
+\begin{center}
+\fontsize{9.6}{11.8}\selectfont\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.39}
+\begin{tabular}{@{}rrcccl@{}}\toprule
+No.& $m,n$&Ends&$L$&$d$& Cuts with child references\\\midrule
+68 & $5,12$ & $FB$ & $3,3$ & 2 & $(0/2_{1}^{\cdot,45},\,1/2_{0}^{\cdot,32})\qquad (1/4_{1}^{\cdot,\cdot},\,2/3_{0}^{\cdot,17})$\\
+ & & & & & $(2*9_{3}^{\cdot,\cdot},\,4/8_{1}^{18,\cdot})\qquad (4*11_{3}^{43,\cdot},\,5/10_{1}^{46,\cdot})$\\
+69 & $5,12$ & $FB$ & $5,8$ & 2 & $(0/2_{1}^{\cdot,48},\,1/2_{0}^{\cdot,34})\qquad (1*4_{1}^{\cdot,26},\,2*3_{0}^{\cdot,24})$\\
+ & & & & & $(2*9_{3}^{\cdot,\cdot},\,4/8_{1}^{\cdot,\cdot})\qquad (4/11_{2}^{42,\cdot},\,5/11_{2}^{59,\cdot})$\\
+70 & $5,12$ & $BF$ & $3,6$ & 3 & $4*11_{3}^{43,\cdot}$\\
+71 & $5,12$ & $BF$ & $4,6$ & 2 & $(0/2_{1}^{\cdot,47},\,1/2_{0}^{\cdot,33})\qquad (1*5_{2}^{\cdot,\cdot},\,2*3_{0}^{\cdot,22})$\\
+ & & & & & $(2*9_{3}^{\cdot,\cdot},\,4*8_{1}^{19,\cdot})\qquad (4*12_{3}^{53,\cdot},\,5/11_{2}^{58,\cdot})$\\
+72 & $5,12$ & $BF$ & $5,8$ & 2 & $(0/2_{1}^{\cdot,48},\,1/2_{0}^{\cdot,34})\qquad (1/4_{1}^{\cdot,19},\,2*3_{0}^{\cdot,24})$\\
+ & & & & & $(2*9_{3}^{\cdot,\cdot},\,4/8_{1}^{\cdot,\cdot})\qquad (4*12_{3}^{\cdot,\cdot},\,5/11_{2}^{59,\cdot})$\\
+73 & $5,12$ & $BB$ & $5,10$ & 3 & $4/10_{2}^{\cdot,\cdot}$\\
+74 & $6,11$ & $FF$ & $3,3$ & 1 & $2/4_{0}^{\cdot,\cdot}$\\
+75 & $6,11$ & $FF$ & $4,5$ & 1 & $3*7_{1}^{\cdot,\cdot}$\\
+76 & $6,11$ & $FB$ & $5,6$ & 1 & $5*10_{1}^{48,\cdot}$\\
+77 & $6,11$ & $BB$ & $2,2$ & 1 & $(0/2_{1}^{\cdot,\cdot},\,1/2_{0}^{\cdot,\cdot})\qquad (1/4_{1}^{\cdot,\cdot},\,2*4_{1}^{\cdot,\cdot})$\\
+ & & & & & $(2*7_{2}^{\cdot,\cdot},\,3/6_{1}^{\cdot,\cdot})\qquad (3/7_{1}^{\cdot,\cdot},\,4*7_{1}^{\cdot,\cdot})$\\
+ & & & & & $(4/8_{1}^{\cdot,\cdot},\,5*8_{1}^{29,\cdot})\qquad (5/10_{1}^{50,\cdot},\,6/10_{1}^{64,\cdot})$\\
+78 & $7,10$ & $FB$ & $3,1$ & 0 & $1*2_{0}^{\cdot,\cdot}$\\
+79 & $7,10$ & $FF$ & $3,2$ & 0 & $2*3_{0}^{\cdot,\cdot}$\\
+80 & $4,14$ & $BB$ & $4,8$ & 4 & $(0/2_{1}^{\cdot,53},\,1/2_{0}^{\cdot,40})\qquad (1*8_{4}^{\cdot,10},\,2/7_{2}^{\cdot,\cdot})$\\
+ & & & & & $(2/9_{3}^{\cdot,\cdot},\,3/9_{2}^{17,\cdot})\qquad (3/12_{4}^{41,\cdot},\,4/12_{3}^{54,\cdot})$\\
+81 & $5,13$ & $BF$ & $2,4$ & 3 & $1/4_{1}^{\cdot,25}$\\
+82 & $5,13$ & $BB$ & $3,6$ & 3 & $2*7_{2}^{\cdot,\cdot}$\\
+83 & $5,13$ & $BB$ & $4,7$ & 3 & $4*12_{3}^{53,\cdot}$\\
+84 & $5,13$ & $BF$ & $4,8$ & 3 & $3/9_{2}^{17,\cdot}$\\
+85 & $5,13$ & $BF$ & $5,10$ & 3 & $4*12_{3}^{\cdot,\cdot}$\\
+86 & $6,12$ & $FF$ & $3,3$ & 1 & $(0/2_{1}^{\cdot,60},\,1*2_{0}^{\cdot,56})\qquad (1*5_{2}^{\cdot,\cdot},\,2/4_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2*7_{2}^{\cdot,\cdot},\,3*6_{1}^{4,\cdot})\qquad (3*9_{2}^{17,\cdot},\,4/8_{1}^{18,\cdot})$\\
+ & & & & & $(4*10_{2}^{32,\cdot},\,5*9_{1}^{35,\cdot})\qquad (5*12_{2}^{68,\cdot},\,6/11_{1}^{74,\cdot})$\\
+87 & $6,12$ & $FF$ & $5,6$ & 1 & $(0/1_{0}^{\cdot,76},\,1*1_{0}^{\cdot,71})\qquad (1*4_{1}^{\cdot,38},\,2*3_{0}^{\cdot,33})$\\
+ & & & & & $(2*7_{2}^{\cdot,\cdot},\,4/6_{0}^{\cdot,2})\qquad (4*10_{2}^{\cdot,\cdot},\,5*9_{1}^{37,\cdot})$\\
+ & & & & & $(5*12_{2}^{69,\cdot},\,6/11_{1}^{76,\cdot})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\pdfbookmark[2]{Deductions 88 to 109}{cuts4}
+\noindent{\large\bfseries Local deductions \quad 88--109}\hfill{\small A single cut is voluntary.}
+\begin{center}
+\fontsize{9.6}{11.8}\selectfont\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.39}
+\begin{tabular}{@{}rrcccl@{}}\toprule
+No.& $m,n$&Ends&$L$&$d$& Cuts with child references\\\midrule
+88 & $6,12$ & $FB$ & $6,10$ & 2 & $5*11_{2}^{\cdot,\cdot}$\\
+89 & $6,12$ & $BB$ & $2,3$ & 2 & $1*4_{1}^{\cdot,\cdot}$\\
+90 & $6,12$ & $BB$ & $4,7$ & 2 & $3/7_{1}^{\cdot,\cdot}$\\
+91 & $6,12$ & $BB$ & $5,8$ & 2 & $5*11_{2}^{59,\cdot}$\\
+92 & $7,11$ & $FB$ & $3,2$ & 0 & $(0/1_{0}^{\cdot,78},\,1*1_{0}^{\cdot,77})\qquad (1*4_{1}^{\cdot,\cdot},\,2*3_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/4_{0}^{\cdot,\cdot},\,3*4_{0}^{\cdot,\cdot})\qquad (3*7_{1}^{8,\cdot},\,4*5_{0}^{\cdot,\cdot})$\\
+ & & & & & $(4*8_{1}^{\cdot,\cdot},\,5*7_{0}^{20,\cdot})\qquad (5*9_{1}^{\cdot,\cdot},\,6*8_{0}^{39,\cdot})$\\
+ & & & & & $(6/10_{0}^{60,\cdot},\,7/10_{0}^{79,\cdot})$\\
+93 & $7,11$ & $FB$ & $4,5$ & 1 & $6*10_{1}^{62,\cdot}$\\
+94 & $5,14$ & $BB$ & $4,9$ & 4 & $3/11_{3}^{\cdot,\cdot}$\\
+95 & $5,14$ & $BB$ & $5,8$ & 3 & $(0/2_{1}^{\cdot,69},\,1/2_{0}^{\cdot,53})\qquad (1/4_{1}^{\cdot,34},\,2*3_{0}^{\cdot,40})$\\
+ & & & & & $(2/9_{3}^{\cdot,\cdot},\,3/9_{2}^{17,\cdot})\qquad (3/11_{3}^{\cdot,\cdot},\,4/10_{2}^{\cdot,\cdot})$\\
+ & & & & & $(4/12_{3}^{\cdot,\cdot},\,5/12_{2}^{72,\cdot})$\\
+96 & $5,14$ & $BF$ & $5,10$ & 3 & $(0/2_{1}^{\cdot,72},\,1/2_{0}^{\cdot,54})\qquad (1/4_{1}^{\cdot,34},\,2*3_{0}^{\cdot,41})$\\
+ & & & & & $(2/9_{3}^{\cdot,\cdot},\,3/9_{2}^{17,\cdot})\qquad (3/11_{3}^{\cdot,\cdot},\,4/10_{2}^{\cdot,\cdot})$\\
+ & & & & & $(4*14_{4}^{80,\cdot},\,5/13_{3}^{85,\cdot})$\\
+97 & $6,13$ & $FB$ & $5,8$ & 2 & $5*12_{2}^{69,\cdot}$\\
+98 & $6,13$ & $FF$ & $6,10$ & 2 & $5*12_{2}^{\cdot,\cdot}$\\
+99 & $6,13$ & $BB$ & $2,3$ & 2 & $1*4_{1}^{\cdot,49}$\\
+100 & $6,13$ & $BF$ & $3,5$ & 2 & $1*4_{1}^{\cdot,50}$\\
+101 & $6,13$ & $BB$ & $4,6$ & 2 & $3*7_{1}^{\cdot,\cdot}$\\
+102 & $6,13$ & $BF$ & $4,7$ & 2 & $(0/2_{1}^{\cdot,75},\,1*2_{0}^{\cdot,70})\qquad (1/5_{2}^{\cdot,27},\,2/5_{1}^{\cdot,\cdot})$\\
+ & & & & & $(2*9_{3}^{\cdot,\cdot},\,3/7_{1}^{\cdot,\cdot})\qquad (3/9_{2}^{17,\cdot},\,4*9_{2}^{26,\cdot})$\\
+ & & & & & $(4*12_{3}^{53,\cdot},\,5/11_{2}^{58,\cdot})\qquad (5*13_{3}^{83,\cdot},\,6/12_{2}^{90,\cdot})$\\
+103 & $6,13$ & $BF$ & $5,8$ & 2 & $3*7_{1}^{\cdot,\cdot}$\\
+104 & $7,12$ & $FB$ & $3,2$ & 1 & $6/10_{0}^{60,\cdot}$\\
+105 & $7,12$ & $FF$ & $3,3$ & 1 & $2*5_{1}^{\cdot,\cdot}$\\
+106 & $7,12$ & $FF$ & $4,5$ & 1 & $3*7_{1}^{\cdot,\cdot}$\\
+107 & $7,12$ & $FB$ & $5,5$ & 1 & $4/7_{0}^{\cdot,\cdot}$\\
+108 & $7,12$ & $FF$ & $5,6$ & 1 & $6*11_{1}^{76,\cdot}$\\
+109 & $5,15$ & $FB$ & $3,6$ & 4 & $2*9_{3}^{\cdot,\cdot}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\pdfbookmark[2]{Deductions 110 to 121}{cuts5}
+\noindent{\large\bfseries Local deductions \quad 110--121}\hfill{\small A single cut is voluntary.}
+\begin{center}
+\fontsize{9.6}{11.8}\selectfont\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.39}
+\begin{tabular}{@{}rrcccl@{}}\toprule
+No.& $m,n$&Ends&$L$&$d$& Cuts with child references\\\midrule
+110 & $5,15$ & $BB$ & $4,8$ & 4 & $4*14_{4}^{80,\cdot}$\\
+111 & $6,14$ & $FF$ & $6,10$ & 2 & $(0/1_{0}^{\cdot,98},\,1*1_{0}^{\cdot,96})\qquad (1/4_{1}^{\cdot,48},\,2*3_{0}^{\cdot,54})$\\
+ & & & & & $(2/6_{1}^{2,19},\,3*5_{0}^{\cdot,24})\qquad (3*11_{3}^{\cdot,\cdot},\,5/10_{1}^{\cdot,\cdot})$\\
+ & & & & & $(5*14_{3}^{95,\cdot},\,6/13_{2}^{98,\cdot})$\\
+112 & $6,14$ & $BB$ & $4,8$ & 3 & $3/9_{2}^{17,\cdot}$\\
+113 & $6,14$ & $BF$ & $5,8$ & 2 & $(0/2_{1}^{\cdot,87},\,1*2_{0}^{\cdot,83})\qquad (1/4_{1}^{\cdot,47},\,2*3_{0}^{\cdot,52})$\\
+ & & & & & $(2*9_{3}^{\cdot,\cdot},\,4/8_{1}^{\cdot,2})\qquad (4*12_{3}^{\cdot,\cdot},\,5*11_{2}^{59,\cdot})$\\
+ & & & & & $(5*14_{3}^{95,\cdot},\,6/13_{2}^{103,\cdot})$\\
+114 & $6,14$ & $BF$ & $5,10$ & 3 & $4*12_{3}^{\cdot,\cdot}$\\
+115 & $7,13$ & $FB$ & $3,3$ & 1 & $(0/1_{0}^{\cdot,104},\,1*1_{0}^{\cdot,99})\qquad (1*5_{2}^{\cdot,\cdot},\,2*4_{1}^{\cdot,49})$\\
+ & & & & & $(2/6_{1}^{2,\cdot},\,3*6_{1}^{4,\cdot})\qquad (3*9_{2}^{17,\cdot},\,4/8_{1}^{18,\cdot})$\\
+ & & & & & $(4*10_{2}^{32,\cdot},\,5*9_{1}^{35,\cdot})\qquad (5/10_{1}^{46,\cdot},\,6*10_{1}^{61,\cdot})$\\
+ & & & & & $(6/12_{1}^{86,\cdot},\,7/12_{1}^{105,\cdot})$\\
+116 & $7,13$ & $FF$ & $4,5$ & 1 & $(0/1_{0}^{\cdot,106},\,1*1_{0}^{\cdot,100})\qquad (1/4_{1}^{\cdot,51},\,2/4_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/6_{1}^{2,\cdot},\,3/6_{1}^{\cdot,\cdot})\qquad (3*9_{2}^{17,\cdot},\,4*8_{1}^{19,\cdot})$\\
+ & & & & & $(4*10_{2}^{34,\cdot},\,5/9_{1}^{36,\cdot})\qquad (5*11_{2}^{55,\cdot},\,6*10_{1}^{62,\cdot})$\\
+ & & & & & $(6*13_{2}^{101,\cdot},\,7/12_{1}^{106,\cdot})$\\
+117 & $7,13$ & $FB$ & $5,6$ & 1 & $(0/1_{0}^{\cdot,107},\,1*1_{0}^{\cdot,101})\qquad (1*4_{1}^{\cdot,65},\,2*3_{0}^{\cdot,57})$\\
+ & & & & & $(2/6_{1}^{2,\cdot},\,4/6_{0}^{\cdot,\cdot})\qquad (4*10_{2}^{\cdot,\cdot},\,5*9_{1}^{37,\cdot})$\\
+ & & & & & $(5/10_{1}^{48,\cdot},\,6*10_{1}^{63,\cdot})\qquad (6/12_{1}^{87,\cdot},\,7/12_{1}^{108,\cdot})$\\
+118 & $7,13$ & $BB$ & $4,7$ & 2 & $6*12_{2}^{90,\cdot}$\\
+119 & $6,15$ & $BB$ & $4,7$ & 3 & $(0/2_{1}^{\cdot,101},\,1/2_{0}^{\cdot,82})\qquad (1/5_{2}^{\cdot,45},\,2/5_{1}^{\cdot,32})$\\
+ & & & & & $(2/9_{3}^{\cdot,\cdot},\,3/8_{2}^{\cdot,\cdot})\qquad (3/11_{3}^{\cdot,\cdot},\,5/11_{2}^{58,\cdot})$\\
+ & & & & & $(5/13_{3}^{83,\cdot},\,6/13_{2}^{102,\cdot})$\\
+120 & $6,15$ & $BF$ & $4,8$ & 3 & $(0/2_{1}^{\cdot,102},\,1/2_{0}^{\cdot,82})\qquad (1/5_{2}^{\cdot,46},\,2/5_{1}^{\cdot,32})$\\
+ & & & & & $(2/9_{3}^{\cdot,\cdot},\,3/8_{2}^{\cdot,\cdot})\qquad (3/11_{3}^{\cdot,\cdot},\,4/11_{3}^{44,\cdot})$\\
+ & & & & & $(4*14_{4}^{80,\cdot},\,5/13_{3}^{84,\cdot})\qquad (5*15_{4}^{110,\cdot},\,6/14_{3}^{112,\cdot})$\\
+121 & $6,15$ & $BB$ & $5,10$ & 3 & $(0/2_{1}^{\cdot,97},\,1*2_{0}^{\cdot,94})\qquad (1/4_{1}^{\cdot,55},\,2*3_{0}^{\cdot,67})$\\
+ & & & & & $(2*9_{3}^{\cdot,\cdot},\,3*8_{2}^{\cdot,14})\qquad (3/11_{3}^{\cdot,\cdot},\,4/10_{2}^{\cdot,\cdot})$\\
+ & & & & & $(4/12_{3}^{\cdot,\cdot},\,5*12_{3}^{73,\cdot})\qquad (5/14_{3}^{96,\cdot},\,6/14_{3}^{114,\cdot})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\pdfbookmark[2]{Deductions 122 to 137}{cuts6}
+\noindent{\large\bfseries Local deductions \quad 122--137}\hfill{\small A single cut is voluntary.}
+\begin{center}
+\fontsize{9.6}{11.8}\selectfont\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.39}
+\begin{tabular}{@{}rrcccl@{}}\toprule
+No.& $m,n$&Ends&$L$&$d$& Cuts with child references\\\midrule
+122 & $7,14$ & $FF$ & --- & 1 & $(0/1_{0}^{\cdot,\cdot},\,1*1_{0}^{\cdot,\cdot})\qquad (1/4_{1}^{\cdot,\cdot},\,2/4_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/6_{1}^{2,\cdot},\,4*6_{0}^{\cdot,17})$\\
+123 & $7,14$ & $FB$ & $6,9$ & 2 & $5*12_{2}^{\cdot,\cdot}$\\
+124 & $7,14$ & $FF$ & $6,10$ & 2 & $5*12_{2}^{\cdot,\cdot}$\\
+125 & $7,14$ & $BB$ & $3,5$ & 2 & $1*4_{1}^{\cdot,77}$\\
+126 & $7,14$ & $BF$ & $4,7$ & 2 & $3/7_{1}^{\cdot,\cdot}$\\
+127 & $7,14$ & $BF$ & $5,8$ & 2 & $4*10_{2}^{\cdot,\cdot}$\\
+128 & $8,13$ & $FB$ & $4,4$ & 1 & $3*5_{0}^{\cdot,\cdot}$\\
+129 & $8,13$ & $FF$ & $4,5$ & 1 & $3*7_{1}^{\cdot,\cdot}$\\
+130 & $6,16$ & $BB$ & --- & 3 & $(0/2_{1}^{\cdot,\cdot},\,1/2_{0}^{\cdot,95})\qquad (1*5_{2}^{\cdot,\cdot},\,2*3_{0}^{\cdot,80})$\\
+ & & & & & $(2*9_{3}^{\cdot,\cdot},\,3*7_{1}^{\cdot,\cdot})$\\
+131 & $6,16$ & $BF$ & $3,7$ & 4 & $2*9_{3}^{\cdot,\cdot}$\\
+132 & $7,15$ & $FB$ & $6,10$ & 2 & $(0/1_{0}^{\cdot,123},\,1*1_{0}^{\cdot,121})\qquad (1/4_{1}^{\cdot,76},\,2/4_{0}^{\cdot,55})$\\
+ & & & & & $(2*7_{2}^{\cdot,38},\,3*5_{0}^{\cdot,43})\qquad (3*11_{3}^{\cdot,\cdot},\,5/10_{1}^{\cdot,\cdot})$\\
+ & & & & & $(5/12_{2}^{\cdot,\cdot},\,6*12_{2}^{88,\cdot})\qquad (6/14_{2}^{111,\cdot},\,7/14_{2}^{124,\cdot})$\\
+133 & $7,15$ & $BF$ & $4,7$ & 2 & $(0/2_{1}^{\cdot,116},\,1/2_{0}^{\cdot,100})\qquad (1/5_{2}^{\cdot,60},\,2*5_{1}^{\cdot,56})$\\
+ & & & & & $(2*9_{3}^{\cdot,\cdot},\,3*8_{2}^{\cdot,\cdot})\qquad (3*10_{3}^{\cdot,\cdot},\,4*9_{2}^{26,\cdot})$\\
+ & & & & & $(4*12_{3}^{53,\cdot},\,5/11_{2}^{58,\cdot})\qquad (5*13_{3}^{83,\cdot},\,6*12_{2}^{90,\cdot})$\\
+ & & & & & $(6*15_{3}^{119,\cdot},\,7/14_{2}^{126,\cdot})$\\
+134 & $7,15$ & $BB$ & $4,8$ & 3 & $6*14_{3}^{112,\cdot}$\\
+135 & $7,15$ & $BB$ & $5,8$ & 2 & $(0/2_{1}^{\cdot,117},\,1/2_{0}^{\cdot,101})\qquad (1*4_{1}^{\cdot,90},\,2*3_{0}^{\cdot,82})$\\
+ & & & & & $(2*7_{2}^{\cdot,\cdot},\,3*6_{1}^{\cdot,32})\qquad (3/9_{2}^{17,\cdot},\,4/8_{1}^{\cdot,\cdot})$\\
+ & & & & & $(4*12_{3}^{\cdot,\cdot},\,5*11_{2}^{59,\cdot})\qquad (5/12_{2}^{72,\cdot},\,6*12_{2}^{91,\cdot})$\\
+ & & & & & $(6/14_{2}^{113,\cdot},\,7/14_{2}^{127,\cdot})$\\
+136 & $8,14$ & $FB$ & $4,5$ & 1 & $(0/1_{0}^{\cdot,128},\,1*1_{0}^{\cdot,125})\qquad (1/4_{1}^{\cdot,78},\,2*4_{1}^{\cdot,77})$\\
+ & & & & & $(2/6_{1}^{2,\cdot},\,3/6_{1}^{\cdot,\cdot})\qquad (3*9_{2}^{17,\cdot},\,5*8_{1}^{28,\cdot})$\\
+ & & & & & $(5*11_{2}^{55,\cdot},\,6*10_{1}^{62,\cdot})\qquad (6/11_{1}^{75,\cdot},\,7*11_{1}^{93,\cdot})$\\
+ & & & & & $(7/13_{1}^{116,\cdot},\,8/13_{1}^{129,\cdot})$\\
+137 & $6,17$ & $BB$ & $4,8$ & 4 & $(0/2_{1}^{\cdot,119},\,1/2_{0}^{\cdot,109})\qquad (1/5_{2}^{\cdot,68},\,2*5_{1}^{\cdot,66})$\\
+ & & & & & $(2/9_{3}^{\cdot,\cdot},\,3/9_{2}^{17,\cdot})\qquad (3/12_{4}^{41,\cdot},\,4/12_{3}^{54,\cdot})$\\
+ & & & & & $(4*14_{4}^{80,\cdot},\,5/13_{3}^{84,\cdot})\qquad (5/15_{4}^{110,\cdot},\,6/15_{3}^{120,\cdot})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\pdfbookmark[2]{Deductions 138 to 146}{cuts7}
+\noindent{\large\bfseries Local deductions \quad 138--146}\hfill{\small A single cut is voluntary.}
+\begin{center}
+\fontsize{9.6}{11.8}\selectfont\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.39}
+\begin{tabular}{@{}rrcccl@{}}\toprule
+No.& $m,n$&Ends&$L$&$d$& Cuts with child references\\\midrule
+138 & $7,16$ & $BF$ & --- & 2 & $(0/2_{1}^{\cdot,122},\,1/2_{0}^{\cdot,\cdot})\qquad (1*5_{2}^{\cdot,\cdot},\,2*3_{0}^{\cdot,95})$\\
+ & & & & & $(2*9_{3}^{\cdot,\cdot},\,4*8_{1}^{\cdot,17})\qquad (4*12_{3}^{\cdot,\cdot},\,5*10_{1}^{49,\cdot})$\\
+ & & & & & $(5/12_{2}^{\cdot,\cdot},\,6/12_{1}^{\cdot,\cdot})\qquad (6*16_{3}^{130,\cdot},\,7/15_{2}^{\cdot,\cdot})$\\
+139 & $7,16$ & $BF$ & $4,8$ & 3 & $3/9_{2}^{17,\cdot}$\\
+140 & $8,15$ & $BF$ & $4,7$ & 2 & $3*8_{2}^{\cdot,\cdot}$\\
+141 & $7,17$ & $BB$ & $3,7$ & 4 & $2*9_{3}^{\cdot,\cdot}$\\
+142 & $7,17$ & $BF$ & $4,8$ & 3 & $(0/2_{1}^{\cdot,133},\,1*2_{0}^{\cdot,131})\qquad (1/5_{2}^{\cdot,86},\,2*5_{1}^{\cdot,81})$\\
+ & & & & & $(2/9_{3}^{\cdot,\cdot},\,3/9_{2}^{17,\cdot})\qquad (3/11_{3}^{\cdot,\cdot},\,4*11_{3}^{44,\cdot})$\\
+ & & & & & $(4*14_{4}^{80,\cdot},\,5/13_{3}^{84,\cdot})\qquad (5*15_{4}^{110,\cdot},\,6*14_{3}^{112,\cdot})$\\
+ & & & & & $(6*17_{4}^{137,\cdot},\,7/16_{3}^{139,\cdot})$\\
+143 & $8,16$ & $FF$ & --- & 1 & $(0/1_{0}^{\cdot,\cdot},\,1*1_{0}^{\cdot,138})\qquad (1*4_{1}^{\cdot,\cdot},\,2*3_{0}^{\cdot,\cdot})$\\
+ & & & & & $(2/6_{1}^{2,\cdot},\,3*5_{0}^{\cdot,\cdot})\qquad (3*9_{2}^{17,\cdot},\,5*8_{0}^{\cdot,17})$\\
+144 & $8,16$ & $BB$ & $4,7$ & 2 & $(0/2_{1}^{\cdot,136},\,1/2_{0}^{\cdot,125})\qquad (1/5_{2}^{\cdot,92},\,2*5_{1}^{\cdot,89})$\\
+ & & & & & $(2*9_{3}^{\cdot,\cdot},\,3*8_{2}^{\cdot,\cdot})\qquad (3/9_{2}^{17,\cdot},\,4*9_{2}^{26,\cdot})$\\
+ & & & & & $(4*12_{3}^{53,\cdot},\,5/11_{2}^{58,\cdot})\qquad (5*13_{3}^{83,\cdot},\,6*12_{2}^{90,\cdot})$\\
+ & & & & & $(6/13_{2}^{102,\cdot},\,7*13_{2}^{118,\cdot})\qquad (7/15_{2}^{133,\cdot},\,8/15_{2}^{140,\cdot})$\\
+145 & $8,17$ & $BF$ & $4,8$ & 3 & $3*10_{3}^{\cdot,\cdot}$\\
+146 & $8,18$ & $BB$ & $4,8$ & 3 & $(0/2_{1}^{\cdot,144},\,1*2_{0}^{\cdot,141})\qquad (1/5_{2}^{\cdot,115},\,2/5_{1}^{\cdot,99})$\\
+ & & & & & $(2/9_{3}^{\cdot,\cdot},\,3/8_{2}^{\cdot,\cdot})\qquad (3/11_{3}^{\cdot,\cdot},\,4*11_{3}^{44,\cdot})$\\
+ & & & & & $(4*14_{4}^{80,\cdot},\,5/13_{3}^{84,\cdot})\qquad (5*15_{4}^{110,\cdot},\,6*14_{3}^{112,\cdot})$\\
+ & & & & & $(6/15_{3}^{120,\cdot},\,7*15_{3}^{134,\cdot})\qquad (7/17_{3}^{142,\cdot},\,8/17_{3}^{145,\cdot})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

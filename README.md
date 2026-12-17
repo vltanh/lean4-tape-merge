@@ -22,13 +22,21 @@ The bracket is 1 when its condition holds and 0 otherwise. The bound at $2m$ hol
 
 Computer experiments helped discover the weights and cuts. The manuscript proves every required small case directly. It can be read independently of all code, data and companion papers.
 
+## Extension by one key
+
+[One more key in the tape merge bound](manuscript/one_more_key.pdf) gives $5n\le8m+3$ with $(9,15)$ excluded. This covers the full $31/19$ interval through $m=26$. The first pair it misses in that interval is $(27,44)$. A search supplied the cuts for the six short bounds. The supplement prints all 146 deductions so that they can be checked from the manuscripts alone.
+
+## A smaller reduction through 13/8
+
+[The seven-page reduction](manuscript/reduction.pdf) uses 13 endpoint types. For any fixed types and first length in the initial range, at most one second length needs checking. Two adjacent roundings handle the interior rows. The implication from 898 short score bounds to the unrestricted ratio $13/8$ is proved by hand. The short bounds are still computer-assisted. [The recurrence and verification instructions](manuscript/README.md#additional-manuscripts) need no precomputed scores.
+
 ## Companion result beyond the golden ratio
 
 The [longer proof](derivation/proof.pdf) and its [finite deductions](derivation/cases.pdf) give the stronger, **computer-assisted** claim
 
 $$M(m,n)=m+n-1 \qquad (1\le m\le n\le 31m/19).$$
 
-The distinction matters because $8/5 < (1+\sqrt{5})/2 < 31/19$. Only the second argument crosses the golden ratio. It would rule out the deterministic asymptotic for the optimality threshold formulated on pp. 51:2–51:3 of [Li, Sun and Zhang](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51). The exact threshold remains undetermined here.
+The distinction matters because $8/5 < (1+\sqrt{5})/2 < 31/19$. The uniform results crossing the golden ratio still use computation for short merges. It would rule out the deterministic asymptotic for the optimality threshold formulated on pp. 51:2–51:3 of [Li, Sun and Zhang](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51). The exact threshold remains undetermined here.
 
 Part I gives the induction for first length at least 37 on pages 6–10. Part II records the finite base, including 1,247 exceptional rows and 3,105 auxiliary states. The [verification guide](derivation/README.md) describes the checks and the page index. To rerun the arithmetic checks for this companion only, use the following command from the repository root.
 

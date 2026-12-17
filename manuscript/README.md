@@ -27,3 +27,21 @@ xelatex -halt-on-error tape_merge.tex
 ~~~
 
 These commands produce the PDF. The mathematics requires no program or auxiliary file. The separate [31/19 proof](../derivation/README.md) uses computer assistance for its finite base.
+
+## Additional manuscripts
+
+[One more key in the tape merge bound](one_more_key.pdf) ([source](one_more_key.tex)) proves the additional endpoint $5n=8m+3$ except at $(9,15)$, which the supplement leaves out. The first three pages give the induction. Pages 4–5 give the six local statements and the rules for reading the deductions. Pages 6–13 print the local cuts and references. A search was used to find and check those cuts. A reader can verify them directly from the two manuscripts.
+
+[A finite reduction for tape merge beyond the golden ratio](reduction.pdf) ([source](reduction.tex)) proves the implication from 898 short bounds to the uniform ratio $13/8$. Section 2 states the hypotheses. The argument for larger lengths uses a single weight per end, two floor functions and 69 exceptional rows. The finite calculation remains computer-assisted. The supplement is needed only for the free lengths $(4,9)$ at deficit 1, which the finite check also proves.
+
+To check the 898 inputs without any data files, from this directory run
+
+~~~sh
+python3 short_bounds.py > bounds.txt
+g++ -std=c++17 -O3 -Wall -Wextra -pedantic short_bounds.cpp -o short_bounds
+./short_bounds < bounds.txt
+~~~
+
+Expected output is `898 bounds, 0 failures`. The Python program emits lengths, the left bit and mark ranks, the right bit and mark ranks, and the requested deficit. The C++ program derives sufficient deficits recursively from empty information or public answers, using only the splitting lemma and reversal. It includes tests for states in which all queries have already been settled. The verifier does not check the prose or the unbounded part of the induction. The paper is the definition of the premises.
+
+Typeset either additional manuscript with two runs of XeLaTeX as above.
