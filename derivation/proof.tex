@@ -1,0 +1,851 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=1.01in,bottom=.98in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,booktabs,xcolor,fancyhdr}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmonofont[Scale=0.89]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{132C40}
+\definecolor{teal}{HTML}{006C69}
+\definecolor{muted}{HTML}{476373}
+\definecolor{tint}{HTML}{ECF5F3}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,pdftitle={Tape merge through 31/19}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ALGORITHMS\quad / \quad MINIMUM-COMPARISON MERGING}
+\fancyhead[R]{\sffamily\small\color{muted}Research draft\quad 17 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Tape merge through 31/19 | A proof with explicit cases}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength\parindent{0pt}\setlength\parskip{5.2pt}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{3pt}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{teal}\large #1\quad}{\sffamily\bfseries\color{ink}\LARGE #2}\par\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\hi}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\ind}[1]{[#1]}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\EE}{\ast}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength\fboxsep{9pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\qed}{\hfill{\color{teal}\rule{5pt}{5pt}}}
+\begin{document}\color{ink}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\TT}[1]{\texttt{#1}}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont When tape merge is optimal\par}
+\vspace{5pt}
+{\large Part I. A two-cut argument through \(31/19\), with the finite cases written out\par}
+\vspace{8pt}
+Two increasing lists contain \(m\) and \(n\) distinct keys, all different across the lists as well. A deterministic algorithm may compare any two keys, in any adaptive order. Let \(M(m,n)\) be the least possible worst-case number of comparisons needed to return their merged order.
+
+\boxtext{\hi{Theorem.}\enspace For \(1\le m\le n\le 31m/19\),
+\[
+                    M(m,n)=m+n-1.
+\]
+In fact the conclusion holds through
+\(\fl{(31m+11)/19}-\ind{m\in\{7,9,12,15\}}+\ind{m\in\{2,18,21\}}\).}
+
+Comparing the two remaining heads until a list empties proves the upper bound. For the lower bound, we construct an adversary. The inequality is strictly beyond the golden ratio because
+\[
+  (31/19)^2-31/19-1=\frac{11}{361}>0.
+\]
+Thus if \(\alpha(m)\) is the largest \(n\ge m\) giving equality, then
+\(\liminf \alpha(m)/m\ge31/19\). This contradicts the deterministic asymptotic
+\(\alpha(m)=\varphi m+o(m)\) stated in [1]. We do not determine the exact threshold.
+
+\sub{The idea in one row}
+Think of the query \(A_i:B_j\) as a cell in row \(i\). Place a cut immediately after \(A_i\), with \(y\) keys from \(B\) on its left. This gives \(A_i<B_j\) for every \(j>y\). A second cut just before \(A_i\), with \(y'\) keys from \(B\) on its left and its last \(B\) shared, gives \(A_i>B_j\) for \(j<y'\). We need \(y'>y\). The challenge is to make both remaining merges hard enough after either answer.
+
+Sharing a key gives a unit of flexibility in the comparison count. We spend it on different sides of the two cuts. For every interior row of the original problem the resulting numerical test is simply
+\[
+    52-(-22)=74\ \ge\ 68.
+\]
+Section 5 derives the number 68. Section 6 extends the argument to every boundary row and every endpoint family for \(m\ge37\). Section 7 handles the finite base.
+
+\sub{Scope of the verification}
+The proof is by simultaneous induction. Part I gives the induction step and its numerical tables. Part II (\TT{cases.pdf}) gives the finite deductions, with child references and score sums. They can be checked on paper without a search or a program. The finite base is long and was generated and checked by computer. The result remains a computer-assisted research draft pending independent verification.
+
+\vfill
+{\small [1]\enspace Q. Li, X. Sun and J. Zhang, \href{https://doi.org/10.4230/LIPIcs.ISAAC.2016.51}{\emph{On the Optimality of Tape Merge of Two Lists with Similar Size}}, ISAAC 2016, pp. 51:2–51:3.}
+\newpage
+
+\pdfbookmark[1]{States and scores}{s1}\sect{1}{What the adversary must keep possible}
+A word with \(m\) letters \(A\) and \(n\) letters \(B\) specifies a merge, since the occurrences of each letter are in list order. The adversary maintains at least one \emph{intended} word. It may privately require a \(B\) at the first position, the last position, or both. The algorithm must still distinguish every word satisfying the public comparisons. It cannot rely on a private requirement.
+
+\sub{Two endpoint labels}
+Write \(a=(e,r,s)\) at the left and \(b=(g,t,f)\) at the right. The bits \(e,g\) specify the private requirements. Each label may also record one public fact. Its two ranks are positive when present, both zero when absent. The two possible facts, in original coordinates, are
+\[
+                     A_r>B_s,\qquad A_{m+1-t}<B_{n+1-f}.
+\]
+Reversing the order of all keys and numbering each list from the other end interchanges the labels. Put \(\rho=\ind{r>0}+\ind{t>0}\). We say the state has \emph{budget} \(d\) if the adversary can force at least
+\[
+                   m+n-1-d-\rho                                      \tag{1}
+\]
+further comparisons. More precisely, at every stage there must be an intended word satisfying the public answers and all private requirements. Until the score is reached, there must also be two distinct words satisfying the public answers alone. After reaching the score the adversary may commit to one intended word and answer from it. This convention lets us continue one child while the algorithm asks extra questions of the other. We may always increase \(d\). A negative \(d\) can be useful since recorded comparisons are already subtracted in (1).
+
+For a mixed word we use only states satisfying
+\[
+         m\ge r+t,\qquad n\ge\max(s+f,e+g,s+g,f+e).                  \tag{2}
+\]
+Indeed the numbers \(z_i\) of \(B\)'s preceding successive \(A_i\)'s are nondecreasing. They lie between \(e\) and \(n-g\), are at least \(s\) for \(i\ge r\), and at most \(n-f\) for \(i\le m+1-t\). The least permitted sequence satisfies all upper bounds by (2). With \(e=g=0\) the least and greatest sequences show that exactly the following public cells are settled, when the corresponding facts are present.
+\[
+        i\ge r,\ j\le s \qquad\text{or}\qquad i\le m+1-t,\ j>n-f. \tag{3}
+\]
+Queries in these rectangles may be discarded. A word of just one letter type has score zero, hence needs \(d\ge m+n-1\), no facts and compatible private requirements.
+
+\sub{Two useful shortcuts}
+\hi{Alternation.} With no facts, an alternating word proves \(d=0\) if \(n=m+1\), or if \(n=m\) and at most one endpoint requires \(B\). Choose its orientation accordingly. Every consecutive pair must be compared. Swapping an unqueried adjacent pair preserves all public answers and yields a different merge.
+
+\hi{Strengthening a child.} At the same lengths we may use a state with more private requirements and stronger public facts. For each required fact this means a present pair \(r'\le r,\ s'\ge s\) at that end. An empty end may gain a fact. If \(d'+\rho'\le d+\rho\), its score suffices. Every intended word remains permitted and every public ambiguity remains an ambiguity for the original child. Use this shortcut only after a strict induction step.
+\newpage
+
+\pdfbookmark[1]{Splitting a merge}{s2}\sect{2}{Cuts and the cost of a reply}
+At \(x,y,c\) split the word into sizes \((x,y)\) and \((u,v)=(m-x,n-y+c)\). For \(c=0\) concatenate two nonempty words. For \(c=1\) require both words mixed, privately reserve their adjoining ends for \(B\) and identify the two copies of \(B_y\). The cut gives
+\[
+ \begin{array}{rcl}
+   i\le x,\ j>y &\Longrightarrow& A_i<B_j,\\
+   i>x,\ j\le y-c &\Longrightarrow& A_i>B_j .
+ \end{array}                                                       \tag{4}
+\]
+Every other cross-list comparison belongs to exactly one child, even a comparison with \(B_y\). In the second child its ranks are \(i-x,j-y+c\).
+
+\sub{Why the scores add}
+Run the two child strategies independently. Their intended words glue to a permitted parent word. If one child still has two public completions, fix an intended word of the other child. At a shared cut delete the pivot from the fixed word and keep it in the varying word. Every fixed-side comparison involving the pivot remains true since it occupied the adjoining extreme of the fixed word. All crossing comparisons hold by (4). The two parent completions differ, so the algorithm cannot stop. This argument applies after any interleaving of the questions to the children.
+
+\sub{Passing an old fact to the children}
+Denote an unmarked label of bit \(e\) by \(\bar e=(e,0,0)\). The left label gives the left ends of the two children as follows. Apply the same table to the right label with \(u,v\) in place of \(x,y\), reading from the right and exchanging the children.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Condition & Prefix left & Suffix left & Facts lost\\\midrule
+Absent, or \(r\le x,\ s\le y\) & \(a\)& \(\bar c\)&0\\
+\(r>x,\ s\le y-c\)&\(\bar e\)&\(\bar c\)&1\\
+\(r>x,\ s>y-c\)&\(\bar e\)&\((c,r-x,s-y+c)\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining case \(r\le x,\ s>y\) contradicts (4). We always check that the children are permitted.
+
+\sub{The accounting identity}
+If \(p\) old facts disappear and the child budgets are \(h,k\), their scores sum to \(m+n+c-2-h-k-\rho+p\). A fresh crossing comparison adds one. A voluntary split made before seeing the next query earns nothing. Thus the two sufficient parent budgets are
+\[
+ \boxed{h+k-c-p\ \text{ for a crossing reply},\qquad
+        h+k+1-c-p\ \text{ for a voluntary split}.}                  \tag{5}
+\]
+We may also answer a fresh query and record it at an unused end with the same budget \(d\). The increase of \(\rho\) by one accounts for the comparison. If the query is inside a prefix and we immediately split with the new fact there and all old facts in the suffix, the sufficient budget is \(h+k+1-c\). Section 6.1 gives the labels in this case.
+\newpage
+
+\pdfbookmark[1]{Induction}{s3}\sect{3}{A simultaneous induction}
+The first three numerical columns specify the labels. The next four describe how to remove a mark. Write \(F=\bar0,\ B=\bar1\) when referring to labels.
+\begin{center}
+\begin{tabular}{crrr|rrrr|r}
+\toprule
+Label & \(e\)&\(r\)&\(s\)& \(x_a\)&\(q_a\)&\(t_a\)&\(h_a\)& \(R_a\)\\\midrule
+\(F\)&0&0&0&0&0&0&0&0\\
+\(B\)&1&0&0&0&0&1&0&0\\
+\(P\)&0&5&8&4&8&0&1&4\\
+\(Q\)&1&5&8&4&8&0&1&4\\
+\(R\)&0&5&6&4&6&0&0&2\\
+\(S\)&1&3&3&2&3&0&0&1\\
+\(T\)&0&5&4&4&4&1&\(-1\)&0\\
+\(U\)&0&3&1&2&1&1&\(-1\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(R_a=\max(0,q_a-x_a)\). Define
+\[
+ \mu_{ab}=\max(1,r_a+r_b),\qquad
+ \ell_{ab}=R_a+R_b+\ind{t_a=t_b=1\ \text{and}\ U\notin\{a,b\}} .
+\]
+The table \hi{Families} gives 71 triples \(abd\), usable in either orientation. The number after the triple is \(W_{ab,d}\). Put \(C_{ab,d}(m)=\fl{(31m+W_{ab,d})/19}\), replacing the value by \(v\) for each printed pair \(m/v\). The claim for a line is that budget \(d\) holds whenever
+\[
+              m\ge\mu_{ab},\qquad m+\ell_{ab}\le n\le C_{ab,d}(m).  \tag{6}
+\]
+For example \(W_{FF,0}=11,\ W_{FB,0}=-2,\ W_{FB,1}=52\). The \(\TT{FF0}\) line gives the theorem except for the extra points \((18,30),(21,35)\), which have their own lines in \hi{Auxiliary}.
+
+\sub{Order of proof}
+Prove (6) and all the individual states in \hi{Auxiliary} together, by increasing \(m+n\), then decreasing \(\rho\), then increasing \(d\). The family claims concern only listed budgets. A proper cut reduces the first parameter in each child. Retaining a new answer increases \(\rho\). We may invoke the same family at budget \(d-1\) if listed and applicable. These are strict induction steps, including when a child is strengthened as in Section 1. Indeed strengthening cannot decrease the number of facts, and at fixed fact count it cannot increase the budget used. If a voluntary split is available we can choose it before any query. Otherwise we answer the first publicly unsettled query. Its row may be oriented by reversal because both orientations of (6) are included.
+
+At the lowest lengths in (6), condition (2) follows by substitution from the eight lines above and persists as the lengths increase. The cell \((1,1)\) is publicly unsettled since \(r_a\ne1,\ n>s_b\). If all cells are public in an auxiliary claim, its required score must be at most zero.
+
+\sub{The small upward correction}
+Only \(\TT{FF0}\) at \(m=2\) raises a family above its linear bound. For \(n=4\) there are 15 words. By reversal the first query uses \(A_1\). The counts satisfying \(A_1<B_j\) are \(5,9,12,14\) for \(j=1,2,3,4\), respectively. One branch has at least nine words, requiring four more comparisons.
+\newpage
+
+\pdfbookmark[1]{Length reductions}{s4}\sect{4}{Reducing to a strip of lengths}
+First use \(d-1\) whenever available in (6). Otherwise, if either endpoint is marked, try the following voluntary reduction. For a marked \(a\), cut from that end at
+\[
+                 (x,y,c)=(x_a,q_a+t_a,t_a).
+\]
+The fact crosses the cut. The small piece has budget \(h_a+c\). For \(P,Q\) this is the \((4,8)\) case of \(FF1,BF1\), for \(R\) it is \(FF0\) at \((4,6)\), and for \(S,T,U\) use alternation. By (5) the cost is \(h_a\). An unmarked end stays as it is. Removing both marks when present leaves
+\[
+        M=m-x_a-x_b,\quad N=n-q_a-q_b,\quad l=\bar t_a,\quad u=\bar t_b.
+\]
+Here \(M\ge1\) since each marked rank \(r_a=x_a+1\). We have \(N-M\ge t_at_b\) by the definition of \(\ell\), with \(U\) contributing an extra unit. The opposite mark still fits because (6) gives \(m-x_a\ge r_b,\ n-q_a\ge s_b\) for each marked \(a\). Since every listed \(d\ge h_a+h_b\), we are done if \(N\le C_{lu,0}(M)\).
+
+\sub{Unmarked ends}
+Use alternation first. For \(n\ge m+2\) orient a fresh question so \(i\le\cl{m/2}\) and put \(k=m+1-i\). With \(a,b\in\{F,B\}\) let
+\[
+ H_a(i)=\min(C_{aF,0}(i),C_{aF,0}(i-1)),\qquad C_{aF,0}(0)=1.
+\]
+If \(n\le H_a(i)+H_b(k)\), choose \(y\in[i,H_a(i)]\) with \(n-y\in[k,H_b(k)]\). Such a choice exists since \(i+k=m+1\). Both plain cuts \(x=i-1,i\) with this \(y\) have budget zero on both sides, including a singleton if \(x=0\) or \(x=m\). Together they answer the row.
+
+The sole empty interval is \(H_B(2)=1\). By reversal suppose \(a=B,i=2\). The bound on \(n\) forces \(m\ge3\). For \(j\le2\) share at \((1,3,1)\) with budgets \(1,0\). For \(j>2\) use \((2,2,0)\) with budgets \(0,0\). The first prefix is \(BB1\) at \((1,3)\), the second alternates. Both suffixes fit since
+\[
+ n-2\le C_{bF,0}(m-2)-1\le C_{bB,0}(m-1).
+\]
+The last inequality follows from the four unmarked entries and their corrections. For \(m\ge20\) compare \(W_{bF,0}-50\) with \(W_{bB,0}\).
+
+\sub{What remains at \(m\ge37\)}
+Put \(E=19n-31m,\ W=W_{ab,d}\). The remaining queries satisfy \(J\le E\le W\), where we take the first applicable line
+\[
+ J=\begin{cases}
+ W_{ab,d-1}+1&\text{if that entry exists},\\
+ -80&\text{if both ends are unmarked},\\
+ W_{lu,0}+19(q_a+q_b)-31(x_a+x_b)+1&\text{otherwise}.
+ \end{cases}
+\]
+Indeed \(19(C_{aF,0}(s)-s)\ge12s-25\) for \(s\ge1\), so \(19H_a(i)\ge31i-56\). Failure of the two plain cuts gives \(19n>31m-81\). The other lines follow from the failed reductions since \(M\ge29\). All entries give \(J\ge-109\), hence \(n-m\ge18\).
+\newpage
+
+\pdfbookmark[1]{The two cuts}{s5}\sect{5}{Two cuts for every interior row}
+Orient the question so \(i\le\cl{m/2}\). Suppose \(i\ge19\). Then \(m\ge37\), and \(x=i\) and \(x=i-1\) both leave at least 18 keys from \(A\) on each side. Use shared cuts. The left mark, if present, stays in the prefix and the right one in the suffix. To see both the length and budget constraints, put
+\[
+                   z=19y-31x .
+\]
+The children's excesses are \(z\) and \(E+19-z\). At prefix budget \(h\), give the suffix \(d+1-h\), as allowed by (5). It suffices that \(L_h\le z\le U_h\), where
+\[
+\begin{aligned}
+ L_h&=\max\{19\ell_{aB}-216,\ W+19-W_{Bb,d+1-h}\},\\
+ U_h&=\min\{216+J+19-19\ell_{Bb},\ W_{aB,h}\}.
+\end{aligned}                                                       \tag{7}
+\]
+Indeed, for a child with \(s\ge18\) keys from \(A\) and excess \(D\), the difference in its lengths is \((D+12s)/19\). Thus \(216=12\cdot18\) enforces the two lower bounds in (6). Both \(B\)-lengths are at least 18, so any original endpoint ranks fit. The weights enforce the upper bounds, since corrections stop at 17.
+
+\boxtext{\hi{Rounding lemma.} If two prefix budgets \(p,q\) satisfy
+\[
+ U_p-L_p\ge18,\quad U_q-L_q\ge18,\quad U_q-L_p\ge68,
+\]
+then two cuts answer every column of row \(i\).}
+
+Choose the first cut at \(x=i\) and the second at \(x=i-1\), with
+\[
+   y=\cl{\frac{31i+L_p}{19}},\qquad y'=\fl{\frac{31(i-1)+U_q}{19}} .
+\]
+In each case rounding costs at most 18 in excess, so both cuts are allowed. Also
+\[
+ 19(y'-y)\ \ge\ U_q-L_p-31-2\cdot18\ \ge\ 1.
+\]
+Consequently \(y'\ge y+1\). The first cut settles \(j>y\) and the second settles \(j\le y'-1\). This proves the lemma. \qed
+
+\sub{The original problem}
+At \(FF0\) the intervals for \(h=0,1\) are \([-22,-2]\) and \([32,52]\). Both widths are 20 and \(52-(-22)=74\). Thus the explicit choices
+\[
+    y=\cl{\frac{31i-22}{19}},\qquad y'=\fl{\frac{31(i-1)+52}{19}}
+\]
+work simultaneously for all column positions and all residues of \(i\). More generally, the next page proves the lemma's three hypotheses for every family using just the endpoint weights. The tight case \(QQ2\) has intervals \([23,41]\) and \([77,95]\), both of width 18.
+\newpage
+
+\pdfbookmark[1]{Seven inequalities}{s5.1}\sect{5.1}{Seven inequalities for all endpoint pairs}
+Normalize the weights by setting \(k=d-h_a-h_b,\ \lambda_a=W_{aB,h_a}\) and
+\[
+ D_a(j)=W_{aB,h_a+j}-\lambda_a,\qquad Z=W_{ab,d}-\lambda_a-\lambda_b.
+\]
+In the order \(F,B,P,Q,R,S,T,U\), the eight \(\lambda\)'s are
+\((-2,-14,52,41,14,19,-24,-18)\). Reading the \(B\) lines of \hi{Families} gives \(D_a(0)=0,\ D_a(1)=54\) for all labels. The later entries are
+\[
+\begin{array}{c|rrrr}
+a & D_a(2)&D_a(3)&D_a(4)&D_a(5)\\\hline
+F&106&152&196&-\\
+B&106&154&198&244\\
+P,R,S,T&103&-&-&-\\
+Q,U&102&-&-&-
+\end{array}
+\]
+Choose \(p=h_a+v,\ q=h_a+w\) as below. A star means at least one end is marked. For \(k=1\) use the second choice if \(b\) is marked. For \(k\ge3\) both ends are unmarked, and \(k=5\) requires \(BB\).
+
+\begin{center}
+\begin{tabular}{clcrr}
+\toprule
+\(k\)&Range of \(Z\)&\((v,w)\)& Minimum width bound & Bound for \(U_q-L_p\)\\\midrule
+0&14 to 17&\((0,1)\)&18&72\\
+1&68&\((0,1)\) or \((1,2)\)&19&73\\
+2 unmarked&120&\((1,2)\)&21&73\\
+\(2^*\)&114 to 117&\((1,2)\)&20&72\\
+3&164 to 168&\((1,2)\)&19&71\\
+4&210 to 212&\((2,3)\)&27&73\\
+5&258&\((2,4)\)&27&119\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the ranges follow by subtracting the two \(\lambda\)'s in \hi{Families}. Temporarily omit the length constraints in (7). For \(j=v,w\) the width is \(D_a(j)+D_b(k+1-j)-Z-19\). The last column uses \(D_a(w)+D_b(k+1-v)-Z-19\). For example in the starred row at most one end is marked, so the two lower bounds are \(54+102-117-19=20\) and \(106+102-117-19=72\).
+
+\sub{The length constraints do not shorten these intervals}
+The lower endpoint less \(19\ell_{aB}\) is
+\(\lambda_a-19\ell_{aB}+Z+19-D_b(k+1-j)\ge-43-21=-64\).
+For the upper endpoint it suffices to show
+\(\lambda_a+D_a(w)-J+19\ell_{Bb}\le235\). If \(k\ge1\), the previous budget is listed. Substitution gives at most \(91+43=134\), since \(D_a(w)-Z_{\rm prev}-1\le91\) by the two tables and \(19\ell_{Bb}-\lambda_b\le43\).
+For \(k=0\) without marks the expression is at most \(52+80+19=151\). With marks put \(g_a=19q_a-31x_a\). The removal lines give \(\lambda_a-g_a\le25,\ 19\ell_{Bb}-g_b\le67\) and \(J\ge g_a+g_b-13\), so the bound is \(25+54+67+13=159\). Thus the three required inequalities hold in every case. \qed
+\newpage
+
+\pdfbookmark[1]{Boundary rows}{s6}
+\sect{6}{Extending the two cuts to the boundary}
+Suppose \(m\ge37\) and \(1\le i\le18\). Keep the choices \(p,q\) of Section 5.1. Write
+\[
+      L_h^*=W+19-W_{Bb,d+1-h},\qquad U_h^*=W_{aB,h}.
+\]
+When \(i>\mu_{aB}\), try the same shared cuts, with the exact prefix caps,
+\[
+ x=i,\quad y=\max\{i+\ell_{aB},\ \cl{(31i+L_p^*)/19}\},\qquad
+ x'=i-1,\quad Y=C_{aB,q}(i-1).
+\]
+The three tests are
+\[
+ y\le C_{aB,p}(i),\qquad Y\ge y+1,\qquad 19Y-31(i-1)\ge L_q^*.       \tag{8}
+\]
+Indeed \(x,x'\ge\mu_{aB}\) and both prefixes have the required lower lengths. The suffixes each have at least 19 keys from \(A\), so their upper bounds use uncorrected weights. Their lower lengths follow from the upper endpoints in (7), which Section 5.1 showed equal \(U_h^*\). The only upward correction is for \(FF0\), which is never a prefix here. Thus the endpoint marks stay on their own sides.
+
+\sub{Why most short rows need no new arithmetic}
+With uncorrected caps, Section 5 proves (8) before raising \(y\) to \(i+\ell_{aB}\). After raising it, the only additional condition is
+\[
+     19\ell_{aB}-12i\ \le\ \min(U_p^*,U_q^*-50).
+\]
+The 50 is \(31+19\), from asking that \(Y\ge i+\ell_{aB}+1\). The right side is at least \(\lambda_a\) by the increments in Section 5.1. At \(i=\mu_{aB}+1\) the left side for \(F,B,P,Q,R,S,T,U\) is respectively
+\[
+                 -24,\ -5,\ 4,\ 4,\ -34,\ -29,\ -53,\ -48 .
+\]
+Only \(B\) at \(i=2\) needs attention. It has left side \(-17\) by \(i=3\). We give a separate reply for \(B\) at 2 in every group.
+
+\sub{Corrections}
+Only \(FB,BB,SB\) have prefix corrections. Table A below gives all affected rows and the two largest lower endpoints needed in each group. To test a row, substitute those two bounds in (8). Every failure, every \(i\le\mu_{aB}\), and \(B\) at 2 have explicit moves in Table B. Use the explicit move whenever listed. For example for \(F,k=0,i=8\), (8) gives \(y=12,\ Y=13\) using \(C_{FB,1}(7)=13\), but \(19\cdot13-31\cdot7=30<32\). This is why a separate reply is needed even when there is room between the cuts.
+
+\boxtext{The large-size step now needs only the special replies of Table B. The \(m\le36\) claims and twelve individual small states used by these replies are proved in the same induction in Part II.}
+\newpage
+
+\pdfbookmark[1]{Reading a reply}{s61}
+\sect{6.1}{Reading a reply}
+\hi{A cut.} Write \(x.y.h\) for \(c=0\) and \(x*y.h\) for \(c=1\). The prefix has budget \(h\). If \(p_0\) old facts disappear, the other budget is \(d+c+p_0-h\) for a crossing reply. Subtract one more for a voluntary cut. Apply Section 2 at both ends. A trailing \(+\) followed by a cut means to split the remaining piece voluntarily from its left. A trailing \(\sim\) with a cut does this from the right, reversing the remainder first.
+
+\hi{A sign.} A bare \(>\) answers \(A_i>B_j\) and records \((e,i,j)\) on the vacant left at budget \(d\). A sign followed by a cut answers the query inside the prefix. In that case \(i\le x,\ j\le y\), the left is unmarked and the old right label fits the suffix. The suffix has labels \(\bar c,b\) and budget \(d+c-1-h\). The prefix has labels
+\[
+ \begin{array}{c|cc}
+   &\text{left}&\text{right}\\\hline
+   > &(e,i,j)&\bar c\\
+   < &\bar e &(c,x+1-i,y+1-j).
+ \end{array}
+\]
+The two indices in the last entry count from the right end of the prefix.
+
+\hi{A row.} Begin with the public cells \(j\le s_a\) if \(i\ge r_a\), otherwise with none. The low cut has \(x<i\) and extends coverage to \(j\le y-c\). The high cut has \(x\ge i\) and covers \(j>y_{\rm high}\). A dash omits an action. Subtracting the two limits in each row leaves at most one cell. When present the signed answer is for \(j=y_{\rm high}\). These are alternatives to answer the first query. A second cut within an action is always voluntary.
+
+\sub{Why the extra sign costs one}
+For example, if a fresh comparison inside a prefix creates a new fact and all old facts stay in the suffix, let \(k\) be the suffix budget. The two scores and the comparison add to
+\[
+   (x+y-2-h)+(m-x+n-y+c-1-k-\rho)+1
+   =m+n-2+c-h-k-\rho .
+\]
+Setting \(k=d+c-1-h\) gives exactly the parent target. A crossing comparison contributes one without leaving a new fact to subtract.
+
+\sub{Tracking the remaining state}
+Let the remaining state have lengths \(m-X,n-Y\), labels \(l,b\) and budget \(d'\). For each action in Table B the adjoining entry \(lg/A\) means
+\[
+ d'=d-h_a+g,\qquad A=19Y-31X,\qquad
+                 W_{ab,d}-W_{lb,d'}\le A .                         \tag{9}
+\]
+For a bare sign \(X=Y=0\). For a cut add \(x,y-c\) respectively to \(X,Y\). Equation (9) guarantees the upper bound since the new excess is \(E-A\). Section 6.2 treats the two ways an unlisted weight can arise. Table C displays the largest required difference and the smallest available \(A\) together for each group and \(lg\).
+
+\hi{Sizes.} For unmarked \(l\), the entries of Table B have \(X\le14,\ Y-X\le12\) and \(\ell_{lb}\le4\). For marked \(l\), \(X\le2,\ Y-X\le3,\ \ell_{lb}\le8\). Hence \(m-X\ge23\) and \(n-Y\ge m-X+\ell_{lb}\). The far mark fits throughout. The first piece of every split is checked by (6), alternation, a pure word, or Table D. Its references are included in Table B.
+\newpage
+
+\pdfbookmark[1]{Special replies}{s62}
+\sect{6.2}{The special replies}
+\sub{When a remaining weight is missing}
+Only groups \(F2,B2\) need this step. In the first case \(l=B\), \(b\) is marked and \(d'=h_b+3\). Reverse the remainder and cut voluntarily from the \(b\) end as follows.
+\[
+\begin{array}{c|rrrrrr}
+ b & P & Q & R & S & T & U\\\hline
+ \text{cut} & 3*9.2 & 7*15.1 & 3*7.1 & 1*4.1 & 3*5.0 & 1*2.0\\
+ \text{prefix proof} & FB2 & \sim\!A0611 & FB1 & A0006 & A0015 & \text{Alt}\\
+ 19(y-1)-31x & 59 & 49 & 21 & 26 & -17 & -12
+\end{array}
+\]
+See Table D for the numbered references. For \(Q\) the fact stays in the small piece. For the other five it crosses. By (5) the remaining family is \(BB3\) in all six cases. Use \(140\) plus the displayed increment in place of \(W_{lb,d'}\) in (9). The second case has \(l=F,\ b=Q,\ d'=3\). Use the same \(Q\) cut and \(BF2\) in place of \(BB3\), giving \(104+49\). These substitutions claim nothing about smaller lengths. Before this extra split the relevant entries have \(X\le8,\ Y-X\le3\). It adds at most 7 to each and leaves \(\ell\le1\), so (6) applies.
+
+\sub{Three examples}
+\hi{\(P\), row 1.} For \(j\le2\) cut off two \(B\)'s. The old fact becomes \(A_5>B_6\), hence \(R\). The remaining budget is \(d-1\) and \(A=38\). For \(j>2\) use \(1.2.0+1*4.1\). After the first cut the fact has ranks \(4,6\). After the voluntary cut it has ranks \(3,3\) and bit 1, giving \(S\). The remaining budget is \(d-1\) and \(A=19\cdot5-31\cdot2=33\). The two maxima in Table C are 38 and 33. Both inequalities can be tight, for instance at \(PP2\).
+
+\hi{\(FF1\), row 5.} The cuts \(4.7.0\) and \(5*8.0\) leave just \(j=8\). Retain \(A_5>B_8\) as \(P\). The resulting \(PF1\) has weight 64, equal to the original weight. The cut suffixes have excess at most \(64-9=55\) and \(64+22=86\), within \(FF1\) and \(BF2\).
+
+\hi{\(FF0\), row 8.} Use \(6*12.1\) for \(j\le11\) and \(8*12.0\) for \(j>12\). At 12 answer \(>\) inside \(10*18.0\). The marked prefix gets \(0\) by reversing \(A1174\). The suffix gets \(0\) because \(11-13=-2=W_{BF,0}\). This proves the row despite the failed rounding test.
+
+Together Sections 4--6 prove every large-size claim from strictly earlier states. \qed
+\newpage
+\pdfbookmark[1]{Finite length lemma}{s7}
+\sect{7}{The finite base without a scan of lengths}
+Fix an oriented family \(ab d\) and \(i\in[1,18]\). Now \(m_0=\max(2i-1,\mu_{ab})\le m\le36\). The lower bound on \(n\) after Section 4 is \(m+G(m)\). It is the maximum of \(m+\ell_{ab}\), the term \(1+C_{ab,d-1}(m)\) if listed, and the appropriate line below.
+\[
+ \begin{cases}
+ 1+q_a+q_b+C_{\bar t_a\bar t_b,0}(m-x_a-x_b)&\text{with a mark},\\
+ \max\{m+2,1+H_a(i)+H_b(m+1-i)\}&\text{otherwise}.
+ \end{cases}                                                       \tag{10}
+\]
+\hi{Monotonicity.} \(G\) is nondecreasing. Indeed \(C(t)-t\) is nondecreasing for each family. Away from corrections this follows from \(31>19\), and at each printed correction \(t/v\) the neighboring caps satisfy \(C(t-1)\le v-1,\ C(t+1)\ge v+1\) whenever defined, including adjacent corrections. Hence \(H_b(k)-k\) is nondecreasing for \(k\ge2\) by taking the minimum. At \(k=1\) only \(b=B\) drops at the next step. Then \(i=m=1\) and \(m+2\) dominates that term at \(m=1\).
+
+\sub{Two lower bounds per row}
+Part II, \hi{Rows}, gives a rule number for this \(i\). Read that rule in \hi{Replies} as in Section 6.1. Each action leaves lengths \(m-X,n-Y\) with labels \(l,u\). Use the largest listed budget \(f\) for \(lu\) at most the allowance. After the first operation alone write \(m-x,n-z,p,b\) for the analogous data, before any reversal. Retaining a comparison alone gives \(x=z=0\). Put
+\[
+  \nu(p,b)=\max(1,s_p+s_b,e_p+s_b,e_b+s_p,e_p+e_b).
+\]
+Take maxima over all actions, using the last term in \(D\) only for actions with a second operation.
+\[
+ \begin{aligned}
+ M&=\max\{m_0,\ X+\mu_{lu},\ x+\mu_{pb}\},\\
+ D&=\max\{\ell_{ab},\ Y-X+\ell_{lu},\ z+\nu(p,b)-M\}.
+ \end{aligned}                                                     \tag{11}
+\]
+If \(m\ge M,\ n-m\ge D\), the final piece satisfies both lower bounds of (6). An intermediate piece satisfies (2) since \(n-z\ge M+D-z\). In particular the opposite label fits the remainder of each cut. Thus all labels of the small pieces are independent of the lengths. Their references in \hi{Rows} prove the claimed budgets.
+
+Let \(H\) be the first \(m\ge M\) with \(G(m)\ge D\). This column can be checked with \(G(H)\) and, when \(H>M\), \(G(H-1)\). All displayed \(H\)'s are at most 35. Only \(m_0\le m<H\) can fail (11). For those \(m\) list \(m+G(m)\le n\le C_{ab,d}(m)\) if \(m<M\), and otherwise intersect that interval with \(n<m+D\). This gives 833 exceptional rows.
+\newpage
+
+\pdfbookmark[1]{Upper corrections and examples}{s71}
+\sect{7.1}{Where a cap can fail}
+For each action the \hi{Rows} entry gives the proofs for its fixed pieces separated by \(+\), then a delimiter \(>\), followed by \(X,Y,lu f\) and
+\[
+             \delta=W_{lu,f}+19Y-31X-W_{ab,d}\ge0.                 \tag{12}
+\]
+The word \TT{keep} denotes a retained answer without a fixed piece. The nonnegative slack implies
+\[
+               19(n-Y)\le31(m-X)+W_{lu,f}-\delta .
+\]
+This uses the parent cap without its sole upward correction at \(FF0,m=2\). That point was proved separately in Section 3, so it can be omitted wherever encountered.
+
+\sub{A direct test for corrected caps}
+For a printed correction \(t/v\) of \(lu f\), put \(m=t+X\). Failure would require \(n-Y\ge v+1\), hence
+\[
+       M\le m\le36,\qquad W_{lu,f}+31t-19v-18>\delta.              \tag{13}
+\]
+The candidates from (13) are printed after \TT{C}. For each such action and correction take precisely
+\[
+       \max\{m+G(m),\,m+D,\,Y+v+1\}\le n\le C_{ab,d}(m).
+\]
+The union gives 414 further exceptional rows. The \TT{E} field combines both lists, without duplicates, with the corresponding proof numbers. Absent fields are empty. This proves coverage using only the displayed lower bounds and the individual corrections.
+
+\sub{Two checks of the arithmetic}
+\hi{\(BB1\), row 2.} Rule 40 uses \(1*4.1\) for \(j\le3\) and \(2.3.0\) for \(j>3\). The first prefix uses \(A0006\), the second alternates. The remainders are \(BB1\) with \(X,Y=1,3\) and \(FB1\) with \(X,Y=2,3\). Thus their slacks are \(40+57-31-40=26\) and \(52+57-62-40=7\). We have \(m_0=M=3,\ D=3\). The values of \(G\) at 3 through 6 are \(2,2,2,4\). This leaves \((3,5),(4,6),(5,7)\), exactly \(E0534\)--\(E0536\). No correction passes (13).
+
+\hi{\(FF0\), row 8.} For the signed reply in Section 6.2 the remaining family is \(BF0\) with \(X=10,Y=17,\delta=0\). Its three corrections \(10/15,13/20,16/25\) give \(m=20,23,26\). They first fail at \(n=33,38,43\), respectively, exactly the three parent caps. These are \(E0001\)--\(E0003\). The other two actions do not add any failing pairs. For instance at the other candidate \(m=15\) the second action has \(X=8,Y=11\) and \(BF1\) has correction \(7/13\). The allowed cap is then \(11+13=24\), exactly the corrected parent cap. We spell out the last failing point on the next page.
+\newpage
+
+\pdfbookmark[1]{Checking the individual deductions}{s72}
+\sect{7.2}{Checking the individual deductions}
+Part II gives the 1,247 exceptional rows and 3,105 auxiliary claims in full. An \(E\) deduction applies to the stated row only. An \(A\) deduction applies to the whole state. Each heading gives \(m,n,a,b,d\) and the required score (1). A label such as \(\TT{B2.1}\) means \((1,2,1)\), and \(\TT{F8.12}\) means \((0,8,12)\). The signed integer at the end of a family name is the budget.
+
+\hi{Voluntary deductions.} A \(V\) line is a voluntary split proving the whole state. If such a deduction is used for some row, select it before the first comparison. This is also true of an \(E\) line marked \(V\). Use the scores of its two references with no extra comparison.
+
+\hi{Rows.} Otherwise choose the appropriate line for the first publicly unsettled query. The low and high blocks give inclusive column limits and their cuts. A dash uses only the public rectangle on that side, possibly empty. The remaining columns are given individually as \(i.j\) followed by an answer. A leading \(\sim\) on a cell means to reverse and replace its printed coordinates by \(m+1-i,n+1-j\) before interpreting the sign. With equal labels only the first \(\cl{m/2}\) rows are needed, by reversal.
+
+\hi{References.} \(Z\) is a pure word, \(\TT{Alt}\) is alternation, and \(\sim\) on a reference reverses that state. Each reference proves the needed child at its lengths by (6) or an individual deduction, permitting the strengthening in Section 1. For instance \(A0015\) has a stronger right label and budget \(-1\), sufficient for \((3,5,F,B,0)\). The printed sum adds the scores of the references and one for a fresh question. Thus one checks a line by (2)--(5), the indicated child claims, and the displayed addition. The ordering in Section 3 prevents circular dependencies even where the types of references alternate.
+
+\sub{Why \(26,43\) works at the difficult cell}
+On \(E0003\) the first two cuts give \(16+51+1=68\) for \(j\le11\) and \(19+48+1=68\) for \(j\ge13\). At \(j=12\) answer \(A_8>B_{12}\) and retain the fact. By reversal this is \(A3105\). Its voluntary cut \(20*32.-1\) leaves lengths \(20,32\) and \(6,12\), with the old right fact transferred to the first piece, at ranks \(2,1\) from its right. The two proofs \(A2931,BF1\) give \(51+16=67\). With the original question this gives 68.
+
+\sub{Checking the child labels}
+For \(E0003\) the two cuts are \(6*12.1\) and \(8*12.0\). Their low and high limits are 11 and 13. The first leaves \(20,32\) with \(BF0\) and the second leaves \(18,32\) with \(BF1\). At the omitted column the prefix of the voluntary split in \(A3105\) is \(20,32,F,\TT{B2.1},-1\), so its score is \(20+32-1-1+1=51\). The suffix has \(6+12-1-1=16\). This checks the labels as well as the addition.
+
+\sub{Conclusion}
+Table A and the two cuts cover every large row together with Tables B--D. Equations (10)--(13) and the deductions in Part II cover the finite base. This completes the simultaneous induction by cases. Read \(FF0\) and the two individual deductions \(A2839,A3046\). At \(m=7,9,12,15\) the corrected values \(11,14,19,24\) equal \(\fl{31m/19}\). This proves the theorem. \qed
+\newpage
+\pdfbookmark[1]{A. Rounding}{appA}
+\sect{A}{Rounding corrections at the boundary}
+These groups have a corrected prefix cap at \(i>\mu_{aB}\). In the first column a number after a letter is \(k\), as in Section 5.1. The suffixes \TT{u} and \TT{m} specify unmarked and marked \(b\), respectively. The columns \(L\) and \(L'\) are the maxima of \(L_p^*,L_q^*\) over the indicated far ends. The next column lists every \(i\) with a correction at \(i\) in \(aBp\) or \(i-1\) in \(aBq\). The last column lists the failures at these maxima.
+{\fontsize{10.8}{14.3}\selectfont
+\begin{verbatim}
+Group    p   q    L    L'    Affected i                       Failed i
+F0       0   1  -22    32    3,5,8,10,13,16                   5,8,10,13
+F1u      0   1  -21    31    3,5,8,10,13,16                   5,8,10,13
+F1m      1   2   31    85    2,3,4,5,6,7                      2,3,4,5,6,7
+F2       1   2   31    83    2,3,4,5,6,7                      2,3,4,5,6,7
+F3       1   2   29    77    2,3,4,5,6,7                      2,3,4,5,6
+F4       2   3   73   121    2,3,4,5,6,7,8,11,14,17           2,3,4,5,6,7
+B0       0   1  -35    19    5,9,11,14,17                     5,9,11
+B1u      0   1  -33    19    5,9,11,14,17                     5,9,11,14
+B1m      1   2   19    73    2,3,4,5,6,8                      2,3,4,5,8
+B2       1   2   19    71    2,3,4,5,6,8                      2,4,5,8
+B3       1   2   19    67    2,3,4,5,6,8                      2,4,5,8
+B4       2   3   63   111    2,3,4,5,6,7,10                   2,3,4,5,6
+B5       2   4   65   157    2,3,4,5,6,7,8,9,10,11,13         2,3,4,5,6,7,9
+S2       1   2   49   101    4,7,10,13                        4,7
+\end{verbatim}
+}
+\sub{Margins at the passing corrections}
+The three margins printed after \(i\) are \(C_{aB,p}(i)-y,\ Y-y-1,\ 19Y-31(i-1)-L'\), computed with \(L\) in the formula for \(y\). A nonnegative triple works for every member of its group, since decreasing either lower endpoint can only help.
+{\fontsize{10.8}{14}\selectfont
+\begin{verbatim}
+F0     3[0,0,1]   16[0,1,16]
+F1u    3[0,0,2]   16[0,1,17]
+F3     7[0,0,3]
+F4     8[1,0,4]   11[1,0,6]   14[1,0,8]   17[1,0,10]
+B0     14[0,1,15]   17[0,1,17]
+B1u    17[0,1,17]
+B1m    6[0,0,0]
+B2     3[1,0,0]   6[0,0,2]
+B3     3[1,0,4]   6[0,0,6]
+B4     7[0,0,7]   10[1,0,9]
+B5     8[0,2,6]   10[1,2,1]   11[0,2,8]   13[1,2,3]
+S2     10[1,0,0]   13[1,0,2]
+\end{verbatim}
+}
+\sub{Which special reply to use}
+Select by \(a,k\) for \(F,B\). Select by \(a\) alone for a marked near end. Use the suffix \TT{m} or \TT{u} only where printed. At \(B4\), row 4, the suffix \(F\) or \(B\) specifies the exact far label. For \(F1,B1\), Table B covers the union of the marked and unmarked exceptions.
+\newpage
+\pdfbookmark[1]{B. Special replies}{appB}
+\sect{B}{Special replies for every large size}
+Each action is followed by \(lg/A\) from (9). The last three columns give the references for its fixed pieces, in low, high, single order. A dot means no fixed piece. For the additional voluntary cuts of Section 6.2 use the separate references there. The tables here use \TT{Z} for a pure word and \TT{Alt} for alternation.
+{\fontsize{9.65}{13.6}\selectfont
+\begin{verbatim}
+Group i  Low          lg/A     High         lg/A     Single     lg/A     Fixed pieces in order
+F0   1  0.1.0        F0/19    1*1.0        B1/-31   -          -        Z         Alt       .
+F0   5  4.7.0        F0/9     5*7.0        B1/-41   -          -        FF0       FB0       .
+F0   8  6*12.1       B0/23    8*12.0       B1/-39   >10*18.0   B0/13    FB1       FB0       ~A1174
+F0  10  9*17.1       B0/25    11*17.0      B1/-37   <11*17.-1  B1/-37   FB1       FB0       A1159
+F0  13  12*22.1      B0/27    14*22.0      B1/-35   <14*22.-1  B1/-35   FB1       FB0       A1993
+F1   1  0.1.0        F0/19    1*1.0        B1/-31   -          -        Z         Alt       .
+F1   2  1*4.1        B0/26    2*3.0        B1/-24   -          -        FB1       Alt       .
+F1   3  2.4.0        F0/14    3*4.0        B1/-36   -          -        FF0       Alt       .
+F1   4  3*7.1        B0/21    4*6.0        B1/-29   -          -        FB1       FB0       .
+F1   5  4.7.0        F0/9     5*8.0        B1/-22   >          P0/0     FF0       FB0       .
+F1   6  5*10.1       B0/16    6*9.0        B1/-34   -          -        FB1       FB0       .
+F1   7  6*12.1       B0/23    7*11.0       B1/-27   -          -        FB1       FB0       .
+F1   8  7*16.2       B-1/68   8*15.1       B0/18    -          -        FB2       FB1       .
+F1  10  9.18.1       F-1/63   10*18.1      B0/13    -          -        FF1       FB1       .
+F1  13  12*25.2      B-1/84   14*22.0      B1/-35   -          -        FB2       FB0       .
+F2   1  0.1.0        F0/19    1*1.0        B1/-31   -          -        Z         Alt       .
+F2   2  1*4.1        B0/26    2*3.0        B1/-24   -          -        FB1       Alt       .
+F2   3  2.6.1        F-1/52   3*5.0        B1/-17   -          -        FF1       A0015     .
+F2   4  3*7.1        B0/21    4*6.0        B1/-29   -          -        FB1       FB0       .
+F2m  5  4.9.1        F-1/47   5*8.0        B1/-22   -          -        FF1       FB0       .
+F2u  5  4.7.0        F0/9     5*8.0        B1/-22   >          P0/0     FF0       FB0       .
+F2   6  5*10.1       B0/16    6*9.0        B1/-34   -          -        FB1       FB0       .
+F2   7  6*12.1       B0/23    7*11.0       B1/-27   -          -        FB1       FB0       .
+F3   1  0.1.0        F0/19    1*1.0        B1/-31   -          -        Z         Alt       .
+F3   2  1*4.1        B0/26    2*3.0        B1/-24   -          -        FB1       Alt       .
+F3   3  2.6.1        F-1/52   3*5.0        B1/-17   -          -        FF1       A0015     .
+F3   4  3*9.2        B-1/59   4*6.0        B1/-29   -          -        FB2       FB0       .
+F3   5  4.9.1        F-1/47   5*8.0        B1/-22   -          -        FF1       FB0       .
+F3   6  5*10.1       B0/16    6*9.0        B1/-34   -          -        FB1       FB0       .
+F4   1  0.1.0        F0/19    1*1.0        B1/-31   -          -        Z         Alt       .
+F4   2  1.4.1        F-1/45   2*3.0        B1/-24   -          -        FF1       Alt       .
+F4   3  2.6.1        F-1/52   3*4.0        B1/-36   -          -        FF1       Alt       .
+F4   4  3*9.2        B-1/59   4*6.0        B1/-29   -          -        FB2       FB0       .
+F4   5  4.9.1        F-1/47   5*8.0        B1/-22   -          -        FF1       FB0       .
+F4   6  5*12.2       B-1/54   6*9.0        B1/-34   -          -        FB2       FB0       .
+F4   7  6*14.2       B-1/61   7*11.0       B1/-27   -          -        FB2       FB0       .
+\end{verbatim}
+}
+\newpage
+\sect{B.2}{Special replies, continued}
+{\fontsize{9.65}{13.6}\selectfont
+\begin{verbatim}
+Group i  Low          lg/A     High         lg/A     Single     lg/A     Fixed pieces in order
+B0   1  0.1.0        F0/19    1.1.0        F0/-12   -          -        Z         Alt       .
+B0   2  1*4.1        B0/26    2.3.0        F0/-5    -          -        A0006     Alt       .
+B0   5  4*8.1        B0/9     5.8.0        F0/-3    <6*8.-1    B1/-53   BB1       BF0       A0120
+B0   9  7*13.1       B0/11    9*13.0       B1/-51   >11*19.0   B0/1     BB1       BB0       ~A1405
+B0  11  10*18.1      B0/13    12*18.0      B1/-49   <12*18.-1  B1/-49   BB1       BB0       A1387
+B1   1  0.1.0        F0/19    1.1.0        F0/-12   -          -        Z         Alt       .
+B1   2  1.4.1        F-1/45   2.3.0        F0/-5    -          -        BF1       Alt       .
+B1   3  2*5.1        B0/14    3*4.0        B1/-36   -          -        BB1       Alt       .
+B1   4  3*7.1        B0/21    4*5.0        B1/-48   -          -        BB1       Alt       .
+B1   5  4*8.1        B0/9     5.8.0        F0/-3    >          Q0/0     BB1       BF0       .
+B1   8  7*13.1       B0/11    8*12.0       B1/-39   -          -        BB1       BB0       .
+B1   9  8*17.2       B-1/56   9*16.1       B0/6     -          -        BB2       BB1       .
+B1  11  10.19.1      F-1/51   11*19.1      B0/1     -          -        BF1       BB1       .
+B1  14  13*26.2      B-1/72   14*24.1      B0/3     -          -        BB2       BB1       .
+B2m  1  0.2.1        F-1/38   1*2.0        B1/-12   -          -        Z         Alt       .
+B2u  1  0.1.0        F0/19    1.1.0        F0/-12   -          -        Z         Alt       .
+B2   2  1.4.1        F-1/45   2.3.0        F0/-5    -          -        BF1       Alt       .
+B2   4  3.7.1        F-1/40   4.6.0        F0/-10   -          -        BF1       BF0       .
+B2m  5  4*8.1        B0/9     5.8.0        F0/-3    >7*15.1    B-1/49   BB1       BF0       ~A0611
+B2u  5  4*8.1        B0/9     5.8.0        F0/-3    >          Q0/0     BB1       BF0       .
+B2   8  7*18.3       B-2/106  8*12.0       B1/-39   -          -        BB3       BB0       .
+B3   1  0.2.1        F-1/38   1*2.0        B1/-12   -          -        Z         Alt       .
+B3   2  1.4.1        F-1/45   2.3.0        F0/-5    -          -        BF1       Alt       .
+B3   4  3.7.1        F-1/40   4.6.0        F0/-10   -          -        BF1       BF0       .
+B3   5  4*8.1        B0/9     5.8.0        F0/-3    >7*15.1    B-1/49   BB1       BF0       ~A0611
+B3   8  7*18.3       B-2/106  8*12.0       B1/-39   -          -        BB3       BB0       .
+B4   1  0.2.1        F-1/38   1*3.1        B0/7     <1*3.0     B0/7     Z         BB1       A0003
+B4   2  1.4.1        F-1/45   2*5.1        B0/14    <3*6.0     B0/2     BF1       BB1       A0026
+B4   3  2*7.2        B-1/52   3*6.1        B0/2     -          -        BB2       BB1       .
+B4F  4  3.9.2        F-2/78   4*8.1        B0/9     -          -        BF2       BB1       .
+B4B  4  3.7.1        F-1/40   4.6.0        F0/-10   -          -        BF1       BF0       .
+B4   5  4*10.2       B-1/47   5.10.1       F-1/35   <6*11.0    B0/4     BB2       BF1       A0260
+B4   6  5*14.3       B-2/92   6*11.1       B0/4     -          -        BB3       BB1       .
+B5   1  0.2.1        F-1/38   1*3.1        B0/7     <1*3.0     B0/7     Z         BB1       A0003
+B5   2  1.4.1        F-1/45   2*5.1        B0/14    <3*6.0     B0/2     BF1       BB1       A0026
+B5   3  2*9.3        B-2/90   3*6.1        B0/2     -          -        BB3       BB1       .
+B5   4  2*9.3        B-2/90   4*8.1        B0/9     -          -        BB3       BB1       .
+B5   5  4*10.2       B-1/47   5*10.1       B0/16    <6*11.0    B0/4     BB2       BB1       A0260
+B5   6  5*14.3       B-2/92   6*11.1       B0/4     -          -        BB3       BB1       .
+B5   7  6*16.3       B-2/99   7*13.1       B0/11    -          -        BB3       BB1       .
+B5   9  8.20.3       F-3/132  9*16.1       B0/6     -          -        BF3       BB1       .
+\end{verbatim}
+}
+\newpage
+\sect{B.3}{Special replies, continued}
+{\fontsize{9.65}{13.6}\selectfont
+\begin{verbatim}
+Group i  Low          lg/A     High         lg/A     Single     lg/A     Fixed pieces in order
+P    1  0.2.1        R0/38    1.2.0+1*4.1  S0/33    -          -        Z         Alt+FB1   .
+P    2  1.4.1+1*2.0  S0/33    2.4.0+1.4.1  F0/59    -          -        FF1+Alt   FF0+FF1   .
+P    3  2*9.3        B0/90    3.5.0+1*4.1  B1/28    -          -        FB3       FF0+FB1   .
+P    4  3.9.2        F0/78    4.8.1        F1/28    -          -        FF2       FF1       .
+P    5  4.11.2       F0/85    5*10.1       B1/16    -          -        FF2       PB1       .
+Q    1  0.2.1        R0/38    1.2.0+1*4.1  S0/33    -          -        Z         Alt+FB1   .
+Q    2  1.4.1+1*2.0  S0/33    2.3.0+2.6.1  F0/47    -          -        BF1+Alt   Alt+FF1   .
+Q    3  2*9.3        B0/90    3*6.1+1.4.1  F0/47    -          -        BB3       BB1+BF1   .
+Q    4  3.8.2        F0/59    4.8.1        F1/28    -          -        BF2       BF1       .
+Q    5  4.10.2       F0/66    5*10.1       B1/16    -          -        BF2       QB1       .
+R    1  0.2.1        T-1/38   1*1.0+3*7.1  B1/-10   -          -        Z         Alt+BB1   .
+R    2  1.4.1+3*5.0  B0/28    2*3.0+1.4.1  F0/21    -          -        FF1+A0015 Alt+BF1   .
+R    3  2.6.1        F0/52    3*5.0+1.4.1  F0/28    -          -        FF1       A0015+BF1 .
+R    4  3.7.1        F0/40    4.6.0        F1/-10   -          -        FF1       FF0       .
+R    5  4.9.1        F0/47    5*8.0        B1/-22   -          -        FF1       RB0       .
+S    1  0.2.1        U-1/38   1.2.0+1*2.0  B1/-5    -          -        Z         Alt+Alt   .
+S    2  1.4.1        F0/45    2.3.0        F1/-5    -          -        BF1       Alt       .
+S    3  2*7.2        B0/52    3*5.0        B1/-17   -          -        BB2       SB0       .
+S    4  3*8.1        B0/40    4*7.0        B1/-10   -          -        SB1       SB0       .
+S    7  6*13.1       B0/42    7*12.0       B1/-8    -          -        SB1       SB0       .
+T    1  0.1.0+3*5.0  B0/2     1*1.0+1*2.0  S0/-43   -          -        Z+A0015   Alt+Alt   .
+T    2  1.2.0+3*5.0  B0/-10   2*2.0        S0/-43   -          -        Alt+A0015 Alt       .
+T    3  2.4.0        F0/14    3.4.0        F0/-17   -          -        FF0       Alt       .
+T    4  3.5.0        F0/2     4*5.0        B1/-48   -          -        FF0       Alt       .
+T    5  4.7.0        F0/9     5*6.-1       B1/-60   -          -        FF0       TB-1      .
+U    1  0.1.0        F0/19    1*1.0+1*2.0  B1/-43   -          -        Z         Alt+Alt   .
+U    2  1*4.1        B0/26    2*2.0        B1/-43   -          -        FB1       Alt       .
+U    3  2.4.0        F0/14    3*3.-1       B1/-55   -          -        FF0       UB-1      .
+\end{verbatim}
+}
+\sub{Checking the fixed pieces}
+In the first \(P\) line the high action has two fixed pieces. The first has lengths \(1,2\), labels \(F,F\) and budget 0. The next has lengths \(1,4\), labels \(F,B\) and budget 1. These use alternation and \(FB1\), respectively. In the \(Q\) line the initial private bit is 1, also allowed by alternation. The new marks in the remainder come from translating both ranks of the initial fact.
+
+The signed reply in \(F0\), row 10, has prefix labels \(F,(1,2,1)\) since the gap is \(j=17\) and \(x=11,y=17\). Its budget is \(-1\), supplied by \(A1159\). The cut shares a \(B\), so the remaining budget is \(d+1-1-(-1)=d+1\). Its shift is \(19\cdot16-31\cdot11=-37\).
+\newpage
+\pdfbookmark[1]{C. Weight differences}{appC}
+\sect{C}{The weight differences}
+In each entry \(lg[D,A]\), \(D\) is the maximum of \(W_{ab,d}-W_{lb,d-h_a+g}\) over the families in that group, with the substitutions of Section 6.2 when needed. The second number is the minimum of \(19Y-31X\) over actions with that \(lg\) in the group. The 96 inequalities \(D\le A\) prove (9) for all the moves. Bare group names apply to lines with exactly that name in Table B.
+{\fontsize{10.6}{15}\selectfont
+\begin{verbatim}
+F0    B0[13,13]  B1[-41,-41]  F0[0,9]
+F1    B-1[66,68]  B0[12,13]  B1[-36,-36]  F-1[54,63]  F0[0,9]  P0[0,0]
+F2    B0[12,16]  B1[-34,-34]  F-1[52,52]  F0[0,19]
+F2m   B1[-34,-22]  F-1[47,47]
+F2u   B1[-34,-22]  F0[0,9]  P0[-2,0]
+F3    B-1[58,59]  B0[10,16]  B1[-34,-34]  F-1[46,47]  F0[0,19]
+F4    B-1[54,54]  B1[-36,-36]  F-1[44,45]  F0[0,19]
+B0    B0[0,1]  B1[-54,-53]  F0[-12,-12]
+B1    B-1[54,56]  B0[0,1]  B1[-48,-48]  F-1[42,45]  F0[-12,-12]  Q0[-1,0]
+B2m   B-1[49,49]  B0[0,9]  B1[-44,-12]  F-1[37,38]  F0[-10,-3]
+B2u   B0[0,9]  F0[-12,-12]  Q0[-3,0]
+B2    B-2[106,106]  B1[-44,-39]  F-1[40,40]  F0[-10,-10]
+B3    B-1[48,49]  B-2[100,106]  B0[0,9]  B1[-44,-39]  F-1[36,38]  F0[-10,-10]
+B4    B-1[44,47]  B-2[92,92]  B0[0,2]  F-1[34,35]
+B4F   B0[0,9]  F-2[78,78]
+B4B   F-1[34,40]  F0[-10,-10]
+B5    B-1[46,47]  B-2[90,90]  B0[0,2]  F-1[36,38]  F-3[126,132]
+P     B0[66,90]  B1[15,16]  F0[54,59]  F1[5,28]  R0[38,38]  S0[33,33]
+Q     B0[58,90]  B1[4,16]  F0[45,47]  F1[-7,28]  R0[30,38]  S0[22,33]
+R     B0[28,28]  B1[-23,-22]  F0[16,21]  F1[-33,-10]  T-1[38,38]
+S     B0[36,40]  B1[-18,-17]  F0[23,45]  F1[-28,-5]  U-1[38,38]
+T     B0[-10,-10]  B1[-61,-60]  F0[-22,-17]  S0[-43,-43]
+U     B0[-1,26]  B1[-55,-55]  F0[-14,14]
+\end{verbatim}
+}
+\sub{Two examples of taking the maximum}
+For \(F0,B1\) the far labels are \(F,B,P,Q,R,S,T,U\). Subtract their \(B\)-weights at budget \(h_b+1\) from the \(F\)-weights at \(h_b\). The differences are
+\[
+         -41,\ -42,\ -42,\ -41,\ -42,\ -41,\ -42,\ -41 .
+\]
+Their maximum is \(-41\), attained as an available shift at \(i=5\).
+
+For \(B2\), far label \(U\), the parent has budget \(1\) and weight \(84\). The \(B1\) action asks for budget 2 on \(BU\), an unlisted line. The cut \(1*2.0\) from \(U\) gives \(140-12=128\) by Section 6.2. The difference \(84-128=-44\) is allowed even for the smallest shift \(-39\) in this group.
+\newpage
+\pdfbookmark[1]{D. Small states}{appD}
+\sect{D}{Small states and endpoint families}
+The following twelve entries are the only special fixed-piece bounds needed in Sections 5--6 beyond (6), alternation and pure words. Each row gives the requested state, its score and a proof in Part II, which may strengthen it. The last two lines give the extra points of the theorem.
+{\fontsize{11}{14}\selectfont
+\begin{verbatim}
+ m   n    left     right    d    score    proof
+ 1   4    B        B        1      3     A0006
+ 3   5    F        B        0      7     A0015
+ 1   3    B        B1.1     0      2     A0003
+ 3   6    B        B2.2     0      7     A0026
+ 6   8    B        B2.1    -1     13     A0120
+ 6  11    B        B2.2     0     15     A0260
+ 7  15    Q        B        1     19     ~A0611
+10  18    F8.12    B        0     26     ~A1174
+11  17    F        B2.1    -1     27     A1159
+11  19    B9.13    B        0     28     ~A1405
+12  18    B        B2.1    -1     29     A1387
+14  22    F        B2.1    -1     35     A1993
+18  30    F        F        0     47     A2839
+21  35    F        F        0     55     A3046
+\end{verbatim}
+}
+\sub{Index to Part II}
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Section & Contents & Pages\\\midrule
+Guide & Notation and reading order & 1\\
+Replies & 408 elementary rules & 2--5\\
+Rows & Lower bounds, slack and exceptions & 6--68\\
+Exceptional rows & \(E0001\)--\(E1247\) & 69--103\\
+Auxiliary states & \(A0001\)--\(A3105\) & 104--357\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{How to check the induction on paper}
+The first two tables in Part II describe the finite applications of (6). Check these along with the 71 weights on the following two pages. At each individual deduction check the child at the given lengths using its labels, budget and score. The names refer to induction hypotheses on smaller triples, even if the page number is larger. A reader can check the argument in any order by checking each local implication separately.
+
+For example \(A0001\) has lengths \(2,1\), two free endpoints and budget 0. Its voluntary split \(1*1.0\) gives two alternating pairs. The pivot is privately last in the first and first in the second. Both scores are 1 and their sum is exactly 2. This also illustrates why imposing the private bit publicly would give the wrong bound.
+\newpage
+\pdfbookmark[1]{E. Families}{appE}
+\sect{E}{Families}
+The name consists of two endpoint labels and the signed budget \(d\). The second column gives \(W\). Each \(m/v\) replaces the floor by \(v\) at precisely \(m\). A line is valid in both orientations. Use the minimum dimensions in (6) even when the cap exceeds them by many units.
+{\fontsize{10.6}{14.8}\selectfont
+\begin{verbatim}
+Line      W    Replacements
+FF0      11    2/4  7/11  9/14  12/19  15/24
+FF1      64    1/4  3/7  5/10  6/12
+FF2     116    1/5  2/7  3/9  4/11  5/12  6/14  7/16  8/18  11/23
+FF3     160    1/6  2/9  3/11  4/13  5/14  6/16  7/18  8/20  9/22  11/25  12/27  14/30
+FB0      -2    10/15  13/20  16/25
+FB1      52    2/5  4/8  7/13
+FB2     104    1/5  2/7  3/9  4/10  5/12  6/14
+FB3     150    1/6  2/9  3/11  4/12  5/14  6/16  7/18  10/23  13/28  16/33
+FB4     194    1/8  2/10  3/12  4/14  5/16  6/18  7/20  8/22  9/23  10/25  11/27  13/30  14/32
+FP1      64
+FP2     118
+FP3     165
+FQ1      54
+FQ2     107
+FR0      26
+FR1      80
+FR2     127
+FS0      32
+FS1      85    4/10
+FS2     132    3/10  4/12  5/14  7/17  8/19
+FT-1    -12
+FT0      42
+FT1      89
+FU-1     -5
+FU0      48
+FU1      94    5/12
+BB0     -14    5/6  11/16  14/21  17/26
+BB1      40    8/14
+BB2      92    1/5  2/7  3/8  4/10  5/12  7/15
+BB3     140    1/6  2/9  3/10  4/12  5/14  6/16  9/21
+BB4     184    1/8  2/10  3/12  4/14  5/16  6/18  7/20  8/21  9/23  10/25  12/28
+BB5     230    1/9  2/11  3/14  4/15  5/18  6/20  7/21  8/23  9/25  10/27  11/29  12/30  13/32
+\end{verbatim}
+}
+\newpage
+\sect{E.2}{Families, continued}
+{\fontsize{10.6}{14.2}\selectfont
+\begin{verbatim}
+Line      W    Replacements
+BP1      52
+BP2     106
+BP3     155
+BQ1      41
+BQ2      95
+BQ3     143
+BR0      14
+BR1      68
+BR2     117
+BS0      19
+BS1      73
+BS2     122    3/10  6/15  9/20  12/25
+BT-1    -24
+BT0      30
+BT1      79
+BU-1    -18
+BU0      36
+BU1      84
+PP2     118
+PQ2     107
+PR1      80
+PS1      85
+PT0      42
+PU0      48
+QQ2      99
+QR1      69
+QS1      77
+QT0      31
+QU0      40
+RR0      42
+RS0      47
+RT-1      4
+RU-1     10
+SS0      55
+ST-1      9
+SU-1     18
+TT-2    -34
+TU-2    -28
+UU-2    -19
+\end{verbatim}
+}
+\newpage
+\pdfbookmark[1]{Index to Part II}{idx}
+\sect{F}{Printed index to Part II}
+Each pair gives the \emph{first} reference on a page and its page number in the casebook. Read down each column, then move right. For example, to locate \(A1174\), find the largest first reference at most 1174 and turn to its page. For a family name use the \hi{Rows} headings on pages 6--68 of Part II.
+
+\sub{Exceptional rows}
+{\fontsize{10.1}{11.7}\selectfont
+\begin{verbatim}
+E0001/69  E0080/74  E0282/79  E0475/84  E0584/89  E0800/94  E1027/99
+E0020/70  E0110/75  E0324/80  E0488/85  E0613/90  E0849/95  E1071/100
+E0031/71  E0152/76  E0369/81  E0506/86  E0649/91  E0898/96  E1113/101
+E0046/72  E0195/77  E0407/82  E0537/87  E0698/92  E0946/97  E1170/102
+E0068/73  E0242/78  E0447/83  E0559/88  E0752/93  E0995/98  E1223/103
+\end{verbatim}
+}
+
+\sub{Auxiliary states}
+{\fontsize{10.1}{11.7}\selectfont
+\begin{verbatim}
+A0001/104  A0623/136  A1073/168  A1431/200  A1801/232  A2147/264  A2474/296  A2799/328
+A0041/105  A0641/137  A1083/169  A1437/201  A1812/233  A2165/265  A2494/297  A2805/329
+A0074/106  A0659/138  A1094/170  A1452/202  A1823/234  A2172/266  A2503/298  A2812/330
+A0095/107  A0665/139  A1102/171  A1469/203  A1836/235  A2177/267  A2511/299  A2821/331
+A0125/108  A0674/140  A1109/172  A1482/204  A1844/236  A2186/268  A2517/300  A2837/332
+A0149/109  A0680/141  A1116/173  A1486/205  A1851/237  A2191/269  A2522/301  A2841/333
+A0165/110  A0692/142  A1128/174  A1490/206  A1873/238  A2200/270  A2528/302  A2857/334
+A0174/111  A0700/143  A1149/175  A1502/207  A1895/239  A2212/271  A2542/303  A2877/335
+A0198/112  A0721/144  A1161/176  A1522/208  A1898/240  A2229/272  A2545/304  A2891/336
+A0230/113  A0738/145  A1166/177  A1542/209  A1905/241  A2238/273  A2551/305  A2899/337
+A0260/114  A0764/146  A1172/178  A1551/210  A1913/242  A2247/274  A2556/306  A2910/338
+A0270/115  A0791/147  A1182/179  A1561/211  A1918/243  A2252/275  A2560/307  A2917/339
+A0292/116  A0803/148  A1188/180  A1576/212  A1924/244  A2274/276  A2565/308  A2943/340
+A0304/117  A0817/149  A1193/181  A1604/213  A1932/245  A2282/277  A2571/309  A2965/341
+A0314/118  A0844/150  A1208/182  A1613/214  A1938/246  A2297/278  A2594/310  A2974/342
+A0322/119  A0853/151  A1229/183  A1625/215  A1943/247  A2305/279  A2597/311  A2982/343
+A0350/120  A0861/152  A1242/184  A1633/216  A1967/248  A2315/280  A2605/312  A3004/344
+A0379/121  A0869/153  A1260/185  A1639/217  A1979/249  A2338/281  A2645/313  A3011/345
+A0397/122  A0876/154  A1279/186  A1649/218  A1989/250  A2347/282  A2660/314  A3029/346
+A0412/123  A0882/155  A1299/187  A1664/219  A1993/251  A2354/283  A2665/315  A3032/347
+A0434/124  A0888/156  A1311/188  A1681/220  A1998/252  A2360/284  A2673/316  A3034/348
+A0442/125  A0899/157  A1322/189  A1687/221  A2005/253  A2366/285  A2681/317  A3040/349
+A0450/126  A0910/158  A1331/190  A1691/222  A2016/254  A2373/286  A2689/318  A3047/350
+A0460/127  A0934/159  A1342/191  A1695/223  A2036/255  A2383/287  A2706/319  A3067/351
+A0489/128  A0951/160  A1348/192  A1703/224  A2043/256  A2397/288  A2709/320  A3071/352
+A0497/129  A0961/161  A1359/193  A1708/225  A2059/257  A2405/289  A2715/321  A3077/353
+A0508/130  A0967/162  A1385/194  A1713/226  A2073/258  A2408/290  A2720/322  A3095/354
+A0537/131  A0991/163  A1394/195  A1724/227  A2088/259  A2414/291  A2745/323  A3098/355
+A0549/132  A1011/164  A1399/196  A1751/228  A2101/260  A2418/292  A2757/324  A3100/356
+A0578/133  A1021/165  A1406/197  A1763/229  A2118/261  A2427/293  A2765/325  A3104/357
+A0601/134  A1031/166  A1414/198  A1776/230  A2128/262  A2446/294  A2776/326
+A0611/135  A1056/167  A1421/199  A1785/231  A2136/263  A2461/295  A2787/327
+\end{verbatim}
+}
+\end{document}

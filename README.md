@@ -1,6 +1,6 @@
 # Tape merge beyond the golden ratio
 
-For sorted lists of distinct keys, let $M(m,n)$ be the optimal deterministic worst-case comparison count. The [proof with all cases printed](paper/proof.pdf) gives
+For sorted lists of distinct keys, let $M(m,n)$ be the optimal deterministic worst-case comparison count. The [proof by cases](derivation/README.md) gives
 
 $$M(m,n)=m+n-1 \qquad (1\le m\le n\le 31m/19).$$
 
@@ -14,23 +14,24 @@ The constant 5 can be replaced by 11 for $m\ge16$. At the outer ratio this gives
 
 ## Read and verify
 
-The [self-contained proof](paper/proof.pdf) gives a hand argument for every interior comparison on pages 6–7. Page 8 treats the original problem's first 18 rows at large lengths. The remaining finite cases are printed on pages 11–171. Replay them using only Python and the [plain text tables](paper/ledger.txt) with
+Start with [Part I, the manuscript](derivation/proof.pdf) and [Part II, the finite deductions](derivation/cases.pdf). Pages 6–10 of Part I give the hand induction for all sizes with first length at least 37. Pages 11–13 reduce the finite base to explicit cases. The printed index to Part II is on page 22.
+
+The finite base was generated and checked by computer. Part II gives the child references and score sums for 1,247 exceptional rows and 3,105 auxiliary states. See the [reading guide](derivation/README.md) for the verification scope and page index. Run the arithmetic checks from the repository root with
 
 ~~~sh
-python3 paper/replay.py
+python3 derivation/deduce.py
 ~~~
-
-See the [reading guide](paper/README.md) for worked examples and verification scope.
 
 ## Earlier proofs and the savings estimate
 
+- [Earlier compact proof with tables](paper/proof.pdf) and [replay instructions](paper/README.md)
 - [Original 13/8 proof](paired/paired_merge.pdf) and [finite certificate](paired/README.md)
 - [31/19 proof](hand/extension.pdf), [source](hand/extension.tex) and [verification details](hand/README.md)
 
-Run the checks for these earlier proofs from the repository root with
+Run the checks for the original proof and extension from the repository root with
 
 ~~~sh
 bash hand/verify.sh
 ~~~
 
-Both approaches remain computer-assisted for finite cases. External review and Lean formalization remain open.
+The proofs remain computer-assisted for finite cases. External review and Lean formalization remain open.
