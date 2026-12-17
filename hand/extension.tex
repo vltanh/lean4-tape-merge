@@ -1,0 +1,210 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=1.01in,bottom=.98in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,booktabs,xcolor,fancyhdr}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmonofont[Scale=0.89]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{132C40}
+\definecolor{teal}{HTML}{006C69}
+\definecolor{muted}{HTML}{476373}
+\definecolor{tint}{HTML}{ECF5F3}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,pdftitle={Tape merge through 31/19}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ALGORITHMS\quad / \quad MINIMUM-COMPARISON MERGING}
+\fancyhead[R]{\sffamily\small\color{muted}Research draft\quad 17 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Tape merge through 31/19}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength\parindent{0pt}\setlength\parskip{5.2pt}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{3pt}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{teal}\large #1\quad}{\sffamily\bfseries\color{ink}\LARGE #2}\par\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\hi}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\ind}[1]{[#1]}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\EE}{\ast}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength\fboxsep{9pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\qed}{\hfill{\color{teal}\rule{5pt}{5pt}}}
+\begin{document}\color{ink}
+\newcommand{\wt}{W}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Tape merge through \(31/19\)\par}
+\vspace{6pt}
+{\large A two-cut argument and a bound on the savings beyond optimality\par}
+\vspace{8pt}
+For two sorted lists of \(m\le n\) distinct keys, let \(M(m,n)\) be the minimum worst-case number of comparisons over deterministic merging algorithms. Define the maximum saving over tape merge and an integer measuring distance from the new slope by
+\[
+ D(m,n)=m+n-1-M(m,n),\qquad E(m,n)=19n-31m.
+\]
+All comparisons between keys in different lists are allowed, in any adaptive order.
+
+\boxtext{\hi{Theorem 1.}\enspace For \(1\le m\le n\le L(m)\) we have \(D(m,n)=0\), where
+\[
+ L(m)=\fl{\frac{31m+11}{19}}
+ -\ind{m\in\{7,9,12,15\}}+\ind{m\in\{2,18,21\}} .
+\]
+In particular this holds for \(n/m\le31/19=1.6315789\ldots\) at every size.}
+
+\sub{A bound that continues past the threshold}
+\hi{Theorem 2.}\enspace Whenever \(1\le m\le n\le2m\),
+\[
+ D(m,n)\ \le\ \max\left\{0,\cl{\frac{8(E(m,n)-5)}{347}}\right\}.
+\]
+The constant 5 can be replaced by 11 for \(m\ge16\). Hence
+\[
+ \liminf_{m\to\infty}\frac{M(m,2m)}m\ \ge\ 3-\frac{56}{347}=\frac{985}{347}.
+\]
+For instance, two lists of lengths 1,000 and 1,632 require 2,631 comparisons in the worst case. At lengths 1,000 and 2,000, the second theorem guarantees at least 2,837 comparisons.
+
+\sub{What is proved by hand}
+This note extends the companion manuscript \emph{Tape merge beyond the golden ratio} [A]. Its finite local and boundary bounds are reused. Here a single integer replaces the eight residue offsets for each state, and the large-length induction uses 16 of the 46 labels. A pair of intervals handles every interior comparison by hand. A second hand argument turns eight fixed budgets and three finite blocks into Theorem 2. The initial bounds, short rows and numerical hypotheses of the interval lemma are checked by computer. Neither theorem has a fully manual proof here.
+
+For \(\alpha(m)=\max\{n\ge m:D(m,n)=0\}\), Theorem 1 implies \(\liminf\alpha(m)/m\ge31/19>13/8>\varphi\). This strengthens the contradiction in [A] to the deterministic conjecture in [B]. The exact threshold remains open.
+\newpage
+
+\sect{1}{The induction invariant}
+We recall the rules of [A, §§1–3]. The adversary privately reserves either endpoint of the merged word for a \(B\) or leaves it free. Each end may also carry a public fact \(A_r>B_s\), in coordinates read from that end. Reading from the right reverses the inequality. Write \(a,b\) for the two labels, 0 for a free unmarked end and 1 for an unmarked end reserved for \(B\). A state with \(\rho\) facts and budget \(d\) demands \(m+n-1-d-\rho\) further comparisons.
+
+A cut at \(x,y\) leaves \(u=m-x,\ v=n-y+c\). For \(c=0\) concatenate the children. For \(c=1\) identify the last \(B\) in the prefix with the first \(B\) in the suffix, privately reserving both. The new cut ends carry bit \(c\). Comparisons crossing the cut are settled. In particular \(i\le x,\ j>y\) gives \(A_i<B_j\), and \(i>x,\ j\le y-c\) gives \(A_i>B_j\).
+
+Child scores add. If public ambiguity remains in one child, keep the other child's intended word fixed and delete its copy of the pivot in a shared cut. Each public completion of the varying child gives a different public completion of the parent. The fixed child's comparisons with the pivot hold because its intended word places that key at the required extreme. Thus for child budgets \(h,k\) with \(p\) old facts crossing the cut, a reply crossing the new question costs \(h+k-c-p\). A voluntary cut chosen before the next question costs one more. Retaining a fresh answer at a vacant end leaves \(d\) unchanged.
+
+\sub{A single weight for each budget}
+The active labels from [A] are \(0,1,2,3,5,6,8,11,13,16,19,24,30,32,35,36\). Use their removal costs \(h_a\), cuts and reserves \(R_a\) from [A, §4]. For each pair and \(h_a+h_b\le d\le7\), the file \texttt{weights.txt} gives one integer \(W(a,b,d)\), symmetric in the labels. We claim the demanded score whenever
+\[
+ m\ge26,\qquad n\ge m+R_a+R_b,\qquad E(m,n)\le W(a,b,d). \tag{1}
+\]
+A budget greater than seven can use the guarantee for seven. An inactive label or an insufficient budget has no weight. The key rows are
+\begin{center}
+\begin{tabular}{cc|rrrrrrrr}
+\toprule
+\(a\)&\(b\)&0&1&2&3&4&5&6&7\\
+\midrule
+0&0&11&64&116&163&207&249&287&318\\
+0&1&$-2$&52&104&152&197&242&280&307\\
+1&1&$-14$&40&92&142&187&232&276&299\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use induction on total length, with more public facts first at equal length. Every proper cut decreases total length in each child. Retaining a fresh answer increases the number of facts. The remaining pages give the numerical conditions and the proof of (1).
+\newpage
+
+\sect{2}{The two-cut lemma}
+Suppose \(m\ge56\). Reverse the lists and their order if necessary so the new question \(A_i:B_j\) has \(i\le\cl{m/2}\). Consider \(i\ge28\). The left fact remains in the prefix, the right fact in the suffix. Both cuts in the argument share a \(B\), so the budgets \(h\) and \(d+1-h\) suffice. Put \(w=W(a,b,d)\) and define
+\[
+ I_h=[L_h,U_h]=
+ \left[\max\{-114,w+19-W(1,b,d+1-h)\},
+ \ \min\{171,W(a,1,h)\}\right]
+\]
+for \(h_a\le h\le7\) with both weights defined. Call an interval usable if \(U_h-L_h\ge18\).
+
+\boxtext{\hi{Lemma.}\enspace Suppose some usable intervals \(I_p,I_q\) satisfy
+\[
+ U_q-L_p\ge68.
+\]
+Provided the lower length bounds of (1) hold for both children, two cuts suffice for the entire row.}
+
+\sub{Proof}
+At a shared cut, put \(z=19y-31x\). The child excesses are exactly \(z\) and \(E(m,n)+19-z\). Thus \(z\in I_h\) pays for both children. The constants \(-114,171\) merely keep the cuts near the line of slope \(31/19\).
+
+For \(x=i\) choose the smallest \(y=\cl{(31i+L_p)/19}\). Then \(L_p\le19y-31i\le L_p+18\le U_p\). This cut answers every column \(j>y\). For \(x=i-1\) choose the largest \(y'=\fl{(31(i-1)+U_q)/19}\). Its excess lies in \(I_q\) by the same rounding bound. This cut answers every \(j\le y'-1\). They meet because
+\[
+ 19(y+1)\le31i+L_p+18+19\le31(i-1)+U_q.
+\]
+The constant \(68=31+18+19\) pays for the row shift, rounding, and the shared key. Thus \(y'\ge y+1\), as required. \qed
+
+\sub{The unmarked case at full strength}
+For \(a=b=d=0\), \(w=11\) and the table on page 2 gives
+\[
+ I_0=[-22,-2],\qquad I_1=[32,52].
+\]
+Each width is 20 and the outer span is 74. The two explicit cuts therefore work for every interior query at the full \(31/19\) bound. For the other states the verifier takes the smallest lower and largest upper endpoint among usable intervals. It checks the lemma's hypotheses directly, without looping over residues.
+\newpage
+
+\sect{3}{Initial lengths and short rows}
+\sub{Low values of \(n\)}
+For \(26\le m\le55\), check (1) directly in the boundary file of [A] down to \(n=\max(m+R_a+R_b,\fl{8m/5}-7)\). For unmarked endpoints the rows on page 2 cover at least \(\fl{8m/5}-1\). Thus the low-end induction in [A, §5] applies unchanged. Its ordinary step uses the checked diagonal seed, the zero-deficit values for \(18\le m\le50\), and for larger off-diagonal queries two plain cuts at a common height. It uses no periodic offsets. For a marked end, its removal cut costs at most \(h_a\). Clearing both ends leaves \(M=m-x_a-x_b,\ N=n-q_a-q_b\), where \(q_a=y_a-c_a\), and \(M\ge18,\ N\ge M\).
+
+Use the ordinary bound on this smaller state if \(N\le\fl{8M/5}-1\). Otherwise \(N>8M/5-1\). Since \(q_a-8x_a/5\ge R_a-17/5\) at each end, the remaining cases have
+\[
+ m\ge56,\qquad n>1.6m+R_a+R_b-7.8. \tag{2}
+\]
+For ordinary states (2) holds after the low-end step as well.
+
+\sub{The first 27 rows}
+A voluntary cut at either end may settle the entire state in advance. Otherwise check every short row at both orientations. A crossing cut has \(|x-i|\le2\) and \(|y-\fl{31i/19}|\le6\). Use the finite prefix bound \(h\) of [A], passing or removing the left fact as there. If \(r\) is the new suffix label and \(p\) counts removed facts, test
+\[
+ w+31x-19(y-c)\ \le\ W(r,b,d+c+p-h-\delta), \tag{3}
+\]
+where \(\delta=1\) for a voluntary cut and 0 for a crossing reply. Indeed the left side bounds the suffix excess. Voluntary cuts use \(x\le8,\ y\le15\).
+
+Crossing replies cover initial and final intervals of columns. Skip publicly settled cells. In each remaining cell the left end must be unmarked. Either retain the answer \(A_i>B_j\) with a new weight at least \(w\) at budget \(d\), or use a local prefix containing the question. For the latter use \(x\le27,\ y\le52,\ y-c-x\le25\), with unadjusted local deficit \(H\) after answering. As in [A, §3], (3) then uses \(r=c\) and suffix budget \(d+c-H\). The opposite fact stays in the suffix throughout.
+
+All numerical tests involve only \(w\), prefix data and successor weights. They certify every smaller excess in (2) with the same choices.
+\newpage
+
+\sect{4}{Length bounds and the conclusion}
+\sub{All chosen children fit}
+In the interior \(x\in\{i-1,i\}\) and \(-114\le19y-31x\le171\), so \(x\ge27\) and \(y\ge31x/19-6\ge x+R_a\). In all crossing replies \(u=m-x\ge26\). Both the short windows and the large shared cuts give
+\[
+ y-c-x\ \le\ (12/19)i+8 .
+\]
+Equation (2) therefore implies
+\[
+ v-u>R_a+R_b+\tfrac35m-\tfrac{79}{5}-\tfrac{12}{19}\cl{m/2}.
+\]
+The part after \(R_a+R_b\) is positive at \(56,57\) and increases every two steps. For voluntary and local cuts, use \(y-c-x\le25\) in (2) directly. If the left fact transfers to the suffix then \(y-c<s\le8\), leaving room for any new reserve of at most four. A retained answer in the uncut state also fits by (2). The suffix always contains the right fact, whose ranks are at most five and eight.
+
+These checks justify all uses of (1). A voluntary cut, when available, is chosen independently of the next question. Otherwise the preceding arguments work in either orientation. This finishes the induction. The free row at \(d=0\) gives Theorem 1 for \(m\ge26\), and the finite boundary table verifies the stated small endpoints. \qed
+
+\sub{Three blocks for a longer second list}
+A shared cut chosen voluntarily costs the sum of its child budgets, since the shared key cancels the unit cost of the cut. A prefix of size \(x,y\) removes \(x,y-1\) keys. Thus it decreases the excess by \(19(y-1)-31x\). We use three finite unmarked blocks verified in [A]'s boundary data.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+\(x\)&\(y\)&Left bit&Right bit&Budget&Decrease in \(E\)\\
+\midrule
+30&64&0&1&6&267\\
+37&80&0&1&8&354\\
+36&78&1&1&8&347\\
+\bottomrule
+\end{tabular}
+\end{center}
+After the first cut the remaining problem has endpoint bits \(1,0\). Each further copy of the last block preserves these bits and spends eight units to remove 347 units of excess. The first two choices allow the final problem to use one of the budgets on page 2.
+\newpage
+
+\sect{5}{A hand argument for all budgets}
+Suppose \(m\le n\le2m\) and \(E>11\). Put
+\[
+ d=\cl{8(E-11)/347}=8k+r,\qquad 0\le r\le7.
+\]
+Then \(11+347(d-1)/8<E\le11+347d/8\). If \(k=0\), use the free row on page 2, whose entry at \(r\) is at least \(11+\fl{347r/8}\). Lengths \(m<26\) have been checked directly.
+
+\sub{Case \(k\ge1,\ r\ge1\)}
+Start with \((37,80)\) and follow it with \(k-1\) copies of \((36,78)\). The remaining lengths and excess are
+\[
+ u=m-36k-1,\quad v=n-77k-2,\quad
+ E'=E-347k-7\le4+\fl{347r/8}.
+\]
+The last quantity is at most \(W(1,0,r)\) for all seven positive remainders. Moreover \(E'>4+347(r-1)/8\), so \(v\ge u\) once \(u>0\). As \(E\le7m\),
+\[
+ 7u>95k+4+347(r-1)/8.
+\]
+Hence \(u\ge15\), and \(u\ge26\) unless \(k=1,\ r\in\{1,2\}\). The same two entries \(W(1,0,1),W(1,0,2)\) hold for \(15\le u\le25\) by the finite check. Total cost is \(8k+r\).
+
+\sub{Case \(k\ge1,\ r=0\)}
+Start with \((30,64)\) and again use \(k-1\) copies of \((36,78)\). Now \(u=m-36k+6,\ v=n-77k+14\), and
+\[
+ 91-347/8<E'=E-347k+80\le91< W(1,0,2)=104 .
+\]
+Also \(7u>95k+53-347/8\), so \(u\ge15\). Use budget two on the remaining state. The total cost is \(6+8(k-1)+2=8k\). In both cases the final lengths are positive, hence each preceding shared cut is legal. This proves the asserted bound for \(E>11\). For \(E\le11\), Theorem 1 suffices except for its four corrections. The finite checks give the uniform constant 5 there. \qed
+
+\sub{Verification and references}
+\small
+The extension checker verifies 1,213,790 initial inequalities, 2,048 interval conditions and 19,494 short rows. An independent score audit also checks all 19 interior row residues. Both depend on the finite data in [A]. See \texttt{hand/README.md} for commands and scope.
+
+[A]\enspace \emph{Tape merge beyond the golden ratio}, companion draft, \texttt{paired/paired\_merge.pdf}, §§1–5.\\
+{[B]}\enspace Q. Li, X. Sun and J. Zhang. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2016.51}{On the Optimality of Tape Merge of Two Lists with Similar Size}. ISAAC 2016, pp. 51:2–51:3.
+\end{document}

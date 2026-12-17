@@ -1,13 +1,26 @@
 # Tape merge beyond the golden ratio
 
-For two sorted lists of distinct keys, let $M(m,n)$ be the optimal deterministic worst-case comparison count. The [computer-assisted proof](paired/paired_merge.pdf) gives
+For sorted lists of distinct keys, let $M(m,n)$ be the optimal deterministic worst-case comparison count. The [extended proof](hand/extension.pdf) gives
 
-$$M(m,n)=m+n-1\qquad (1\le m\le n\le 13m/8).$$
+$$M(m,n)=m+n-1 \qquad (1\le m\le n\le 31m/19).$$
 
-This exceeds the golden-ratio asymptotic proposed for the optimality threshold in [Li, Sun and Zhang, pp. 51:2–51:3](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51). The exact threshold remains open.
+The ratio $31/19\approx1.63158$ exceeds the golden ratio. This contradicts the deterministic asymptotic for the optimality threshold stated by [Li, Sun and Zhang, pp. 51:2–51:3](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51). The exact threshold remains open.
 
-- [Proof and sources](paired/paired_merge.tex)
-- [Certificate format, verification and reproduction](paired/README.md)
-- [Primary verifier](paired/check.cpp) and [second implementation](paired/audit.cpp)
+The extension also bounds the largest possible saving over tape merge. For all $1\le m\le n\le 2m$,
 
-The finite checks have passed. The mathematical argument awaits external review and has no Lean formalization yet.
+$$m+n-1-M(m,n)\le \max\left(0,\left\lceil\frac{8(19n-31m-5)}{347}\right\rceil\right).$$
+
+The constant 5 can be replaced by 11 for $m\ge16$.
+
+## Read and verify
+
+- [Original 13/8 proof](paired/paired_merge.pdf) and [finite certificate](paired/README.md)
+- [31/19 proof](hand/extension.pdf), [source](hand/extension.tex) and [verification details](hand/README.md)
+
+Run all checks from the repository root with
+
+~~~sh
+bash hand/verify.sh
+~~~
+
+The proof is computer-assisted. Two cuts settle all interior queries by hand once the interval inequalities are given. The initial bounds, boundary replies and numerical inequalities still require finite verification. External review and Lean formalization remain open.
