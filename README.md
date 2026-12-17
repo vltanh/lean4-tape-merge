@@ -1,10 +1,20 @@
 # When is tape merge optimal?
 
-[Read the ten-page hand proof](manuscript/tape_merge.pdf) · [LaTeX source](manuscript/tape_merge.tex) · [Guide to the proof](manuscript/README.md)
+[Complete 13/8 manuscript](hand13/tape_merge_13_8.pdf) · [Guide to the cases](hand13/README.md) · [Ten-page 8/5 proof](manuscript/tape_merge.pdf) · [LaTeX source](manuscript/tape_merge.tex) · [Guide to the proof](manuscript/README.md)
 
 Let $M(m,n)$ be the fewest comparisons needed in the deterministic worst case to merge two sorted lists of distinct keys. An algorithm may compare any pair adaptively. Tape merge compares the two current heads and uses at most $m+n-1$ comparisons.
 
-## Main manuscript
+## A proof by cases through 13/8
+
+The [complete manuscript](hand13/tape_merge_13_8.pdf) gives
+
+$$M(m,n)=m+n-1 \qquad (1\le m\le n,\quad 8n\le13m).$$
+
+For $m\ge15$ the same argument allows $8n\le13m+4$. In particular $13/8>(1+\sqrt{5})/2$ since $13^2-13\cdot8-8^2=1$.
+
+The 11-page induction uses two rounded cuts and 13 endpoint types. The 156-page appendix supplies the short arguments explicitly, including 210 replacement rows and 2,539 numbered deductions. The final ten pages reproduce the elementary results used in the induction. A computer found and checked the cases. The printed deductions can be checked on paper. The [guide](hand13/README.md) gives page ranges and an optional arithmetic check.
+
+## Shorter hand proof through 8/5
 
 **Theorem 1.** For all positive integers $m\le n$,
 
@@ -26,9 +36,9 @@ Computer experiments helped discover the weights and cuts. The manuscript proves
 
 [One more key in the tape merge bound](manuscript/one_more_key.pdf) gives $5n\le8m+3$ with $(9,15)$ excluded. This covers the full $31/19$ interval through $m=26$. The first pair it misses in that interval is $(27,44)$. A search supplied the cuts for the six short bounds. The supplement prints all 146 deductions so that they can be checked from the manuscripts alone.
 
-## A smaller reduction through 13/8
+## Earlier reduction through 13/8
 
-[The seven-page reduction](manuscript/reduction.pdf) uses 13 endpoint types. For any fixed types and first length in the initial range, at most one second length needs checking. Two adjacent roundings handle the interior rows. The implication from 898 short score bounds to the unrestricted ratio $13/8$ is proved by hand. The short bounds are still computer-assisted. [The recurrence and verification instructions](manuscript/README.md#additional-manuscripts) need no precomputed scores.
+[The seven-page reduction](manuscript/reduction.pdf) uses 13 endpoint types. For any fixed types and first length in the initial range, at most one second length needs checking. Two adjacent roundings handle the interior rows. The implication from 898 short score bounds to the unrestricted ratio $13/8$ is proved by hand. This earlier approach uses a computer to prove the short bounds. The new proof above bypasses that recurrence. [The recurrence and verification instructions](manuscript/README.md#additional-manuscripts) need no precomputed scores.
 
 ## Companion result beyond the golden ratio
 
@@ -36,7 +46,7 @@ The [longer proof](derivation/proof.pdf) and its [finite deductions](derivation/
 
 $$M(m,n)=m+n-1 \qquad (1\le m\le n\le 31m/19).$$
 
-The distinction matters because $8/5 < (1+\sqrt{5})/2 < 31/19$. The uniform results crossing the golden ratio still use computation for short merges. It would rule out the deterministic asymptotic for the optimality threshold formulated on pp. 51:2–51:3 of [Li, Sun and Zhang](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51). The exact threshold remains undetermined here.
+Either of the ratios $13/8$ and $31/19$ would rule out the deterministic asymptotic for the optimality threshold formulated on pp. 51:2–51:3 of [Li, Sun and Zhang](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51). The exact threshold remains undetermined here.
 
 Part I gives the induction for first length at least 37 on pages 6–10. Part II records the finite base, including 1,247 exceptional rows and 3,105 auxiliary states. The [verification guide](derivation/README.md) describes the checks and the page index. To rerun the arithmetic checks for this companion only, use the following command from the repository root.
 
