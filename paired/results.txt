@@ -1,0 +1,6 @@
+Local entries checked 2801066
+Boundary-state entries checked 3078324
+Induction base inequalities 5320700
+Voluntary cases 56371
+Periodic query rows 1118215
+PASS

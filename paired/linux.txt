@@ -1,0 +1,11 @@
+Direct counter simulation passed for n=1..65536.
+Certified offsets from the central power of two for n >= 96: [-22, -11, -6, -5, -3, -2, -1, 0, 1, 2, 3, 5, 10]
+Input 336 all nodes certified: False
+     128 +    208    tape worst case    335    optimal
+     128 +     80    tape worst case    207    optimal
+      32 +     48    tape worst case     79    optimal
+      32 +     16    tape worst case     47    unresolved by this test
+       8 +      8    tape worst case     15    optimal
+       4 +      4    tape worst case      7    optimal
+       2 +      2    tape worst case      3    optimal
+       1 +      1    tape worst case      1    optimal

@@ -1,0 +1,3 @@
+Local score checks passed
+Boundary score checks passed in both orientations
+Periodic score checks passed for rows 1 through 43

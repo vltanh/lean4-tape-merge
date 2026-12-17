@@ -1,0 +1,295 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=1.01in,bottom=.98in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,booktabs,xcolor,fancyhdr}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmonofont[Scale=0.89]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{132C40}
+\definecolor{teal}{HTML}{006C69}
+\definecolor{muted}{HTML}{476373}
+\definecolor{tint}{HTML}{ECF5F3}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,pdftitle={Tape merge beyond the golden ratio}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ALGORITHMS\quad / \quad MINIMUM-COMPARISON MERGING}
+\fancyhead[R]{\sffamily\small\color{muted}Research draft\quad 17 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Tape merge beyond the golden ratio}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength\parindent{0pt}\setlength\parskip{5.2pt}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{3pt}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{teal}\large #1\quad}{\sffamily\bfseries\color{ink}\LARGE #2}\par\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\hi}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\ind}[1]{[#1]}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\EE}{\ast}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength\fboxsep{9pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\qed}{\hfill{\color{teal}\rule{5pt}{5pt}}}
+\begin{document}\color{ink}
+\newcommand{\BB}{\mathrm{B}}
+\newcommand{\fr}[1]{\lfloor #1\rfloor}
+\newcommand{\refc}{\mathrm{rev}}
+{\sffamily\bfseries\fontsize{25}{30}\selectfont Tape merge beyond the golden ratio\par}
+\vspace{6pt}
+{\large A computer-assisted lower bound for deterministic comparison merging\par}
+\vspace{10pt}
+Two lists \(A_1<\cdots<A_m\) and \(B_1<\cdots<B_n\) contain distinct keys. A deterministic algorithm may compare any pair, adapt to all previous answers, and use random access. Write \(M(m,n)\) for the minimum worst-case comparison count to find the merged order. Tape merge repeatedly compares the heads and removes the smaller key, so \(M(m,n)\le m+n-1\).
+
+\boxtext{\hi{Theorem.}\enspace For every \(1\le m\le n\le L(m)\),
+\[
+ M(m,n)=m+n-1,\qquad
+ L(m)=\fl{\frac{13m+6}{8}}-\ind{m\in\{7,9,10,12,15\}} .
+\]
+In particular, tape merge is optimal whenever \(n/m\le13/8\). The five adjustments concern the rounded endpoint. All five lengths satisfy the uniform ratio guarantee.}
+
+\sub{Consequence for a conjecture}
+Following Li, Sun and Zhang [1, pp. 51:2–51:3], put
+\[
+ \alpha(m)=\max\{n\ge m:M(m,n)=m+n-1\}.
+\]
+That paper states the conjecture \(\alpha(m)=\varphi m+o(m)\), where \(\varphi=(1+\sqrt5)/2\). The theorem contradicts this asymptotic since
+\[
+ \liminf_{m\to\infty}\frac{\alpha(m)}m\ \ge\ \frac{13}{8}
+ =1.625>\varphi=1.61803398\ldots .
+\]
+Indeed \((13/8)^2-13/8-1=1/64>0\). No monotonicity of \(M\) or \(\alpha\) is assumed. We use the formulation in [1] to distinguish this claim from the probabilistic results in [4]. It leaves randomized merging, the exact threshold and even existence of its limiting ratio unsettled.
+
+\sub{The advance}
+Li, Sun and Zhang proved optimality through \(38/25\) and suggested delaying a split [1,2]. Our preceding draft reached \(8/5\) with one pending answer. Here the adversary may keep one public comparison near each end of a subproblem. When the algorithm switches ends, the first answer can remain available while the second is recorded.
+
+The proof is self-contained given the accompanying finite certificate. Two programs checked the numerical obligations. The mathematical argument and its implementation await external review.
+\newpage
+
+\sect{1}{How the adversary earns comparisons}
+Represent a merge by a word in \(A,B\), reading each letter type in order. The adversary may privately require the first or last letter to be \(B\). Write 1 for such a requirement and 0 for a free endpoint. The algorithm must distinguish \emph{all} merges consistent with the public answers. In particular a private promise never resolves a comparison for the algorithm.
+
+\sub{Two kinds of cut}
+For \(c=0\) concatenate a prefix with \(x,y\) keys and a suffix with \(u,v\) keys. For \(c=1\) share one key, identifying the last \(B\) of the prefix with the first \(B\) of the suffix. The precise sizes and private labels are
+\[
+ (u,v)=(m-x,n-y+c),\qquad
+ (a,b)\longmapsto (a,c),(c,b).
+\]
+Both children must be nonempty, and both must be mixed for a shared cut. Every comparison \(A_i:B_j\) is either internal to one child or crosses the cut in one of two ways.
+\[
+\begin{array}{lll}
+ A_i<B_j &\text{if}& i\le x,\ j>y,\\
+ A_i>B_j &\text{if}& i>x,\ j\le y-c .
+\end{array}\tag{1}
+\]
+An internal comparison with \(i\le x\) keeps its ranks. The other child uses \((i-x,j-y+c)\). This convention assigns a comparison against a shared key to just one child. A previous crossing answer must agree with (1). Previous internal answers are passed to the corresponding children.
+
+\sub{Why child scores add}
+We can ignore queries whose answers are publicly implied. A strategy maintains a possible intended completion satisfying its private conditions throughout play. Combine the two intended completions at a cut, use (1) on crossing queries and run the children independently on internal queries. Consistency follows, and no comparison is charged to two children.
+
+For the lower bound, suppose one child still admits two distinct public completions. Combine each with the other child’s intended word. For a shared key, keep its copy in the varying child and delete its copy from the fixed child before concatenating. All comparisons on the fixed side against the shared key still hold, since that key was at the prescribed extreme there. Every crossing comparison is preserved. These parent completions remain distinct, and they preserve even the answers given before the split.
+
+Thus the algorithm cannot finish while either child is publicly unresolved. This argument works recursively, regardless of how the algorithm interleaves its queries or what it infers about the adversary’s strategy. Private constraints restrict only intended words in this argument.
+
+\boxtext{\hi{Example.}\enspace Sharing \(B_8\) after \(x=5,\ y=8\) puts \(A_5:B_8\) in the prefix and \(A_6:B_8\) in the suffix. Only \(A_5:B_9\) among these three examples is answered by the cut itself.}
+\newpage
+
+\sect{2}{Two public answers in one subproblem}
+A left label \(a\) carries a private endpoint bit and optionally the public fact \(A_r>B_s\). A right label \(b\) uses ranks \(t,f\) counted from the other end, with the order reversed. Its fact in original coordinates is \(A_{m+1-t}<B_{n+1-f}\). Missing ranks are zero. The certificate uses 46 labels, the two choices of the private bit for each of 23 rank pairs including \((0,0)\). Labels 0 and 1 have no pending answer.
+
+\sub{Feasibility and unresolved cells}
+For a state with two facts we require \(r+t\le m,\ s+f\le n\). Each fact must fit the word. In a mixed word the number of required \(B\) endpoints cannot exceed \(n\). A required last \(B\) forbids \(s=n\) in a left fact, and a required first \(B\) forbids \(f=n\) in a right fact.
+
+These tests suffice. Let \(z_i\) be the number of \(B\)'s before \(A_i\). The sequence is nondecreasing, with bounds from the private endpoints. The left fact sets a lower bound \(s\) from \(r\) onward and the right fact an upper bound \(n-f\) through \(m+1-t\). They are compatible by the preceding tests. Ignoring private bounds, the implied public cells are precisely the union
+\[
+ \{i\ge r,\ j\le s\}\ \cup\ \{m+1-i\ge t,\ n+1-j\le f\}.
+\]
+Outside this union the two answers are each publicly possible, as seen by choosing the least or greatest permitted sequence. A missing fact contributes the empty set.
+
+\sub{Accounting}
+Let \(\rho\) be the number of pending facts. A table entry \(d\) certifies at least
+\[
+ m+n-1-d-\rho \tag{2}
+\]
+\emph{further} comparisons. Negative \(d\) is permitted because the pending facts are counted separately. A query can be answered and retained as a new fact at an unused end if the resulting state is feasible and certified at the same \(d\). Its score drops by one, paid for by that query.
+
+For a cut, let \(k\) old facts cross and disappear, and let \(h,l\) be the two child entries. Adding their scores shows that the required parent entry is
+\[
+ \begin{array}{ll}
+ h+l-c-k &\text{for a cut crossing the new query},\\
+ h+l+1-c-k &\text{for a voluntary cut before the next query}.
+ \end{array}\tag{3}
+\]
+Any upper budget on these quantities suffices. A voluntary cut must be chosen independently of the next question. Alternatively, every unresolved question must have a certified reply.
+\newpage
+
+\sect{3}{What the finite files certify}
+The numerical data are proposed inequalities. The programs check sufficient replies to every public query. The proof uses only these checks. The archive includes the search code for reproducibility.
+
+\sub{The local table}
+\texttt{small.dat} treats \(0\le m\le27,\ 0\le n\le52\), with both private bits and at most one public answer of either sign at ranks \(r\le17,\ s\le29\). It stores the \emph{unadjusted} deficit \(D=d+\rho\), so the score is \(m+n-1-D\). An empty word is excluded. A pure word has score zero. A public answer must be compatible with the reserved endpoints.
+
+The local checker uses (1) to route an existing comparison. It can cut voluntarily or cross a new question, with unadjusted costs \(D_L+D_R+1-c\) or \(D_L+D_R-c\). From an ordinary state it can instead pay for a new answer and retain it, using the local entry for that answer minus one. Reversing the word swaps the private labels and reverses the sign.
+
+\sub{The boundary table}
+\texttt{base.dat} stores adjusted \(d\) for \(m\le55,\ n\le135\). It admits the two public facts on page 3. Either table can omit an entry. A missing entry is never used as a strategy. A boundary state can appeal to a local score when the facts fit, and it can use (3) or retain another answer.
+
+There is one more useful combined operation. If the left end has no fact, a fresh query inside a small prefix may be answered there, followed at once by a cut. The opposite fact, if present, must remain internal to the suffix. For local pending deficit \(D\) in the prefix and adjusted suffix budget \(l\), this costs \(D+l-c\) in the parent’s adjusted units. This is (3) after paying for the new answer. The reversed operation is also valid.
+
+\sub{Acyclicity and coverage}
+Check local states first. Within either table use increasing total length, and at equal length use more pending facts first. A proper cut strictly reduces each child’s total length, even with a shared key. Transitions retaining a new answer increase the number of facts. Reversal is a symmetry applied to a strategy, with no circular appeal at the same number of facts. Thus successful checks prove (2) by induction.
+
+At fixed \(i\), cuts crossing a fresh question cover an initial interval \(j\le y-c\) or a final interval \(j>y\). The primary checker propagates these boundaries between rows, then examines uncovered cells individually. The score audit instead routes facts in global coordinates and records covered cells with bit sets.
+
+\sub{A branch where both ends are used}
+Start at \((49,80)\) with \(d=0\). Suppose the first question is \(A_5:B_8\). Cut after \((5,7)\) sharing the last \(B\), with prefix budget zero. In the suffix, answer a query at \((1,2)\) by a plain cut after \((1,1)\), also with prefix budget zero. Formula (3) leaves \((43,73)\) with free endpoints and \(d=1\). Repeating those two moves leaves \((37,66)\) with \(d=2\).
+
+Now answer \(A_5>B_8\) and, if asked from the other end, \(A_{33}<B_{59}\), in local ranks. The boundary table at \((37,66)\) has entry 2 for each of the label pairs \((0,0),(2,0),(2,2)\). The guaranteed remaining counts go from 100 to 99 to 98. Both questions are paid for, and the adversary is still free to choose a cut. This is one possible branch. The full check covers every query.
+\newpage
+
+\sect{4}{An induction with period eight}
+For each label \(a\) the first part of \texttt{table.txt} specifies a minimum budget \(h_a\) and a cut \((x_a,y_a,c_a)\) for removing its public fact from that end. These four entries are zero for labels 0 and 1, where no removal is needed. Write
+\[
+ q_a=y_a-c_a,\qquad R_a=\max(0,q_a-x_a).
+\]
+The checker verifies \(0\le x_a\le4,\ R_a\le4\), and
+\[
+ q_a-\tfrac85 x_a\ \ge\ R_a-\tfrac{17}{5}. \tag{4}
+\]
+For a fact \(A_r>B_s\) the cut satisfies \(x_a<r,\ q_a\ge s\). The removed prefix has no pending fact after the cut. Its entry with the original private bit and right bit \(c_a\) is at most \(h_a+c_a\). Thus (3) charges at most \(h_a\) for removing that end voluntarily. The same calculation applies from the right.
+
+\sub{The periodic table}
+For each ordered pair of labels and \(h_a+h_b\le d\le4\), the file gives eight integers defining
+\[
+ F_{ab,d}(8k+t)=13k+T_{ab,d,t},\qquad 0\le t<8.
+\]
+The checker confirms symmetry in \(a,b\). Here are the ordinary rows for \(d=0\).
+\begin{center}
+\begin{tabular}{cc|rrrrrrrr}
+\toprule
+\(a\)&\(b\)&0&1&2&3&4&5&6&7\\
+\midrule
+0&0&0&2&4&5&7&8&10&12\\
+0&1&0&1&3&4&6&8&9&11\\
+1&1&$-1$&1&2&4&5&7&9&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular \(F_{00,0}(m)=\fl{(13m+6)/8}\). All ordinary rows above are at least \(\fl{8m/5}-1\) for \(m\ge26\). Check one period and use that eight more \(A\)'s increase the latter bound by at most 13.
+
+\boxtext{\hi{Induction claim.}\enspace For every \(m\ge26\) and \(m+R_a+R_b\le n\le F_{ab,d}(m)\), the two-end state has the guarantee (2).}
+
+Induct on \(m+n\), treating larger \(\rho\) first at equal total size. If an available budget exceeds four we use the row for four. Below the minimum we make no claim. All stated ranks fit because \(m\ge26\) and \(n\ge m\). For \(26\le m\le55\) the boundary table verifies the claim down to \(\max(m+R_a+R_b,\fl{8m/5}-7)\). It also verifies the main theorem for \(m\le25\). The low end of the interval is treated next.
+\newpage
+
+\sect{5}{The low end of the interval}
+\sub{Ordinary states}
+The boundary table verifies zero deficit for both private bits in all combinations when \(18\le m\le50,\ m\le n\le\fl{8m/5}-1\). For \(m\ge51\) we need a separate argument only up to \(\fl{8m/5}-8\).
+
+For the diagonal, restrict to immediate crossing cuts. With positive lengths and fixed feasible private bits, adjoining one key of each type does not increase the deficit. Induct on the old total. For a query in the old ranks reuse its old cut, enlarging the suffix. A mixed suffix gains two comparisons by induction. A pure suffix has a plain cut and at most a last-letter condition. Its enlargement forces two comparisons. In \((1,s+1)\) with \(s\ge1\) and last letter free or \(B\), cut off \(B_1\) for a query against \(B_1\), and cut after a \((1,1)\) prefix for any later \(B_j\). The opposite pure type follows by exchanging the letters in these plain cuts.
+
+With exactly one new index, cut plainly after the old lengths, losing the old right constraint on the prefix and leaving a \((1,1)\) suffix. Relaxing a constraint can only help the adversary. With both indices new, reverse the order and use the old-ranks case. This proves the diagonal step. The checker verifies zero immediate deficit at \((20,20)\) with both endpoints \(B\), sufficient for all larger diagonal states.
+
+Now let \(m<n\le\fl{8m/5}-8,\ m\ge51\). Reverse if needed so that \(i\le\lceil m/2\rceil\). Put
+\[
+ y=\min\{n-m+i-1,\max(i,\fl{8i/5}-3)\}.
+\]
+Use a plain cut at \((i,y)\) for \(j>y\) and \((i-1,y)\) otherwise. For \(i\le27\) both prefixes are checked directly for every possible \(y\). For larger \(i\) each has \(x\le y\le\fl{8x/5}-1\). The suffix has \(u\ge25\) and \(v\ge u\). If the first term sets \(y\), then \(v\le u+1\). Otherwise \(v\le8u/5-4\). The finite checks or the induction hypothesis therefore supply zero deficit on both sides.
+
+\sub{States with a pending fact}
+Remove each marked end by its voluntary cut, leaving
+\[
+ M'=m-x_a-x_b,\qquad N'=n-q_a-q_b.
+\]
+Then \(M'\ge18,\ N'\ge M'\). Whenever \(N'\le\fl{8M'/5}-1\), use the ordinary bound on this strictly smaller middle and pay at most \(h_a+h_b\le d\). By (4) this always works for \(n\le\fl{8m/5}-8\). In any pending case still to prove,
+\[
+ n\ \ge\ \fl{8M'/5}+q_a+q_b\ >\ 1.6m+R_a+R_b-7.8. \tag{5}
+\]
+The same strict inequality holds for the remaining ordinary states.
+\newpage
+
+\sect{6}{Covering the high end}
+It remains to handle \(m\ge56\) under (5). Reverse the problem if needed so the new query has \(i\le\lceil m/2\rceil\). Both orientations are checked. In this range the right fact, if any, stays entirely within every suffix used below.
+
+\sub{Cut tests}
+First use \(n=F_{ab,d}(m)\). The periodic verifier may take a voluntary cut with \(x\le8,\ y\le15\) before the query, when there is a left fact. Otherwise it checks every row. A crossing reply has
+\[
+ |x-i|\le2,\qquad |y-\fl{13i/8}|\le6,\qquad c\in\{0,1\}.
+\]
+The left fact can stay in the prefix, cross consistently, or transfer into the suffix. In the last case its new ranks are \(r-x,\ s-y+c\). The new left private bit of the suffix is \(c\). A transfer must use a label in the certificate.
+
+For a voluntary cut or \(i\le27\) use the boundary table for the prefix. For \(i\ge28\) the prefix retains any left fact, and \(x\ge26,\ y\ge x+R_a\), so use the induction hypothesis on that prefix. Use it on the suffix in both cases. Test the budget by (3).
+
+\sub{Uncovered cells}
+Ignore cells implied by the left fact. Each remaining cell outside the crossing intervals must have one of the following replies, both requiring an unmarked left end.
+\begin{itemize}\setlength\itemsep{1pt}
+\item Retain \(A_i>B_j\) as a new left fact and check the periodic bound with the same \(d\) and one more pending fact. This uses the tie order of the induction.
+\item Answer in a local prefix with \(x\le27,\ y\le52,\ y-c-x\le25\), using the combined operation on page 4. Apply induction to the suffix.
+\end{itemize}
+
+\sub{Why the suffix fits}
+In all cases \(u=m-x\ge26\). For a crossing reply \(y-c-x\le5i/8+8\), so
+\[
+ v-u=n-m-(y-c-x)> R_a+R_b+0.6m-15.8-\tfrac58\lceil m/2\rceil .
+\]
+The part following \(R_a+R_b\) is positive from \(m=56\) onward, checking both parities. For a local answer or voluntary cut, use \(y-c-x\le25\) directly in (5). If the left fact transfers, \(y-c<s\le8\), giving more than enough room for the new reserve of at most four. A newly retained fact in an uncut state also fits by (5). This verifies the lower ends of all induction intervals.
+\newpage
+
+\sect{7}{From finite rows to arbitrary lengths}
+The primary check uses \(112\le m\le119\) and \(1\le i\le35\). The larger representative lengths are only a device for checking residues. The lower bounds required to use the induction hypothesis at the actual lengths were verified on page 7.
+
+\sub{Independent periods}
+For \(i\le27\) a shift \(m\mapsto m+8\) adds 13 to the target length and to the appropriate suffix capacity. The prefixes are unchanged. A newly retained fact uses the same shift in the new state’s capacity. Thus every relevant inequality is invariant, including for voluntary cuts.
+
+For \(i\ge28\), all replies used in a row are crossing cuts. Shifting \(i\) by eight moves every tested \((x,y)\) by \((8,13)\), raising the prefix capacity by 13 and lowering the suffix demand and capacity by 13. All cut conditions in the window stay legal. Both boundaries of the covered column intervals shift by 13. In detail, if the least \(y\) for an admissible \(x\ge i\) is \(l\) and the largest \(y-c\) for an admissible \(x<i\) is \(z\), the test is \(l\le z\). Both sides have witnesses in every such row since \(l>0\) and the window lies beyond the implied left cells. The two shifts are independent, so the eight interior rows suffice.
+
+\sub{Moving below the endpoint}
+Within (5), decreasing \(n\) leaves each chosen prefix unchanged and lowers the demand on its suffix. It preserves any test for retaining a new fact in the whole problem. The right fact, expressed in ranks from the right, stays inside the suffix. All remaining columns are therefore covered. A voluntary cut chosen before a query works for the entire state. If one orientation has such a cut, it can be chosen without observing which end the algorithm asks about.
+
+This completes the induction. With both labels free and \(d=0\), (2) gives \(m+n-1\) comparisons. Tape merge attains this upper bound. The small cases on page 5 and the first row there prove the theorem. \qed
+
+\sub{A kernel example}
+Linux \texttt{list\_sort} merges sorted runs using their heads [3]. Its counter gives runs of lengths 128 and 208 for the final merge of 336 distinct records. As \(L(128)=208\), even with random access any deterministic algorithm for that merge needs \textbf{335 comparisons} in the worst case. This counts comparisons between distinct records and excludes scheduling callbacks. It is a statement about that merge alone. It gives no timing prediction for the kernel.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Shorter length & New certified endpoint & Worst-case comparisons there\\
+\midrule
+58 & 95 & 152\\
+128 & 208 & 335\\
+1,000 & 1,625 & 2,624\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+
+\sect{8}{Reproduction and scope of the checks}
+The archive contains the proposed integer bounds, two C++17 programs, their outputs, this source and PDF, and a Python script for the Linux example. From the extracted directory, compile and run \texttt{check.cpp}. The README gives exact commands.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Primary certificate check & Count\\
+\midrule
+Local state bounds & 2,801,066\\
+Boundary state bounds, including reversed states & 3,078,324\\
+Base inequalities for the periodic induction & 5,320,700\\
+Ordered periodic cases discharged by a voluntary cut & 56,371\\
+Remaining representative query rows & 1,118,215\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hi{Primary verifier.}\enspace \texttt{check.cpp} reads the proposed bounds, verifies the finite transitions, checks the diagonal starting point and the auxiliary inequalities, and proves numerical coverage for the two independent residues. It needs no optimization solver. The same checks passed with bounds and undefined-behavior instrumentation enabled.
+
+\hi{Score audit.}\enspace \texttt{audit.cpp} reads the same data separately. It uses direct comparison scores, converts both facts to the original global coordinates, explicitly marks covered cells, and checks both orders of the boundary labels. It tests \(128\le m\le135\) and rows 1 through 43 for the periodic part. It supplements the primary program. The two programs share the mathematical model and the certificate. Neither formalizes the induction or gluing argument in a proof assistant.
+
+\hi{Interpretation.}\enspace A successful check certifies sufficient lower bounds. The table need not give the exact value of any intermediate game. The proof does not show that \(13/8\) is the ultimate ratio of this adversary, or that the algorithm can be improved just above the certified interval.
+
+\sub{Sources}
+\small
+[1]\enspace Q. Li, X. Sun and J. Zhang. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2016.51}{On the Optimality of Tape Merge of Two Lists with Similar Size}. ISAAC 2016, LIPIcs 64, 51:1–51:17. See pp. 51:2–51:3 for the definition of \(\alpha\) and the conjecture addressed here.
+
+[2]\enspace Q. Li, X. Sun and J. Zhang. \href{https://arxiv.org/abs/1610.03266}{Extended version of [1]}, arXiv:1610.03266. The closing discussion proposes delayed splitting informally. The state rules on pages 2–4 specify our own version.
+
+[3]\enspace Linux kernel, \href{https://codebrowser.dev/linux/linux/lib/list_sort.c.html}{lib/list\_sort.c}. See the pending-run invariant and final fold. For motivation, see G. Spelvin’s \href{https://www.mail-archive.com/linux-kernel\%40vger.kernel.org/msg1956135.html}{2019 patch on comparison counts}.
+
+[4]\enspace W. Fernandez de la Vega, S. Kannan and M. Santha. \href{https://doi.org/10.1137/0222019}{Two Probabilistic Results on Merging}. SIAM Journal on Computing, 1993. The deterministic conjecture is cited here in the form explicitly given by [1].
+\end{document}
