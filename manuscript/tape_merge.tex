@@ -1,0 +1,395 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,top=1.04in,bottom=1in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,booktabs,xcolor,fancyhdr}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\definecolor{link}{HTML}{1C5267}
+\definecolor{grayblue}{HTML}{405967}
+\usepackage[pdftitle={Optimality of tape merge through a length ratio of 8/5},colorlinks,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Optimality of tape merge through a length ratio of \(8/5\)}
+\fancyhead[R]{\small\color{grayblue}Research manuscript}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pf}{\par\noindent\textit{Proof.}\enspace}
+\newcommand{\fin}{\unskip\nobreak\hfill\rule{5pt}{5pt}\par}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}[1]{[#1]}
+\newcommand{\secx}[2]{\pdfbookmark[1]{#1. #2}{sec#1}\noindent{\Large\bfseries #1\quad #2}\par\medskip}
+\newcommand{\ord}{\mathbin{/}}
+\newcommand{\sh}{\mathbin{*}}
+\newcommand{\Score}{\mathcal S}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{Introduction}{sec1}
+\begin{center}
+{\fontsize{20}{24}\selectfont\bfseries Optimality of tape merge through a\\[2pt] length ratio of \(8/5\)\par}
+\medskip
+{\small\color{grayblue}Research manuscript \quad 17 December 2026}
+\end{center}
+
+\begin{abstract}
+We prove that merging two sorted lists of \(m\le n\) distinct keys requires \(m+n-1\) comparisons in the deterministic worst case whenever \(5n\le8m+2\). The argument uses three endpoint conditions. Their weights make two ways of splitting a comparison row have exactly the same rounded capacity. For four recurring queries and one additional small case the adversary keeps the answered comparison inside a short prefix. The largest such prefix has lengths \(6,8\). We prove all local inequalities directly. By composing these bounds we also obtain \(M(m,2m)\ge\lceil47m/17\rceil-2\).
+\end{abstract}
+
+\noindent{\large\bfseries 1\quad Introduction}\par\smallskip
+\noindent
+Suppose an algorithm knows the two orders \(A_1<\cdots<A_m\) and \(B_1<\cdots<B_n\). All keys are distinct. The algorithm may compare any pair, adaptively, and must identify the total order. Let \(M(m,n)\) denote the minimum worst-case number of comparisons among deterministic algorithms. Tape merge compares the two remaining heads and outputs the smaller one until one list is empty. It uses at most \(m+n-1\) comparisons.
+
+\begin{theorem}\label{main}
+For every \(1\le m\le n\) with \(5n\le8m+2\), one has \(M(m,n)=m+n-1\).
+\end{theorem}
+
+An alternating input proves the diagonal case. Stockmeyer and Yao~\cite{sy} and Murphy and Paull~\cite{mp} studied the range of approximately equal sizes. Li, Sun and Zhang~\cite[Theorem 1]{lsz} established the sufficient ratio \(38/25\) and surveyed the earlier \(3/2\) results, including work of Christen. Theorem~\ref{main} increases the uniform ratio from \(1.52\) to \(1.60\). For example, at \(m=100\) it gives equality through \(n=160\).
+
+The disjunctive adversary of Knuth~\cite[\S5.3.2]{knuth} answers a comparison by separating the queried keys into different subproblems. Li, Sun and Zhang~\cite[\S7]{long} proposed delaying the split. We use a related form of delay. When a split would lose one comparison, we sometimes keep the compared keys in the same piece and ask how hard that smaller problem remains after disclosing the answer. For example, in a merge of lengths \(6,8\), even after learning \(A_5<B_8\), an algorithm can still be forced to make 13 comparisons.
+
+The main step is to balance two cuts, one just before the queried key in the shorter list and one just after it. Allowing one fewer comparison at a prescribed endpoint raises the numerator of its length bound by \(13=8+5\). This exactly offsets moving the cut by one key in each list. The resulting equality holds before rounding, so one argument covers all interior rows.
+
+Sections 2 and 3 develop the adversary and a simultaneous induction with six cases up to symmetry. Sections 4--6 contain the local proofs and the boundary analysis. Section 7 derives a quantitative bound beyond optimality. No monotonicity conjecture for \(M\) is assumed.
+
+Computer experiments helped identify the weights and short replies. The proof is self-contained. All finite cases are derived here from cuts, counting and alternation.
+\newpage
+
+\secx{2}{Public information and private endpoints}
+\noindent
+A merge is a word in \(A,B\), with the occurrences of either letter in their prescribed order. The adversary may privately require that the first letter, the last letter, or both be \(B\). It may also begin with a public comparison already given to the algorithm.
+
+A \emph{score} \(s\) means the adversary can force at least \(s\) further comparisons. After every answer at least one word must satisfy all public information and the private requirements. Until \(s\) comparisons have been made there must be two distinct words satisfying the public information alone. Once the target is reached one may fix any surviving privately admissible word. Extra private conditions and extra initial public facts can only make a score harder to prove. Reversing both lists and the total order exchanges the ends. We may ignore comparisons whose answers follow from the public information. We call any other cross-list query \emph{fresh}.
+
+\hd{Elementary scores}
+A pure word has score zero. If \(n=m+1\), the word \(BAB\cdots AB\) gives score \(m+n-1\) even with both ends prescribed. For \(n=m\) either alternating word works with at most one end prescribed, choosing its orientation appropriately. Every adjacent unlike pair must be compared, since swapping one unqueried pair preserves the answers. This proof still works with a public fact if the chosen word satisfies it and the two keys of that fact are nonadjacent.
+
+\begin{lemma}[Splitting]\label{glue}
+Split at \(x,y\) into a prefix with lengths \(x,y\) and a suffix with lengths \(m-x,n-y+c\). For a plain cut \(x\ord y\) use \(c=0\). For a shared cut \(x\sh y\) use \(c=1\) and privately require \(B_y\) to be last in the prefix and first in the suffix. Inherit the outer endpoint requirements. Each initial public fact must hold by (1) or be given to the child containing its two keys. If the pieces have scores \(u,v\), a voluntary split gives score \(u+v\). An answer to a fresh query \(A_i:B_j\) gives score \(1+u+v\) if
+\[
+  i>x,\ j\le y-c\quad(A_i>B_j),\qquad\text{or}\qquad
+  i\le x,\ j>y\quad(A_i<B_j).                                      \tag{1}
+\]
+The same sum holds for a fresh query inside a child if its answer is then a public fact in that child and the score there counts only further comparisons.
+\end{lemma}
+
+\pf
+Concatenate the two intended words, identifying the two copies of \(B_y\) at a shared cut. The comparisons in (1) are fixed. Every other cross-list query belongs to exactly one child, including a query involving the pivot. Run the two strategies independently in whatever order the algorithm asks its questions. In particular, until \(u+v\) child comparisons have been made, at least one child has yet to reach its target.
+
+If one child still has two public completions, fix an intended word in the other. Keep the shared key in the varying word and delete it from the fixed word. Every fixed-side answer involving the pivot remains true because it was the adjoining extreme there. The crossing answers also hold. Thus the two parent completions are distinct, even if the pivot is internal to a public completion of the varying word. For an answer inside a child the same argument uses that answer as an additional initial fact. This proves additivity and the additional unit for a fresh answer.\fin
+
+We use nonempty pieces, both mixed at a shared cut. At a plain cut the two new ends are free. If a claim has no initial public facts, write its score as \(m+n-1-d\) and call \(d\) its \emph{deficit}. For a crossing answer, deficits \(h,k\) in the pieces suffice whenever \(h+k\le d+c\). For a voluntary split the corresponding test is \(h+k\le d+c-1\).
+\newpage
+
+\secx{3}{Six simultaneous bounds}
+\noindent
+Use endpoint symbols \(F,B,C\). The symbol \(F\) is free. Both \(B\) and \(C\) require a private \(B\) at that end, and \(C\) allows one unit of deficit. Define \(e_a\) to be the private bit and \(d_a\) the deficit contribution. Give the symbols the following weights.
+\[
+\begin{array}{c|rrr}
+a& F&B&C\\\hline
+e_a&0&1&1\\
+d_a&0&0&1\\
+s_a&0&-3&10
+\end{array}
+\qquad
+ N_{ab}(m)=\fl{\frac{8m+2+s_a+s_b}{5}}.
+\]
+Decrease \(N_{BB}(5)\) from 7 to 6, and \(N_{CC}(1),N_{CC}(3)\) from 6 and 9 to 5 and 8, respectively. All other caps are unchanged.
+
+\begin{lemma}[Endpoint bounds]\label{bounds}
+For \(a,b\in\{F,B,C\}\), the score at lengths \(m,n\) with the prescribed ends is at least
+\[
+               m+n-1-d_a-d_b
+ \quad\text{if}\quad m\ge1,\qquad m+e_ae_b\le n\le N_{ab}(m).          \tag{2}
+\]
+\end{lemma}
+
+The \(FF\) line proves Theorem~\ref{main}. We prove the lemma by induction on \(m+n\). At each total length, first prove the local claims of Sections 4 and 5 of that length, then (2). A claim with public facts may imply a claim of the same length by forgetting facts. All other dependencies in those sections go to shorter lengths. Alternation covers the admissible cases \(n=m,m+1\). With \(m=1\) the only further demands are scores \(2,3,3\) at \(n=3,4,5\), proved in Section 4. If \(n=m+2\) and both ends are prescribed, a positive allowance suffices by voluntarily removing one initial \(B\) and using alternation. With zero allowance (2) then requires \(m\ge6\). Section 5 proves the \(6,8\) case. For \(m>6\), a voluntary \(1\sh2\) with alternating prefix reduces both lengths by one and adds two comparisons. Its suffix is covered by \(BB\) in (2), since \(m-1\ge6\). We may therefore assume
+\[
+                m\ge2,\qquad n\ge\max(m+2,m+1+e_a+e_b).               \tag{3}
+\]
+
+\hd{The two ways to split a row}
+For the query \(A_i:B_j\), write \(k=m+1-i\), its row from the right. First suppose \(i,k\ge2\). For an endpoint \(a\), put
+\[
+ r_a(i)=i+e_a,\quad g_a(i)=\fl{\frac{8i+s_a-1}{5}},\quad
+ G_a(i)=\max\{r_a(i),g_a(i)\}.
+\]
+Before the three corrections the two relevant caps coincide.
+\[
+ \fl{\frac{8i+2+s_a+s_B}{5}}
+   =\fl{\frac{8(i-1)+2+s_a+s_C}{5}}-1=g_a(i).                        \tag{4}
+\]
+Indeed \(s_C-s_B=13\). The maximum in \(G\) changes only \(g_B(2)=2\) to 3. This is justified for the first cap by alternation at \(2,3\) and for the second by score 3 at \(1,4\).
+\newpage
+
+\noindent
+Denote an indicator by \([\,\cdot\,]\). The two corrected values are
+\[
+ P_a(i)=G_a(i)-\ind{a=B,\ i=5},\qquad
+ Q_a(i)=G_a(i)-\ind{a=C,\ i\in\{2,4\}} .
+\]
+Both are at least \(r_a(i)\). By (2) at smaller sizes, \(P_a(i)\) is available for the second length of \(aB\) at first length \(i\), and \(Q_a(i)+1\) for \(aC\) at \(i-1\). These statements concern the available ranges. We invoke induction only at actual child lengths. In either range all lengths down to the lower limit in (2) are allowed.
+
+\begin{lemma}[Row coverage]\label{row}
+Abbreviate \(P=P_a(i),Q=Q_a(i),P'=P_b(k),Q'=Q_b(k)\). Under (3) both directions of a row are covered by crossing answers if
+\[
+                    n\le\min(P+Q',\ Q+P',\ Q+Q').                    \tag{5}
+\]
+\end{lemma}
+\pf
+From the left put \(y=\max(r_a(i),n-Q')\) and use \(i\sh y\) for \(j>y\). The prefix \(aB\) has second length at most \(P\). The suffix \(Cb\) has first length \(k-1\) and second length \(n-y+1\le Q'+1\). Its minimum length follows from \(y\le n-r_b(k)\), by (3) and \(Q'\ge r_b(k)\). The deficits sum to \(d_a+d_b+1\), as permitted by sharing.
+
+From the right, with \(z=\max(r_b(k),n-Q)\), the reflected argument covers \(j\le n-z\). Expanding the two maxima gives \(y+z\le n\) by (3), \(Q\ge r_a(i)\), \(Q'\ge r_b(k)\) and the last inequality in (5). Hence there is no gap.\fin
+
+\hd{Why these weights work}
+The choice \(s_B=-3\) lets a cut removing one key of each list replace a prescribed end by a free one, since \(8-5=3\). To obtain (4) we must then take \(s_C=-3+13=10\). To see the role of the constant 2, temporarily replace it by \(t\). The sum of the numerators of the two uncorrected first caps in (4), at \(i,k\), becomes \(8m+s_a+s_b+2t+2\). Rounding can cost four in the numerator. Thus \(2t+2-4\ge t\) suffices, with equality at \(t=2\).
+
+\hd{Where the row test can fail}
+For integers \(u,v\), the two remainders on division by five give
+\(\fl{u/5}+\fl{v/5}\ge\fl{(u+v-4)/5}\). Since \(i+k=m+1\), (4) yields
+\[
+                G_a(i)+G_b(k)\ge N_{ab}(m).
+\]
+Consequently a failure of (5) requires at least one of the three corrected positions \(B5,C2,C4\), with the numeral now denoting a row from that end. Choose \(C2\) first if present, then \(C4\), then \(B5\), and orient the chosen end to the left.
+
+Every sum in (5) is at least \(g_a(i)-1+k+e_b\). If (5) fails, integrality and \(m=i+k-1\) therefore give
+\[
+               n-m\ge g_a(i)-i+1+e_b .                             \tag{6}
+\]
+The three values before adding \(e_b\) are \(4,5,3\) for \(C2,C4,B5\), respectively. This is the extra room needed by the short replies in Section 6. The first row from either end is treated there directly.
+\newpage
+\secx{4}{Short merges without a public fact}
+\noindent
+Here and below a free end may be prescribed when this gives a convenient lower bound. With both ends prescribed and first length 1, the following scores suffice.
+\[
+\begin{array}{c|rrrrrr}
+ n&2&3&4&5&6&8\\\hline
+ \text{score}&2&2&3&3&3&4
+\end{array}
+\]
+At \(n=2,3\) use \(BAB\) or \(BABB\) and its two adjacent unlike pairs. At \(n=4,5,6,8\) put \(y=2,3,3,4\), respectively. Use \(0\ord y\) for \(j\le y\), \(1\ord y\) otherwise. The mixed child has second length \(n-y\) or \(y\), so the preceding entries prove each claim.
+
+For \(FF\) at \(2,4\) we need score 5. By reversal the first query uses \(A_1\). Among the 15 words, the counts with \(A_1<B_j\) are \(5,9,12,14\) for \(j=1,2,3,4\). One branch always contains at least nine words, requiring four more comparisons.
+
+\hd{Notation for local proofs}
+On row \(i\) a low cut answers \(A_i>B_j\) for small \(j\), and a high cut answers \(A_i<B_j\) for large \(j\). A subscript is the deficit of the prefix. Thus \(1\sh4_{1}\) uses a shared pivot and gives the prefix deficit 1. For a parent deficit \(d\) and subscript \(h\), the required suffix deficit is \(d+c-h\). The two cuts cover the row when \(y_{\rm low}-c_{\rm low}\ge y_{\rm high}\). Equal end conditions permit reflection, so only the nearer half of the rows need be given. The letters in the first column here describe private bits alone. A plain cut creates two free ends, and a shared cut creates two prescribed ends.
+\begin{center}
+\begin{tabular}{@{}lrcccl@{}}
+\toprule
+Ends & \((m,n)\) & \(d\)& Row & Low & High\\\midrule
+\(FF\)&\((4,7)\)&0&1&\(0\ord1_0\)&\(1\sh1_0\)\\
+&&&2&\(1\sh4_1\)&\(2\ord3_0\)\\
+\(BB\)&\((3,7)\)&1&1&\(0\ord2_1\)&\(1\ord2_0\)\\
+&&&2&\(1\ord4_1\)&\(2\ord3_0\)\\
+\(FB\)&\((5,8)\)&0&1&\(0\ord1_0\)&\(1\sh1_0\)\\
+&&&2&\(1\sh4_1\)&\(2\sh2_0\)\\
+&&&3&\(2\ord4_0\)&\(3\sh4_0\)\\
+&&&4&\(3\ord5_0\)&\(4\sh5_0\)\\
+&&&5&\(4\ord7_0\)&\(5\ord7_0\)\\
+\(BB\)&\((6,9)\)&0&1&\(0\ord1_0\)&\(1\ord1_0\)\\
+&&&2&\(1\sh4_1\)&\(2\ord3_0\)\\
+&&&3&\(2\sh5_1\)&\(3\ord4_0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, row 2 at \(4,7\) answers \(j\le3\) with \(1\sh4_1\). The two pieces have lengths \(1,4\) and \(3,4\), giving \(1+3+6=10\) comparisons. For \(j>3\) use \(2\ord3_0\), giving \(1+4+5=10\).
+
+The table uses (2) at smaller total length, alternation, the preceding local bounds and the \(FB\) score at \(3,5\) proved in Section 5. For example the five high cuts at \(5,8\) leave suffixes of lengths \(4,8\), \(3,7\), \(2,5\), \(1,4\) and \(0,1\), with respective deficits \(1,1,1,1,0\). The middle entry \(3,7\) is exactly the preceding \(BB\) bound.
+\newpage
+
+\secx{5}{Keeping a comparison inside a child}
+\noindent
+Write \(R_s\) for a privately prescribed last \(B\) together with the public fact
+\[
+                         A_{m-1}<B_{n+1-s}.
+\]
+Its reflection \(L_s\) prescribes a first \(B\) and records \(A_2>B_s\). The following four scores will be used. Scores here always count comparisons \emph{after} giving the public facts.
+\[
+\begin{array}{c|rrrr}
+ \text{ends}&FR_1&FR_2&BR_2&L_1R_1\\
+ (m,n)&(3,5)&(3,7)&(4,8)&(6,8)\\\hline
+ \text{score}&7&8&10&13
+\end{array}                                                        \tag{7}
+\]
+In particular \(FR_1\) at \(3,5\) proves the extra \(FB\) bound used on the preceding page. Each cut below is followed by its two child scores in parentheses. Their sum plus one gives the required score. The low and high column limits are determined by (1). Every listed pair covers the full row, so one can simply ignore cells already public.
+\begin{center}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Ends & Row & Low cut and scores & High cut and scores\\\midrule
+\(FR_1\)&1&\(0\ord1\ (0,6)\)&\(1\sh1\ (1,5)\)\\
+&2&\(1\ord2\ (2,4)\)&\(2\sh2\ (3,3)\)\\
+&3&\(2\ord4\ (5,1)\)&\(3\ord4\ (6,0)\)\\[2pt]
+\(FR_2\)&1&\(0\ord1\ (0,7)\)&\(1\sh1\ (1,6)\)\\
+&2&\(1\sh4\ (3,4)\)&\(2\ord3\ (4,3)\)\\
+&3&\(2\ord5\ (5,2)\)&\(3\ord5\ (7,0)\)\\[2pt]
+\(BR_2\)&1&\(0\ord1\ (0,9)\)&\(1\ord1\ (1,8)\)\\
+&2&\(1\sh4\ (3,6)\)&\(2\sh3\ (4,5)\)\\
+&3&\(2\sh5\ (5,4)\)&\(3\ord4\ (6,3)\)\\
+&4&\(3\ord6\ (7,2)\)&\(4\ord6\ (9,0)\)\\[2pt]
+\(L_1R_1\)&1&\(0\ord1\ (0,12)\)&\(1\ord1\ (1,11)\)\\
+&2&\(1\ord2\ (2,10)\)&\(2\ord2\ (3,9)\)\\
+&3&\(2\ord3\ (4,8)\)&\(3\ord3\ (5,7)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Checking the children}
+A right fact stays in the suffix when it has at least two \(A\)'s and \(s\) letters \(B\). In the other cuts of this table the fact crosses and follows from (1). Use the reflected rule on the left. The unmarked scores follow from Section 4, alternation or (2) at smaller total length. For example the high cut on row 4 of \(BR_2\) uses \(FB\) by reflection at \(4,6\). The unmarked score 5 at \(2,5\) follows from \(BC\).
+
+For a cut with two facts, consider row 2 of \(L_1R_1\). At \(1\ord2\) the left fact crosses, and the suffix is an alternating \(FR_1\) at \(5,6\). At \(2\ord2\) the word \(BABA\) in the prefix respects \(L_1\). The suffix \(FR_1\) at \(4,6\) gives 9 as shown next.
+\newpage
+
+\noindent
+For \(R_1\), alternation works whenever it fits the lengths and bits in the table, since \(A_{m-1}\) and \(B_n\) are nonadjacent. For \(FR_1\) at \(4,6\) and \(5,7\), split voluntarily at \(3\sh5\) and \(4\sh6\), respectively. The suffix is \(1,2\), the fact crosses, and the prefix uses \(FB\) at \(3,5\) or \(4,6\). The scores are \(7+2\) and \(9+2\). For \(L_1\) use reflection.
+
+All additional \(BR_2\) suffixes have the following voluntary decompositions. They also suffice for \(R_1\) because \(R_2\) implies \(R_1\). In each line the cut places exactly one \(A\) on the right and at least two unshared \(B\)'s there. Thus the fact crosses. The two summands follow from alternation and Section 4.
+\[
+\begin{array}{c|ccccccc}
+ (m,n)&(2,4)&(2,5)&(2,6)&(2,7)&(3,5)&(3,6)&(4,7)\\\hline
+ \text{cut}&1\ord2&1\sh2&1\ord2&1\sh4&2\ord3&2\sh3&3\sh4\\
+ \text{scores}&2+2&2+3&2+3&3+3&4+2&4+3&6+3
+\end{array}
+\]
+For the shared cuts in this display, “unshared” counts the \(B\)'s strictly to the right of the pivot. In particular these include positions \(n-1,n\). This proves (7) in the order displayed. To get \(BR_2\) at \(5,9\), split voluntarily at \(1\sh2\) and keep the fact in the \(4,8\) suffix. The score is \(2+10=12\).
+
+\hd{Four recurring local answers}
+For each query below answer \(A_i<B_j\) and use the indicated shared cut. The prefix begins and ends privately in \(B\). In the first line the intended word \(BABB\) still requires its two adjacent comparisons because the public pair is nonadjacent. In the last line \(L_1R_1\) supplies a stronger state than required.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\((i,j)\)& Cut & Public fact in prefix & Further prefix score\\\midrule
+\((1,3)\)&\(1\sh3\)&\(A_1<B_3\)&2\\
+\((2,5)\)&\(3\sh6\)&\(R_2\)&7\\
+\((4,8)\)&\(5\sh9\)&\(R_2\)&12\\
+\((5,8)\)&\(6\sh8\)&\(R_1\)&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Three scores for the final boundary cases}
+With both ends prescribed, deficit 3 suffices at \(2,9\), \(3,10\) and \(4,12\). We give only the nearer half of the rows. Use the deficit notation of Section 4.
+\[
+\begin{array}{cc|cc}
+ (m,n)& i&\text{low}&\text{high}\\\hline
+ (2,9)&1&0\ord2_1&1\sh2_0\\
+ (3,10)&1&0\ord3_2&1\ord1_0\\
+       &2&1\sh6_3&2\sh5_1\\
+ (4,12)&1&0\ord2_1&1\ord2_0\\
+       &2&1\ord5_2&2\ord5_1
+\end{array}
+\]
+For example the first high cut leaves \(1,8\) at deficit 4. The middle row at \(3,10\) uses \(1,6\) and \(2,5\) in opposite orders. The last two rows use \(CC\) at \(4,10\) and \(2,7\), allowing a free end to be prescribed.
+\newpage
+\secx{6}{Boundary replies and completion of the induction}
+\noindent
+If the query has row 1 from either end, read it from that end. Otherwise apply Lemma~\ref{row} or choose the orientation following (5). The table specifies a low and a high cut. The gap, if present, is the single column not covered by (1). There we answer \(<\) by Section 5. The symbol following each cut is the new left end of the suffix. The far symbol \(b\) is unchanged.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\(a,i\)& Low & High & Gap & Inside prefix & Slacks\\\midrule
+\(F,1\)&\(0\ord1_0\,F\)&\(1\sh1_0\,C\)&---&---&\(5,2\)\\
+\(B,1\)&\(0\ord1_0\,F\)&\(1\ord1_0\,F\)&---&---&\(8,0\)\\
+\(C,1\)&\(0\ord2_1\,F\)&\(1\sh3_1\,C\)&3&\(1\sh3\,C\)&\(0,2,2\)\\
+\(C,2\)&\(1\ord4_1\,F\)&\(2\sh5_1\,C\)&5&\(3\sh6\,C\)&\(2,4,1\)\\
+\(C,4\)&\(3\ord7_1\,F\)&\(4\sh8_1\,C\)&8&\(5\sh9\,C\)&\(1,3,0\)\\
+\(B,5\)&\(4\sh8_1\,B\)&\(5\ord8_0\,F\)&8&\(6\sh8\,C\)&\(3,3,0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\hd{Scores}
+For each crossing cut with suffix symbol \(l\), the displayed prefix deficit is \(d_a+c-d_l\), so Lemma~\ref{glue} applies. The low and high prefixes use alternation, singletons, Section 4 or the smaller bounds \(BC\) at \(2,5\) and \(4,8\), and \(FC\) at \(3,7\). For the four inside replies the required further prefix score is
+\[
+                 x+y-1-d_a-c+d_l .
+\]
+The four values are \(2,7,12,13\), exactly the scores of Section 5. In particular, on row \(B5\), answering \(A_5<B_8\) inside the \(6,8\) prefix earns one comparison and still permits all 13 further comparisons in that prefix.
+
+\hd{Example}
+Read row 4 at a left end \(C\). For \(j\le7\) use \(3\ord7\). For \(j>8\) use \(4\sh8\). If \(j=8\), give \(A_4<B_8\) inside \(5\sh9\). This last reply leaves a suffix of lengths \(m-5,n-8\) with the same symbols. It preserves \(5n-8m\) exactly.
+
+\hd{Sizes}
+The last column lists the slack
+\[
+               s_l-s_a-8x+5(y-c)
+\]
+in the order low, high, inside. Nonnegativity proves the upper bound for the suffix before corrections by subtracting \(5(y-c)-8x\) from \(5n-8m\). For the first three lines (3) gives the required lower bound \(n-y+c\ge m-x+e_le_b\). For the last three use (6). The largest \(y-c-x\) on those lines is \(3,4,3\), respectively.
+
+All cuts leave at least one \(A\). To see the only possible difficulty, suppose the chosen line is \(C2,C4\) or \(B5\) and \(m\le x_{\max}\), where the largest \(x\) is \(i+1\). As \(k\ge2\), we must have \(k=2\). For \(C2\) this means \(m=3\), and (5) holds since the opposite \(P',Q'\) are at least 3, or at least 4 for \(b=C\), and \(N_{CC}(3)=8\). For \(C4,B5\) an opposite \(C2\) takes precedence. Otherwise the minimum in (5) is at least \(7+3=10\) for \(C4\), or \(6+3=9\) for \(B5\). These cover the respective parent caps at \(m=5,6\).
+\newpage
+
+\hd{Corrections}
+It remains to check when the suffix has one of the three decreased caps. For \(BB\) at first length 5 only the low cut on \(B5\) can reach this case. The parent has \(m=9,\ n\le13\), leaving at most \(13-7=6\).
+
+For a \(CC\) suffix the far end is \(C\). Here are all possibilities, grouped by the pair \((X,Y)=(x,y-c)\) removed from the two lengths. The last columns give the parent cap minus \(Y\) at \(m=X+1,X+3\), to compare with 5 and 8. Repeated cuts with the same removal are included once.
+\[
+\begin{array}{c|c|rr}
+ \text{parent} &(X,Y)&m-X=1&m-X=3\\\hline
+ FC&(1,0)&5&8\\
+ CC&(1,2)&5&8\\
+ CC&(2,4)&4&8\\
+ CC&(3,5)&5&9\\
+ CC&(4,7)&5&8\\
+ CC&(5,8)&6&9\\
+ BC&(6,7)&6&9
+\end{array}
+\]
+Each excess is exactly one. The following table gives replacement replies for the affected rows at the parent cap. All other rows still use the preceding argument. Rows are counted from the indicated first end, and reflection is understood for equal ends.
+\[
+\begin{array}{ccr|cc|l}
+  & (m,n) & i &\text{low}&\text{high}&\text{gap reply}\\\hline
+ CC&(6,14)&2&1\ord4_1&2\sh3_0&\\
+ CC&(6,14)&4&\multicolumn{2}{c|}{\text{reflect to row 3 below}}&\\
+ CC&(6,14)&3&2\sh7_2&3\sh7_1& j=7:\ A_3<B_7\text{ in }4\sh8\\
+ CC&(8,17)&4&2\sh9_3&4\sh8_1&\\
+ BC&(7,13)&5&4\sh10_2&5\sh9_1&\\
+ BC&(9,16)&5&4\ord8_1&5\ord8_0&
+\end{array}
+\]
+At \(6,14\) the high cut on row 2 leaves \(4,12\) at deficit 3. On row 3 the two crossing replies give \(1+6+10\) and \(1+8+8\). At the gap the \(4,8\) prefix has public fact \(R_2\) and gives 10 by (7), while the \(2,7\) suffix gives 6 by \(CC\). At \(8,17\) the low cut uses \(2,9\) at deficit 3 and \(6,9\) at deficit zero. Its high cut leaves \(4,10\) at deficit 2. At \(7,13\) the suffixes are \(3,4\) at deficit zero and \(2,5\) at deficit 1. At \(9,16\) both cuts use \(4,8\) at deficit 1 and \(5,8\) at deficit zero.
+
+Every invocation of (2) uses a strictly smaller total length. In particular the \(3,5\) bound with one prescribed end is supplied directly by (7), and the \(6,8\) bound with two prescribed ends follows from the last line of (7). The local proofs require no assumption at the same or a larger total length. This completes Lemma~\ref{bounds} and hence Theorem~\ref{main}.\fin
+\newpage
+
+\secx{7}{How much can a different algorithm save?}
+\noindent
+Write \(S(m,n)=m+n-1-M(m,n)\). The six bounds continue to give information when equality with tape merge is no longer guaranteed. The useful building block is \(CC\) at \(6,14\). Each further copy shares one \(B\), so it adds 6 and 13 keys to the lengths at a cost of two units of deficit.
+
+\begin{corollary}\label{saving}
+Let \(1\le m\le n\le13m/6\). If \(E=5n-8m>2\), write \(E=17h+r\) with \(0\le r<17\). Then
+\[
+                 S(m,n)\le 2h+1+\ind{r\ge13}.
+\]
+In particular, for every positive integer \(m\),
+\[
+                  M(m,2m)\ge \cl{47m/17}-2.
+\]
+\end{corollary}
+
+\pf
+The block \(6,14\) decreases \(E\) by \(5\cdot13-8\cdot6=17\) when removed at a shared cut. Put \(m'=m-6h\) and \(n'=n-13h\). Since \(E\le17m/6\), we have \(m'\ge0\). Also \(5n'-8m'=r\), so \(m'\le n'\le13m'/6\).
+
+For \(m'>0\) use \(h\) copies of \(6,14\) and a terminal piece of lengths \(m',n'\). If \(r\le12\), the \(CF\) bound supplies a prescribed first \(B\) with deficit 1. If \(r\ge13\), then \(m'\ge5\) by \(r\le17m'/6\), and \(n'>m'\). Thus \(CC\) applies with deficit 2 and no correction. Lemma~\ref{glue} adds the deficits across the voluntary shared cuts. If \(m'=0\), then \(n'=0\) and \(h\ge1\). Use \(h-1\) copies of \(6,14\) and one \(6,13\), all with both ends prescribed at deficit 2.
+
+Finally \(2h+\ind{r\ge13}\le\fl{2E/17}\). At \(n=2m\), subtracting \(1+\fl{4m/17}\) from \(3m-1\) proves the claim. The case \(E\le2\) follows from Theorem~\ref{main}.\fin
+
+\hd{Scope}
+The argument proves optimality directly on the stated interval. It leaves open the exact largest \(n\) giving equality for a fixed \(m\). The ratio \(8/5\) is below the golden ratio. In particular this theorem alone does not decide the asymptotic question in \cite[pp.~51:2--51:3]{lsz}. The tight reply on \(C4\) illustrates one obstacle. To guarantee this reply at the cap \(H(m)\) for a fixed pair of symbols \(Cb\) at every sufficiently large size requires \(H(m)\le8+H(m-5)\). Iteration in each residue class gives \(H(m)\le8m/5+O(1)\). This restriction concerns the uniform use of this reply.
+
+\small
+\begin{thebibliography}{9}
+\setlength\itemsep{1pt}
+\bibitem{knuth} D. E. Knuth. \emph{The Art of Computer Programming, Vol. 3: Sorting and Searching}. Second edition, Addison-Wesley, 1998. Section 5.3.2.
+\bibitem{lsz} Q. Li, X. Sun, and J. Zhang. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2016.51}{On the optimality of tape merge of two lists with similar size}. \emph{ISAAC 2016}, LIPIcs 64, 51:1--51:17, 2016.
+\bibitem{long} Q. Li, X. Sun, and J. Zhang. \href{https://arxiv.org/abs/1610.03266}{On the optimality of tape merge of two lists with similar size}. Extended version. arXiv:1610.03266, 2016, Section 7.
+\bibitem{mp} P. E. Murphy and M. C. Paull. Minimum comparison merging of sets of approximately equal size. \emph{Information and Control} 42(1), 87--96, 1979.
+\bibitem{sy} P. K. Stockmeyer and F. F. Yao. On the optimality of linear merge. \emph{SIAM Journal on Computing} 9(1), 85--90, 1980.
+\end{thebibliography}
+\end{document}
