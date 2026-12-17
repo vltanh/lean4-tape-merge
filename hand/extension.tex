@@ -48,11 +48,11 @@ All comparisons between keys in different lists are allowed, in any adaptive ord
 In particular this holds for \(n/m\le31/19=1.6315789\ldots\) at every size.}
 
 \sub{A bound that continues past the threshold}
-\hi{Theorem 2.}\enspace Whenever \(1\le m\le n\le2m\),
+\hi{Theorem 2.}\enspace Whenever \(1\le m\le n\le77m/36\),
 \[
  D(m,n)\ \le\ \max\left\{0,\cl{\frac{8(E(m,n)-5)}{347}}\right\}.
 \]
-The constant 5 can be replaced by 11 for \(m\ge16\). Hence
+The constant 5 can be replaced by 11 for \(m\ge16\). On the outer ray \(M(36t,77t)\ge105t-1\) for every positive integer \(t\). At twice the shorter length we obtain
 \[
  \liminf_{m\to\infty}\frac{M(m,2m)}m\ \ge\ 3-\frac{56}{347}=\frac{985}{347}.
 \]
@@ -115,6 +115,13 @@ For \(x=i\) choose the smallest \(y=\cl{(31i+L_p)/19}\). Then \(L_p\le19y-31i\le
 \]
 The constant \(68=31+18+19\) pays for the row shift, rounding, and the shared key. Thus \(y'\ge y+1\), as required. \qed
 
+\sub{Sharpness of the rounding step}
+For these two cut positions and a fixed family of usable intervals, the span condition is exact for gap-free coverage over all row indices. More generally, replace \(31/19\) by any positive reduced \(Q/P\). Intervals of width at least \(P-1\) work precisely when their largest upper endpoint \(U\) and smallest lower endpoint \(L\) satisfy
+\[
+ U-L\ge Q+2P-1.
+\]
+The preceding proof gives sufficiency. For necessity, take \(Qi+L\equiv1\pmod P\), possible for arbitrarily large \(i\) by coprimality. Even the smallest first height then obeys \(Py=Qi+L+P-1\). The second height must reach \(y+1\), which forces \(Q(i-1)+U\ge Py+P\). Rearranging gives the claim. This criterion concerns the two specified cuts alone.
+
 \sub{The unmarked case at full strength}
 For \(a=b=d=0\), \(w=11\) and the table on page 2 gives
 \[
@@ -176,7 +183,7 @@ After the first cut the remaining problem has endpoint bits \(1,0\). Each furthe
 \newpage
 
 \sect{5}{A hand argument for all budgets}
-Suppose \(m\le n\le2m\) and \(E>11\). Put
+Suppose \(m\le n\le77m/36\) and \(E>11\). Put
 \[
  d=\cl{8(E-11)/347}=8k+r,\qquad 0\le r\le7.
 \]
@@ -188,18 +195,18 @@ Start with \((37,80)\) and follow it with \(k-1\) copies of \((36,78)\). The rem
  u=m-36k-1,\quad v=n-77k-2,\quad
  E'=E-347k-7\le4+\fl{347r/8}.
 \]
-The last quantity is at most \(W(1,0,r)\) for all seven positive remainders. Moreover \(E'>4+347(r-1)/8\), so \(v\ge u\) once \(u>0\). As \(E\le7m\),
+The last quantity is at most \(W(1,0,r)\) for all seven positive remainders. Also
 \[
- 7u>95k+4+347(r-1)/8.
+ 4+347(r-1)/8<E'\le (347u+95)/36 .
 \]
-Hence \(u\ge15\), and \(u\ge26\) unless \(k=1,\ r\in\{1,2\}\). The same two entries \(W(1,0,1),W(1,0,2)\) hold for \(15\le u\le25\) by the finite check. Total cost is \(8k+r\).
+The upper bound follows by substituting \(36n\le77m\), which yields \(36v\le77u+5\). Since \(95/36<4\), we have \(u\ge1\), and \(E'>0\) gives \(v\ge u\). For \(u\ge26\) apply (1). For \(1\le u\le25\) the finite table gives budget \(r\) throughout \(u\le v,\ 36v\le77u+5,\ E'\le4+\fl{347r/8}\). Total cost is \(8k+r\).
 
 \sub{Case \(k\ge1,\ r=0\)}
 Start with \((30,64)\) and again use \(k-1\) copies of \((36,78)\). Now \(u=m-36k+6,\ v=n-77k+14\), and
 \[
  91-347/8<E'=E-347k+80\le91< W(1,0,2)=104 .
 \]
-Also \(7u>95k+53-347/8\), so \(u\ge15\). Use budget two on the remaining state. The total cost is \(6+8(k-1)+2=8k\). In both cases the final lengths are positive, hence each preceding shared cut is legal. This proves the asserted bound for \(E>11\). For \(E\le11\), Theorem 1 suffices except for its four corrections. The finite checks give the uniform constant 5 there. \qed
+Here \(36v\le77u+42\), so \(E'\le(347u+798)/36\). Comparing with the strict lower bound gives \(u\ge3\) and then \(v\ge u\). Apply (1) with budget two, using the finite check for \(1\le u\le25,\ u\le v,\ 36v\le77u+42,\ E'\le91\). Total cost is \(6+8(k-1)+2=8k\). In both cases the final lengths are positive, hence each preceding shared cut is legal. This proves the asserted bound for \(E>11\). For \(E\le11\), Theorem 1 suffices except for its four corrections. The finite checks give the uniform constant 5 there. \qed
 
 \sub{Verification and references}
 \small

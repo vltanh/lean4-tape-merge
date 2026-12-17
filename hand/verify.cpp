@@ -151,7 +151,7 @@ void conclusions(){
         CHECK(free_row[k]>=11+347*k/8);
         if(k)CHECK(marked_row[k]>=4+347*k/8);
     }
-    for(int m=1;m<26;m++)for(int n=m;n<=2*m;n++){
+    for(int m=1;m<26;m++)for(int n=m;36*n<=77*m;n++){
         int E=19*n-31*m;
         int endpoint=(31*m+11)/19-(m==7||m==9||m==12||m==15)+(m==2||m==18||m==21);
         CHECK(endpoint>=31*m/19);
@@ -161,8 +161,13 @@ void conclusions(){
         CHECK(base[m][n][0][0]<=max(0,(8*(E-5)+346)/347));
     }
     CHECK(base[30][64][0][1]<=6&&base[37][80][0][1]<=8&&base[36][78][1][1]<=8);
-    for(int m=15;m<=25;m++)for(int k=1;k<=2;k++)
-    for(int n=m;19*n<=31*m+marked_row[k];n++)CHECK(base[m][n][1][0]<=k);
+    for(int u=1;u<=25;u++)for(int v=u;36*v<=77*u+42;v++){
+        int excess=19*v-31*u;
+        if(excess<=91)CHECK(base[u][v][1][0]<=2);
+        if(36*v>77*u+5)continue;
+        for(int k=1;k<=7;k++)
+            if(excess<=4+347*k/8)CHECK(base[u][v][1][0]<=k);
+    }
 }
 // Optional reconstruction. Start at the finite upper endpoints and lower
 // failing entries. The proof needs any passing array, regardless of origin.

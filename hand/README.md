@@ -14,8 +14,8 @@ This requires Bash, XZ, GNU sha256sum, a C++17 compiler named g++, cmp and Pytho
 
 The first two programs verify the companion result, including the finite data needed here. The extension has two checks of its own.
 
-- [verify.cpp](verify.cpp) checks 1,213,790 initial inequalities and the two-interval condition for 2,048 ordered states. For 1,326 states a voluntary cut works. The remaining 722 states require 19,494 short rows, with 46 retained answers and 55 answers inside local prefixes. It also checks the finite exceptions, the three blocks and the two short terminal bounds used in Theorem 2.
-- [audit.py](audit.py) independently examines the extension transitions using remaining comparison counts. For each state it selects a length attaining the weight exactly and tests actual cuts for all 19 interior row residues. This is a cross-check of the hand lemma. The proof itself uses a rounding inequality valid for all lengths.
+- [verify.cpp](verify.cpp) checks 1,213,790 initial inequalities and the two-interval condition for 2,048 ordered states. For 1,326 states a voluntary cut works. The remaining 722 states require 19,494 short rows, with 46 retained answers and 55 answers inside local prefixes. It also checks the finite exceptions, the three blocks and the short terminal bounds needed through $77/36$ in Theorem 2.
+- [audit.py](audit.py) independently examines the extension transitions using remaining comparison counts. For each state it selects a length attaining the weight exactly and tests actual cuts for all 19 interior row residues. It also checks the savings bound directly through a shorter length of 512. The proof itself uses a rounding inequality valid for all lengths.
 
 The two extensions share the finite inputs and the mathematical model. Neither program verifies the gluing argument or the symbolic induction in a proof assistant. External review remains open.
 

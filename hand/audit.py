@@ -100,3 +100,34 @@ for (a,b,d),v in w.items():
     easy+=audit(m,n,a,b,d)
 print("Direct scores passed for",len(w),"ordered states with",easy,"voluntary cases")
 print("All 19 interior row residues passed in each state")
+
+# Exercise the actual block decompositions through 512, including short
+# suffixes and cases that lie exactly on the outer ray. The unbounded
+# argument is in the paper.
+def block_test(m,n):
+    excess=19*n-31*m
+    c=11 if m>=16 else 5
+    d=max(0,(8*(excess-c)+346)//347)
+    target=m+n-1-d
+    if m<26:
+        assert small_score(m,n,0,0)>=target
+        return
+    k,r=divmod(d,8)
+    if not k:
+        assert bound(m,n,0,0)>=target
+        return
+    x,y=(37,80) if r else (30,64)
+    score=small_score(x,y,0,1)
+    m,n=m-x,n-y+1
+    for _ in range(1,k):
+        score+=small_score(36,78,1,1)
+        m,n=m-36,n-77
+    assert n>=m>=1
+    score+=(small_score if m<26 else bound)(m,n,1,0)
+    assert score>=target
+count=0
+for m in range(1,513):
+    for n in range(m,77*m//36+1):
+        block_test(m,n)
+        count+=1
+print("Savings bound passed for",count,"pairs of lengths through m = 512")
