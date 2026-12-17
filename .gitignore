@@ -1,0 +1,10 @@
+/.lake/
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+__pycache__/
+/paired/check
+/paired/audit
+/paired/*.dat
