@@ -1,0 +1,379 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=1.01in,bottom=.98in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,booktabs,xcolor,fancyhdr}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmonofont[Scale=0.89]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{132C40}
+\definecolor{teal}{HTML}{006C69}
+\definecolor{muted}{HTML}{476373}
+\definecolor{tint}{HTML}{ECF5F3}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,pdftitle={Tape merge through 31/19}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}ALGORITHMS\quad / \quad MINIMUM-COMPARISON MERGING}
+\fancyhead[R]{\sffamily\small\color{muted}Research draft\quad 17 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Tape merge through 31/19 | A proof with explicit cases}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength\parindent{0pt}\setlength\parskip{5.2pt}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{3pt}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{teal}\large #1\quad}{\sffamily\bfseries\color{ink}\LARGE #2}\par\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\hi}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\ind}[1]{[#1]}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\EE}{\ast}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength\fboxsep{9pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\qed}{\hfill{\color{teal}\rule{5pt}{5pt}}}
+\begin{document}\color{ink}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\TT}[1]{\texttt{#1}}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Why tape merge needs every comparison\par}
+\vspace{5pt}
+{\large A two-cut argument through \(31/19\), with the finite cases written out\par}
+\vspace{8pt}
+Two increasing lists contain \(m\) and \(n\) distinct keys, all different across the lists as well. A deterministic algorithm may compare any two keys, in any adaptive order. Let \(M(m,n)\) be the least possible worst-case number of comparisons needed to return their merged order.
+
+\boxtext{\hi{Theorem.}\enspace For \(1\le m\le n\le 31m/19\),
+\[
+                    M(m,n)=m+n-1.
+\]
+In fact the conclusion holds through
+\(\fl{(31m+11)/19}-\ind{m\in\{7,9,12,15\}}+\ind{m\in\{2,18,21\}}\).}
+
+Comparing the two remaining heads until a list empties proves the upper bound. For the lower bound, we construct an adversary. The inequality is strictly beyond the golden ratio because
+\[
+  (31/19)^2-31/19-1=\frac{11}{361}>0.
+\]
+Thus if \(\alpha(m)\) is the largest \(n\ge m\) giving equality, then
+\(\liminf \alpha(m)/m\ge31/19\). This contradicts the deterministic asymptotic
+\(\alpha(m)=\varphi m+o(m)\) stated in [1]. We do not determine the exact threshold.
+
+\sub{The idea in one row}
+Think of the query \(A_i:B_j\) as a cell in row \(i\). Place a cut immediately after \(A_i\), with \(y\) keys from \(B\) on its left. This gives \(A_i<B_j\) for every \(j>y\). A second cut just before \(A_i\), with \(y'\) keys from \(B\) on its left and its last \(B\) shared, gives \(A_i>B_j\) for \(j<y'\). We need \(y'>y\). The challenge is to make both remaining merges hard enough after either answer.
+
+Sharing a key gives a unit of flexibility in the comparison count. We spend it on different sides of the two cuts. For every interior row of the original problem the resulting numerical test is simply
+\[
+    52-(-22)=74\ \ge\ 68.
+\]
+Section 5 derives the number 68. Section 6 gives every boundary reply for the original problem at large sizes. Three individual cells require extra care.
+
+\sub{Scope of the verification}
+This is a case proof. Sections 1–8 give the argument and the rules for reading the appended tables. All witnesses are printed. The tables were found and checked by computer. Their size makes the full verification substantial, even though each entry uses only integer arithmetic and earlier cases. The proof is still computer-assisted. It uses neither of the earlier binary certificates as an assumption.
+
+\vfill
+{\small [1]\enspace Q. Li, X. Sun and J. Zhang, \href{https://doi.org/10.4230/LIPIcs.ISAAC.2016.51}{\emph{On the Optimality of Tape Merge of Two Lists with Similar Size}}, ISAAC 2016, pp. 51:2–51:3.}
+\newpage
+
+\sect{1}{What the adversary must keep possible}
+A word with \(m\) letters \(A\) and \(n\) letters \(B\) specifies a merge, since the occurrences of each letter are in list order. The adversary maintains at least one \emph{intended} word. It may privately require a \(B\) at the first position, the last position, or both. The algorithm must still distinguish every word satisfying the public comparisons. It cannot rely on a private requirement.
+
+\sub{Two endpoint labels}
+Write \(a=(e,r,s)\) at the left and \(b=(g,t,f)\) at the right. The bits \(e,g\) specify the private requirements. Each label may also record one public fact. Its two ranks are positive when present, both zero when absent. The two possible facts, in original coordinates, are
+\[
+                     A_r>B_s,\qquad A_{m+1-t}<B_{n+1-f}.
+\]
+Reversing the order of all keys and numbering each list from the other end interchanges the labels. Put \(\rho=\ind{r>0}+\ind{t>0}\). We say the state has \emph{budget} \(d\) if the adversary can force at least
+\[
+                   m+n-1-d-\rho                                      \tag{1}
+\]
+further comparisons. We may always increase \(d\). A negative \(d\) can be useful since recorded comparisons are already subtracted in (1).
+
+For a mixed word we use only states satisfying
+\[
+         m\ge r+t,\qquad n\ge\max(s+f,e+g,s+g,f+e).                  \tag{2}
+\]
+Indeed the numbers \(z_i\) of \(B\)'s preceding successive \(A_i\)'s are nondecreasing. They lie between \(e\) and \(n-g\), are at least \(s\) for \(i\ge r\), and at most \(n-f\) for \(i\le m+1-t\). The least permitted sequence satisfies all upper bounds by (2). With \(e=g=0\) the least and greatest sequences show that exactly the following public cells are settled, when the corresponding facts are present.
+\[
+        i\ge r,\ j\le s \qquad\text{or}\qquad i\le m+1-t,\ j>n-f. \tag{3}
+\]
+Queries in these rectangles may be discarded. A word of just one letter type has score zero, hence needs \(d\ge m+n-1\), no facts and compatible private requirements.
+
+\sub{Two useful shortcuts}
+\hi{Alternation.} With no facts, an alternating word proves \(d=0\) if \(n=m+1\), or if \(n=m\) and at most one endpoint requires \(B\). Choose its orientation accordingly. Every consecutive pair must be compared. Swapping an unqueried adjacent pair preserves all public answers and yields a different merge.
+
+\hi{Strengthening a child.} At the same lengths we may use a state with more private requirements and stronger public facts. For each required fact this means a present pair \(r'\le r,\ s'\ge s\) at that end. An empty end may gain a fact. If \(d'+\rho'\le d+\rho\), its score suffices. Every intended word remains permitted and every public ambiguity remains an ambiguity for the original child. Use this shortcut only after a strict induction step.
+\newpage
+
+\sect{2}{Cuts and the cost of a reply}
+At \(x,y,c\) split the word into sizes \((x,y)\) and \((u,v)=(m-x,n-y+c)\). For \(c=0\) concatenate two nonempty words. For \(c=1\) require both words mixed, privately reserve their adjoining ends for \(B\) and identify the two copies of \(B_y\). The cut gives
+\[
+ \begin{array}{rcl}
+   i\le x,\ j>y &\Longrightarrow& A_i<B_j,\\
+   i>x,\ j\le y-c &\Longrightarrow& A_i>B_j .
+ \end{array}                                                       \tag{4}
+\]
+Every other comparison belongs to exactly one child, even a comparison with \(B_y\). In the second child its ranks are \(i-x,j-y+c\).
+
+\sub{Why the scores add}
+Run the two child strategies independently. Their intended words glue to a permitted parent word. If one child still has two public completions, fix an intended word of the other child. At a shared cut delete the pivot from the fixed word and keep it in the varying word. Every fixed-side comparison involving the pivot remains true since it occupied the adjoining extreme of the fixed word. All crossing comparisons hold by (4). The two parent completions differ, so the algorithm cannot stop. This argument applies after any interleaving of the questions to the children.
+
+\sub{Passing an old fact to the children}
+Denote an unmarked label of bit \(e\) by \(\bar e=(e,0,0)\). The left label gives the left ends of the two children as follows. Apply the same table to the right label with \(u,v\) in place of \(x,y\), reading from the right and exchanging the children.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Condition & Prefix left & Suffix left & Facts lost\\\midrule
+Absent, or \(r\le x,\ s\le y\) & \(a\)& \(\bar c\)&0\\
+\(r>x,\ s\le y-c\)&\(\bar e\)&\(\bar c\)&1\\
+\(r>x,\ s>y-c\)&\(\bar e\)&\((c,r-x,s-y+c)\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining case \(r\le x,\ s>y\) contradicts (4). We always check that the children are permitted.
+
+\sub{The accounting identity}
+If \(p\) old facts disappear and the child budgets are \(h,k\), their scores sum to \(m+n+c-2-h-k-\rho+p\). A fresh crossing comparison adds one. A voluntary split made before seeing the next query earns nothing. Thus the two sufficient parent budgets are
+\[
+ \boxed{h+k-c-p\ \text{ for a crossing reply},\qquad
+        h+k+1-c-p\ \text{ for a voluntary split}.}                  \tag{5}
+\]
+We may also answer a fresh query and record it at an unused end with the same budget \(d\). The increase of \(\rho\) by one accounts for the comparison. If the query is inside a prefix and we immediately split with the new fact there and all old facts in the suffix, the sufficient budget is \(h+k+1-c\). Section 7 gives the labels in this case.
+\newpage
+
+\sect{3}{A simultaneous induction}
+The first three numerical columns specify the labels. The next four describe how to remove a mark. Write \(F=\bar0,\ B=\bar1\) when referring to labels.
+\begin{center}
+\begin{tabular}{crrr|rrrr|r}
+\toprule
+Label & \(e\)&\(r\)&\(s\)& \(x_a\)&\(q_a\)&\(t_a\)&\(h_a\)& \(R_a\)\\\midrule
+\(F\)&0&0&0&0&0&0&0&0\\
+\(B\)&1&0&0&0&0&1&0&0\\
+\(P\)&0&5&8&4&8&0&1&4\\
+\(Q\)&1&5&8&4&8&0&1&4\\
+\(R\)&0&5&6&4&6&0&0&2\\
+\(S\)&1&3&3&2&3&0&0&1\\
+\(T\)&0&5&4&4&4&1&\(-1\)&0\\
+\(U\)&0&3&1&2&1&1&\(-1\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(R_a=\max(0,q_a-x_a)\). Define
+\[
+ \mu_{ab}=\max(1,r_a+r_b),\qquad
+ \ell_{ab}=R_a+R_b+\ind{t_a=t_b=1\ \text{and}\ U\notin\{a,b\}} .
+\]
+The table \hi{Families} gives 71 triples \(abd\), usable in either orientation. The number after the triple is \(W_{ab,d}\). Put \(C_{ab,d}(m)=\fl{(31m+W_{ab,d})/19}\), replacing the value by \(v\) for each printed pair \(m/v\). The claim for a line is that budget \(d\) holds whenever
+\[
+              m\ge\mu_{ab},\qquad m+\ell_{ab}\le n\le C_{ab,d}(m).  \tag{6}
+\]
+For example \(W_{FF,0}=11,\ W_{FB,0}=-2,\ W_{FB,1}=52\). The \(\TT{FF0}\) line gives the theorem except for the extra points \((18,30),(21,35)\), which have their own lines in \hi{Auxiliary}.
+
+\sub{Order of proof}
+Prove (6) and all the individual states in \hi{Auxiliary} together, by increasing \(m+n\), then decreasing \(\rho\), then increasing \(d\). All claims concern only listed budgets. A proper cut reduces the first parameter in each child. Retaining a new answer increases \(\rho\). We may invoke the same family at budget \(d-1\) if listed and applicable. These are strict induction steps, including when a child is strengthened as in Section 1.
+
+At the lowest lengths in (6), condition (2) follows by substitution from the eight lines above and persists as the lengths increase. The cell \((1,1)\) is publicly unsettled since \(r_a\ne1,\ n>s_b\). A line with no new question possible in the auxiliary table needs only score zero.
+
+\sub{The small upward correction}
+Only \(\TT{FF0}\) at \(m=2\) raises a family above its linear bound. For \(n=4\) there are 15 words. By reversal the first query uses \(A_1\). The counts satisfying \(A_1<B_j\) are \(5,9,12,14\) for \(j=1,2,3,4\), respectively. One branch has at least nine words, requiring four more comparisons.
+\newpage
+
+\sect{4}{Reducing to a strip of lengths}
+First use \(d-1\) whenever available in (6). Otherwise, if either endpoint is marked, try the following voluntary reduction. For a marked \(a\), cut from that end at
+\[
+                 (x,y,c)=(x_a,q_a+t_a,t_a).
+\]
+The fact crosses the cut. The small piece has budget \(h_a+c\). For \(P,Q\) this is the \((4,8)\) case of \(FF1,BF1\), for \(R\) it is \(FF0\) at \((4,6)\), and for \(S,T,U\) use alternation. By (5) the cost is \(h_a\). An unmarked end stays as it is. Removing both marks when present leaves
+\[
+        M=m-x_a-x_b,\quad N=n-q_a-q_b,\quad l=\bar t_a,\quad u=\bar t_b.
+\]
+Here \(M\ge1\) since each marked rank \(r_a=x_a+1\). We have \(N-M\ge t_at_b\) by the definition of \(\ell\), with \(U\) contributing an extra unit. The opposite mark still fits because (6) gives \(m-x_a\ge r_b,\ n-q_a\ge s_b\) for each marked \(a\). Since every listed \(d\ge h_a+h_b\), we are done if \(N\le C_{lu,0}(M)\).
+
+\sub{Unmarked ends}
+Use alternation first. For \(n\ge m+2\) orient a fresh question so \(i\le\cl{m/2}\) and put \(k=m+1-i\). With \(a,b\in\{F,B\}\) let
+\[
+ H_a(i)=\min(C_{aF,0}(i),C_{aF,0}(i-1)),\qquad C_{aF,0}(0)=1.
+\]
+If \(n\le H_a(i)+H_b(k)\), choose \(y\in[i,H_a(i)]\) with \(n-y\in[k,H_b(k)]\). Such a choice exists since \(i+k=m+1\). Both plain cuts \(x=i-1,i\) with this \(y\) have budget zero on both sides, including a singleton if \(x=0\) or \(x=m\). Together they answer the row.
+
+The sole empty interval is \(H_B(2)=1\). By reversal suppose \(a=B,i=2\). The bound on \(n\) forces \(m\ge3\). For \(j\le2\) share at \((1,3,1)\) with budgets \(1,0\). For \(j>2\) use \((2,2,0)\) with budgets \(0,0\). The first prefix is \(BB1\) at \((1,3)\), the second alternates. Both suffixes fit since
+\[
+ n-2\le C_{bF,0}(m-2)-1\le C_{bB,0}(m-1).
+\]
+The last inequality follows from the four unmarked entries and their corrections. For \(m\ge20\) compare \(W_{bF,0}-50\) with \(W_{bB,0}\).
+
+\sub{What remains at \(m\ge37\)}
+Put \(E=19n-31m,\ W=W_{ab,d}\). The remaining queries satisfy \(J\le E\le W\), where we take the first applicable line
+\[
+ J=\begin{cases}
+ W_{ab,d-1}+1&\text{if that entry exists},\\
+ -80&\text{if both ends are unmarked},\\
+ W_{lu,0}+19(q_a+q_b)-31(x_a+x_b)+1&\text{otherwise}.
+ \end{cases}
+\]
+Indeed \(19(C_{aF,0}(s)-s)\ge12s-25\) for \(s\ge1\), so \(19H_a(i)\ge31i-56\). Failure of the two plain cuts gives \(19n>31m-81\). The other lines follow from the failed reductions since \(M\ge29\). All entries give \(J\ge-109\), hence \(n-m\ge18\).
+\newpage
+
+\sect{5}{Two cuts for every interior row}
+Orient the question so \(i\le\cl{m/2}\). Suppose \(i\ge19\). Then \(m\ge37\), and \(x=i\) and \(x=i-1\) both leave at least 18 keys from \(A\) on each side. Use shared cuts. The left mark, if present, stays in the prefix and the right one in the suffix. To see both the length and budget constraints, put
+\[
+                   z=19y-31x .
+\]
+The children's excesses are \(z\) and \(E+19-z\). At prefix budget \(h\), give the suffix \(d+1-h\), as allowed by (5). It suffices that \(L_h\le z\le U_h\), where
+\[
+\begin{aligned}
+ L_h&=\max\{19\ell_{aB}-216,\ W+19-W_{Bb,d+1-h}\},\\
+ U_h&=\min\{216+J+19-19\ell_{Bb},\ W_{aB,h}\}.
+\end{aligned}                                                       \tag{7}
+\]
+Indeed, for a child with \(s\ge18\) keys from \(A\) and excess \(D\), the difference in its lengths is \((D+12s)/19\). Thus \(216=12\cdot18\) enforces the two lower bounds in (6). Both \(B\)-lengths are at least 18, so any original endpoint ranks fit. The weights enforce the upper bounds, since corrections stop at 17.
+
+\boxtext{\hi{Rounding lemma.} If two prefix budgets \(p,q\) satisfy
+\[
+ U_p-L_p\ge18,\quad U_q-L_q\ge18,\quad U_q-L_p\ge68,
+\]
+then two cuts answer every column of row \(i\).}
+
+Choose the first cut at \(x=i\) and the second at \(x=i-1\), with
+\[
+   y=\cl{\frac{31i+L_p}{19}},\qquad y'=\fl{\frac{31(i-1)+U_q}{19}} .
+\]
+In each case rounding costs at most 18 in excess, so both cuts are allowed. Also
+\[
+ 19(y'-y)\ \ge\ U_q-L_p-31-2\cdot18\ \ge\ 1.
+\]
+Consequently \(y'\ge y+1\). The first cut settles \(j>y\) and the second settles \(j\le y'-1\). This proves the lemma. \qed
+
+\sub{The original problem}
+At \(FF0\) the intervals for \(h=0,1\) are \([-22,-2]\) and \([32,52]\). Both widths are 20 and \(52-(-22)=74\). Thus the explicit choices
+\[
+    y=\cl{\frac{31i-22}{19}},\qquad y'=\fl{\frac{31(i-1)+52}{19}}
+\]
+work simultaneously for all column positions and all residues of \(i\). More generally, the next page proves the lemma's three hypotheses for every family using just the endpoint weights. The tight case \(QQ2\) has intervals \([23,41]\) and \([77,95]\), both of width 18.
+\newpage
+
+\sect{5.1}{Seven inequalities for all endpoint pairs}
+Normalize the weights by setting \(k=d-h_a-h_b,\ \lambda_a=W_{aB,h_a}\) and
+\[
+ D_a(j)=W_{aB,h_a+j}-\lambda_a,\qquad Z=W_{ab,d}-\lambda_a-\lambda_b.
+\]
+In the order \(F,B,P,Q,R,S,T,U\), the eight \(\lambda\)'s are
+\((-2,-14,52,41,14,19,-24,-18)\). Reading the \(B\) lines of \hi{Families} gives \(D_a(0)=0,\ D_a(1)=54\) for all labels. The later entries are
+\[
+\begin{array}{c|rrrr}
+a & D_a(2)&D_a(3)&D_a(4)&D_a(5)\\\hline
+F&106&152&196&-\\
+B&106&154&198&244\\
+P,R,S,T&103&-&-&-\\
+Q,U&102&-&-&-
+\end{array}
+\]
+Choose \(p=h_a+v,\ q=h_a+w\) as below. A star means at least one end is marked. For \(k=1\) use the second choice if \(b\) is marked. For \(k\ge3\) both ends are unmarked, and \(k=5\) requires \(BB\).
+
+\begin{center}
+\begin{tabular}{clcrr}
+\toprule
+\(k\)&Range of \(Z\)&\((v,w)\)& Minimum width bound & Bound for \(U_q-L_p\)\\\midrule
+0&14 to 17&\((0,1)\)&18&72\\
+1&68&\((0,1)\) or \((1,2)\)&19&73\\
+2 unmarked&120&\((1,2)\)&21&73\\
+\(2^*\)&114 to 117&\((1,2)\)&20&72\\
+3&164 to 168&\((1,2)\)&19&71\\
+4&210 to 212&\((2,3)\)&27&73\\
+5&258&\((2,4)\)&27&119\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the ranges follow by subtracting the two \(\lambda\)'s in \hi{Families}. Temporarily omit the length constraints in (7). For \(j=v,w\) the width is \(D_a(j)+D_b(k+1-j)-Z-19\). The last column uses \(D_a(w)+D_b(k+1-v)-Z-19\). For example in the starred row at most one end is marked, so the two lower bounds are \(54+102-117-19=20\) and \(106+102-117-19=72\).
+
+\sub{The length constraints do not shorten these intervals}
+The lower endpoint less \(19\ell_{aB}\) is
+\(\lambda_a-19\ell_{aB}+Z+19-D_b(k+1-j)\ge-43-21=-64\).
+For the upper endpoint it suffices to show
+\(\lambda_a+D_a(w)-J+19\ell_{Bb}\le235\). If \(k\ge1\), the previous budget is listed. Substitution gives at most \(91+43=134\), since \(D_a(w)-Z_{\rm prev}-1\le91\) by the two tables and \(19\ell_{Bb}-\lambda_b\le43\).
+For \(k=0\) without marks the expression is at most \(52+80+19=151\). With marks put \(g_a=19q_a-31x_a\). The removal lines give \(\lambda_a-g_a\le25,\ 19\ell_{Bb}-g_b\le67\) and \(J\ge g_a+g_b-13\), so the bound is \(25+54+67+13=159\). Thus the three required inequalities hold in every case. \qed
+\newpage
+
+\sect{6}{The original problem in 18 rows}
+Here is the entire boundary argument for \(FF0\) at \(m\ge37\), using the smaller claims of the simultaneous induction. Write \(x.y.h\) for a plain cut with prefix budget \(h\), and \(x*y.h\) for a shared cut. By (5) the suffix budget is \(c-h\). For the low cut we have \(i>x\), for the high cut \(i\le x\). The column \(j_0\) gives the only column left between the two ranges, when one exists.
+
+\begin{center}
+\begin{tabular}{rllrrr}
+\toprule
+\(i\)& Low cut & High cut & \(j_0\)&Low excess bound&High excess bound\\\midrule
+1&\TT{0.1.0}&\TT{1*1.0}&&\(-8\)&42\\
+2&\TT{1*4.1}&\TT{2*3.0}&&\(-15\)&35\\
+3&\TT{2.4.0}&\TT{3*4.0}&&\(-3\)&47\\
+4&\TT{3*7.1}&\TT{4*6.0}&&\(-10\)&40\\
+5&\TT{4.7.0}&\TT{5*7.0}&&2&52\\
+6&\TT{5*10.1}&\TT{6*9.0}&&\(-5\)&45\\
+7&\TT{6*12.1}&\TT{7*11.0}&&\(-12\)&38\\
+8&\TT{6*12.1}&\TT{8*12.0}&12&\(-12\)&50\\
+9&\TT{8*15.1}&\TT{9*14.0}&&\(-7\)&43\\
+10&\TT{9*17.1}&\TT{11*17.0}&17&\(-14\)&48\\
+11&\TT{10*19.1}&\TT{11*17.0}&&\(-21\)&48\\
+12&\TT{11*20.1}&\TT{12*19.0}&&\(-9\)&41\\
+13&\TT{12*22.1}&\TT{14*22.0}&22&\(-16\)&46\\
+14&\TT{13*23.1}&\TT{14*22.0}&&\(-4\)&46\\
+15&\TT{14*25.1}&\TT{15*24.0}&&\(-11\)&39\\
+16&\TT{15*27.1}&\TT{16*25.0}&&\(-18\)&51\\
+17&\TT{16*28.1}&\TT{17*27.0}&&\(-6\)&44\\
+18&\TT{17*30.1}&\TT{18*29.0}&&\(-13\)&37\\
+\bottomrule
+\end{tabular}
+\end{center}
+The prefixes are the singleton and instances of \(FF0,FB0,FB1\), including the printed corrections. The two right columns are \(11+31x-19(y-c)\), upper bounds on the suffix excess. For plain low cuts these are at most 11, for shared low cuts at most \(-2\), and for shared high cuts at most 52. These are exactly the allowances for \(FF0,BF0,BF1\). Every suffix has at least 19 keys of \(A\), and \(n-m\ge18\) gives the lower length bound.
+
+\sub{The three leftover comparisons}
+At \((8,12)\) answer \(A_8>B_{12}\) inside \(\TT{10*18.0}\). The prefix has left label \((0,8,12)\) and right label \(B\). Its auxiliary line, read in reverse, gives budget 0. The suffix has budget 0 and excess at most \(11+310-323=-2\).
+
+At \((10,17)\) and \((13,22)\) answer \(A_i<B_j\) inside \(\TT{11*17.-1}\) and \(\TT{14*22.-1}\), respectively. In both prefixes the right label becomes \((1,2,1)\). Their auxiliary lines give budget \(-1\), leaving budget 1 for the suffix. The excess bounds are 48 and 46. In each case (5) with the newly recorded fact gives total budget zero.
+
+\sub{A short-size exception worked out}
+At \((m,n)=(26,43)\) the usual reply to \((8,12)\) would leave \((16,26)\), one beyond \(C_{BF,0}(16)=25\). Instead retain \(A_8>B_{12}\) and reverse. The line \(\TT{26 43 F F8.12 0 V 20*32.-1}\) transfers the mark to the right of the prefix as \((1,8-6,12-12+1)=(1,2,1)\). The line \(\TT{20 32 F B2.1 -1}\) gives 51 further comparisons. The suffix \(BF1\) at \((6,12)\) gives 16. Including the first answer yields \(1+51+16=68\), as required.
+\newpage
+
+\sect{7}{How to check every remaining case}
+The appendix is a list of witnesses. Here we specify all the tests on them. Labels such as \(\TT{B2.1}\) mean \((1,2,1)\), and \(\TT{F8.12}\) means \((0,8,12)\). A single letter has its meaning from Section 3. The signed integer in a family name is its budget.
+
+\sub{Reading a move}
+For a crossing cut \(x.y.h\) or \(x*y.h\), compute the other budget from \(k=d+c+p-h\) by Section 2. For a voluntary cut subtract one more. Check the small piece using alternation, the one-letter-type rule, a family, or an auxiliary line. One may use reversal and the strengthening test of Section 1.
+
+A bare \(>\) answers \(A_i>B_j\) and records \((e,i,j)\) on the previously unmarked left at budget \(d\). A sign followed by a cut answers the question inside the prefix. In this case \(i\le x,\ j\le y\), the left end was unmarked, and any old right fact fits the suffix. The suffix has labels \(\bar c,b\) and budget \(d+c-1-h\). The prefix labels are
+\[
+ \begin{array}{c|cc}
+   &\text{left}&\text{right}\\\hline
+   > &(e,i,j)&\bar c\\
+   < &\bar e &(c,x+1-i,y+1-j).
+ \end{array}
+\]
+A trailing \(+\) followed by another cut means a voluntary split of the remaining piece from its left. A trailing \(\sim\) with a cut does the same from its right, reversing that piece first. These signs apply after the first comparison has been paid for.
+
+\sub{Short rows}
+In \hi{Rows} look up the oriented family and take the \(i\)-th number after its name, \(1\le i\le18\). In \hi{Replies} the corresponding line gives the near label, row, low cut, high cut and optional answer. A dash denotes absence. Start the lower covered range at \(j\le s_a\) if \(i\ge r_a\), otherwise at zero. Extend it up to \(y-c\) using the low cut, if present. The high cut covers \(j>y_{\rm high}\). Subtraction gives a gap of at most one. When present, the answer applies at \(j=y_{\rm high}\).
+
+For example \(\TT{FF1}\), row 5, calls for reply 19. The cuts \(\TT{4.7.0}\) and \(\TT{5*8.0}\) leave only \(j=8\). Retain \(A_5>B_8\) as \(P\). The resulting line \(PF1\) has exactly the same weight 64. The two suffix excess bounds are \(64+124-133=55\) and \(64+155-133=86\), within \(FF1\) and \(BF2\) respectively. The shared prefix at \((5,8)\) uses \(FB0\). This example applies after the length reductions and subject to the small-size checks on the next page.
+
+\sub{One check for the infinite range}
+For each move let \((m-X,n-Y,l,u)\) be its final remaining piece and \(f\) the largest listed budget for \(l,u\) no greater than the computed allowance. Use the sizes \((37,55)\) to check that the opposite mark fits the remaining piece at each split and all cuts are legal. The same holds as both lengths grow. The 18 assignments per oriented line give
+\[
+ X\le18,\qquad Y-X+\ell_{lu}\le18,\qquad W_{ab,d}+31X-19Y\le W_{lu,f}. \tag{8}
+\]
+Both first bounds are attained. Since \(m\ge37\) and \(n-m\ge18\), (8) implies (6) for the remaining piece with no corrections. The test at \((37,55)\) concerns dimensions only.
+\newpage
+
+\sect{8}{Finite lengths and completion}
+\sub{An explicit range for each line}
+For each short row take \(\max(\mu_{ab},2i-1)\le m\le36\). Begin with \(m+\ell_{ab}\le n\le C_{ab,d}(m)\). Raise the lower endpoint to at least \(1+C_{ab,d-1}(m)\) when that line exists. If marked, raise it also to \(1+q_a+q_b+C_{lu,0}(M)\) using the removal notation of Section 4. If unmarked, raise it to at least
+\[
+               \max\{m+2,\,1+H_a(i)+H_b(m+1-i)\}.
+\]
+These are exactly the reductions already proved. Remove the individually listed \hi{Exceptions} for this family, \(i,m\). On each remaining run of consecutive \(n\)'s test the same moves as on the previous page. It suffices to verify at both endpoints that
+\[
+ m-X\ge\mu_{lu},\qquad m-X+\ell_{lu}\le n-Y\le C_{lu,f}(m-X).
+\]
+Indeed the opposite mark stays in the remaining piece at the smaller endpoint. The new labels, \(X,Y,f\) and each small piece are then constant on the run, and the remaining \(B\)-length grows by one at each step. All intermediate size conditions persist. No monotonicity of optimal comparison counts is used.
+
+\sub{Exceptions and auxiliary lines}
+An exception gives the family, row, \(m,n\) and a proof for that row. An auxiliary line gives \(m,n,a,b,d\) and a proof for the whole state. A \(\TT{V}\) is a single voluntary cut proving the entire state, even when filed under one row. If any such cut is used, choose it before seeing a query. An \(\TT{R}\) lists crossing cuts followed by individual answers with their coordinates \(i.j\). A leading \(\sim\) before coordinates means to read the printed cell in the original orientation and then reverse the state and change its coordinates to \(m+1-i,n+1-j\) before applying the sign.
+
+For an \(\TT{R}\) line, strike out (3) and the two rectangles (4) of each listed cut. The remaining cells have individual answers. For auxiliary lines with \(a=b\) it suffices to strike out the first \(\cl{m/2}\) rows by reversal. For exceptions check just the indicated row. Check both children of each cut, or the new state of a retained answer, by the lookup rules of Section 7.
+
+For instance, \(\TT{1 4 B B 1 R 0.2.1 1.2.0}\) covers \(j\le2\) by splitting off two \(B\)'s at cost 1, and \(j>2\) by leaving two \(B\)'s on the right at cost 1. The other piece alternates in either case. The line \(\TT{2 1 F F 0 V 1*1.0}\) shares the sole \(B\) between two alternating pairs. Formula (5) gives \(0+0+1-1=0\).
+
+\sub{Conclusion}
+The tables give 408 short-row rules, 1,247 exceptional rows and 5,112 auxiliary states. The latter two tables have \(m\le26,\ n\le43\). Their checks and (7)–(8) finish the simultaneous induction. Reading \(FF0\) and the two auxiliary lines for \((18,30)\) and \((21,35)\) proves the stated rounded bound. At \(m=7,9,12,15\) the corrected values \(11,14,19,24\) are exactly \(\fl{31m/19}\). This proves the uniform assertion as well. \qed
+\end{document}
