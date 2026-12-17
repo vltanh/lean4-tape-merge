@@ -1,8 +1,20 @@
 # When is tape merge optimal?
 
+[31/19 extension](hand31/proof31.pdf) · [Complete 31/19 proof](hand31/tape_merge_31_19.pdf) · [31/19 reading guide](hand31/README.md)
+
 [Complete 13/8 manuscript](hand13/tape_merge_13_8.pdf) · [Guide to the cases](hand13/README.md) · [Ten-page 8/5 proof](manuscript/tape_merge.pdf) · [LaTeX source](manuscript/tape_merge.tex) · [Guide to the proof](manuscript/README.md)
 
 Let $M(m,n)$ be the fewest comparisons needed in the deterministic worst case to merge two sorted lists of distinct keys. An algorithm may compare any pair adaptively. Tape merge compares the two current heads and uses at most $m+n-1$ comparisons.
+
+## Tape merge through 31/19
+
+The [13-page extension](hand31/proof31.pdf) gives
+
+$$M(m,n)=m+n-1 \qquad (1\le m\le n,\quad 19n\le31m).$$
+
+For $m\ge15$ the argument gives $19n\le31m+8$. The key identity $8\cdot31-19\cdot13=1$ limits the possible lengths of an instance beyond the earlier endpoint bounds. Just five uses of unavailable short suffixes survive the length and slack tests. Two cuts in row 3 cover all five.
+
+The [complete proof](hand31/tape_merge_31_19.pdf) includes the 13/8 argument and its printed deductions. Software helped find and check the cases. A reader can verify them on paper, with substantial casework. This argument is independent of the earlier 31/19 calculation below. See the [reading guide](hand31/README.md) for the page ranges, source, and optional checker.
 
 ## A proof by cases through 13/8
 
@@ -40,9 +52,9 @@ Computer experiments helped discover the weights and cuts. The manuscript proves
 
 [The seven-page reduction](manuscript/reduction.pdf) uses 13 endpoint types. For any fixed types and first length in the initial range, at most one second length needs checking. Two adjacent roundings handle the interior rows. The implication from 898 short score bounds to the unrestricted ratio $13/8$ is proved by hand. This earlier approach uses a computer to prove the short bounds. The new proof above bypasses that recurrence. [The recurrence and verification instructions](manuscript/README.md#additional-manuscripts) need no precomputed scores.
 
-## Companion result beyond the golden ratio
+## Earlier computer-assisted proof through 31/19
 
-The [longer proof](derivation/proof.pdf) and its [finite deductions](derivation/cases.pdf) give the stronger, **computer-assisted** claim
+The [longer proof](derivation/proof.pdf) and its [finite deductions](derivation/cases.pdf) give an earlier **computer-assisted** proof of the same ratio
 
 $$M(m,n)=m+n-1 \qquad (1\le m\le n\le 31m/19).$$
 
