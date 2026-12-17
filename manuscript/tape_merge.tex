@@ -380,8 +380,16 @@ For \(m'>0\) use \(h\) copies of \(6,14\) and a terminal piece of lengths \(m',n
 
 Finally \(2h+\ind{r\ge13}\le\fl{2E/17}\). At \(n=2m\), subtracting \(1+\fl{4m/17}\) from \(3m-1\) proves the claim. The case \(E\le2\) follows from Theorem~\ref{main}.\fin
 
+\hd{Comparison with counting}
+For \(8m/5\le n\le2m\) the same proof gives \(M(m,n)\ge(33m+7n)/17-2\). Counting possible merges gives the lower bound \(\lceil\log_2\binom{m+n}{m}\rceil\). The binomial theorem with probabilities \(1/3,2/3\) gives \(\binom{m+n}{m}\le3^m(3/2)^n\). Since \(7/17<\log_2(3/2)\), the gap satisfies
+\[
+ M(m,n)-\log_2\binom{m+n}{m}\ \ge\
+ \left(\frac{47}{17}-\log_2\frac{27}{4}\right)m-2.
+\]
+The coefficient is positive, since \(2^{27}>3^{17}\).
+
 \hd{Scope}
-The argument proves optimality directly on the stated interval. It leaves open the exact largest \(n\) giving equality for a fixed \(m\). The ratio \(8/5\) is below the golden ratio. In particular this theorem alone does not decide the asymptotic question in \cite[pp.~51:2--51:3]{lsz}. The tight reply on \(C4\) illustrates one obstacle. To guarantee this reply at the cap \(H(m)\) for a fixed pair of symbols \(Cb\) at every sufficiently large size requires \(H(m)\le8+H(m-5)\). Iteration in each residue class gives \(H(m)\le8m/5+O(1)\). This restriction concerns the uniform use of this reply.
+The ratio \(8/5\) is below the golden ratio, leaving the asymptotic question in \cite[pp.~51:2--51:3]{lsz} undecided by this proof. For fixed symbols \(Cb\), using the \(C4\) reply at every sufficiently large cap \(H(m)\) would require \(H(m)\le8+H(m-5)\). Iterating in each residue class gives \(H(m)\le8m/5+O(1)\). This restricts only the uniform use of that reply.
 
 \small
 \begin{thebibliography}{9}
