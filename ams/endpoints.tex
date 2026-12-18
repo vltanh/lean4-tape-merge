@@ -1,0 +1,380 @@
+\section{Endpoint bounds beyond the golden ratio}\label{firstcross}
+
+\subsection{A second optimality interval}\label{s4-1}
+\begin{theorem}\label{thm}
+Let \(1\le m\le n\). If \(8n\le13m\), then \(M(m,n)=m+n-1\).
+For \(m\ge15\) the same conclusion holds if \(8n\le13m+4\).
+\end{theorem}
+
+The numerator \(13\) first appears in the balance of the two cuts in \S\,3.3.
+There it is a difference of weights. Here it is the coefficient of \(m\).
+The zero and one deficit bounds for a prescribed end will differ in weight by
+\(22=13+8+1\). The first two summands pay for a shift by one key of each
+list. The last unit lets us shorten one prefix in a critical residue class.
+The extra endpoint types below record answered comparisons that survive a split.
+
+A \emph{mark} \((r,s)\) denotes the public fact \(A_r>B_s\) measured
+from its own end. At the right this means \(A_{m+1-r}<B_{n+1-s}\).
+The symbols \(F,B,C\) retain their private bits and deficits from
+\S\,3.3. All weights are new. The auxiliary claims of this section and
+Appendix~\ref{tables} form one induction. The length estimates are in
+\S\,4.7 and the order of induction is in \S\,4.12.
+
+\subsection{Thirteen endpoint types}\label{s4-2}
+\noindent
+For a type \(a\), the private bit \(e_a\), mark, deficit \(d_a\) and weight \(w_a\) determine the claim. The last two parameters give its lower length limit. For unmarked types \(o_a=0\) and \(t_a=e_a\). For marked types they describe the removal in \S\,4.3.
+\begin{center}
+\begin{tabular}{@{}cccrrrr@{}}
+\toprule
+Type & \(e\) & mark & \(d\) & \(w\) & \(o\) & \(t\)\\\midrule
+\(F\)&0&---&0&0&0&0\\
+\(B\)&1&---&0&$-5$&0&1\\
+\(C\)&1&---&1&17&0&1\\
+\(D\)&0&---&1&22&0&0\\
+\(E\)&1&---&2&36&0&1\\
+\(H\)&0&---&2&41&0&0\\
+\(G\)&1&---&3&54&0&1\\\midrule
+\(P\)&0&$5,8$&2&22&5&0\\
+\(Q\)&1&$5,8$&2&17&5&1\\
+\(R\)&0&$5,6$&1&6&3&0\\
+\(S\)&1&$3,3$&1&8&2&1\\
+\(T\)&0&$5,4$&0&$-10$&1&1\\
+\(U\)&0&$3,1$&0&$-8$&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let \(m_0=19\) when both types lie in \(\{H,G\}\), and \(m_0=15\) otherwise. Define the slack
+\[
+         \sigma=13m+4+w_a+w_b-8n.
+\]
+We claim deficit \(d_a+d_b\) for \(ab\) whenever
+\[
+      m\ge m_0,\qquad n-m\ge o_a+o_b+t_at_b,\qquad \sigma\ge0.       \tag{4.1}
+\]
+The free pair \(FF\) gives the theorem for \(m\ge15\). We prove (4.1) together with the short bounds and the numbered claims of Appendix~\ref{tables}. At fixed \(m+n\), more marks come first, then fewer free private bits. Length takes priority over both. \S\,4.12 details the order of the supplementary claims.
+
+\hd{The narrow range of slack}
+We first dispose of \(\sigma\ge\lambda\), where
+\[
+ \lambda=\begin{cases}
+ 5 &\text{without marks},\\
+ 8 &\text{with a mark and }m<19,\\
+ 2 &\text{with a mark and }m\ge19.
+ \end{cases}
+\]
+For \(\sigma<\lambda\) we have \(n=\fl{(13m+4+w_a+w_b)/8}\). Each such state has a fresh query since \(i=6,j=9\) is outside the two rectangles forced by the marks. The next sections answer an arbitrary fresh query. A comparison already determined by public information may be skipped.
+
+\subsection{Removing excess slack}\label{s4-3}
+\noindent
+Write \(x/y\) for a plain cut and \(x*y\) for a cut sharing one \(B\), setting \(c=0,1\), respectively. The pieces have lengths \(x,y\) and \(m-x,n-y+c\). At the interface both new private bits are \(c\). An answer to a fresh comparison permits the two deficits to sum to \(d+c\) for parent deficit \(d\). A voluntary cut permits \(d+c-1\), by adding the two scores without a new comparison.
+
+These tests are exactly Lemma~\ref{glue}, with the shared key counted in both lengths and the fresh comparison counted once.
+
+\hd{With a mark}
+Suppose \(\sigma\ge\lambda\). Read a marked end from the left. In each column the old fact follows from the cut, since \(r>x\) and \(s\le y-c\). Subscripts are prefix deficits.
+\[
+\begin{array}{c|cccccc}
+ a&P&Q&R&S&T&U\\\hline
+ \text{cut}&4/9_1&4*10_2&4/7_0&1*4_1&3*5_0&1*2_0\\
+ \text{new end }z&F&B&F&B&B&B
+\end{array}                                                        \tag{4.2}
+\]
+The prefixes follow from \S\S\,3.3--3.5 and line 72 of Appendix~\ref{tables} for \(4,9\), forgetting its mark. In each column \(h=d_a+c-1\), \(y-c-x=o_a\), \(e_z=t_a\), and
+\(w_a-w_z+13x-8(y-c)=2\). Thus a voluntary cut removes the mark, preserves the lower limit and costs two slack units. At \(m\ge19\) the remaining first length is at least 15, which suffices since one remaining end is \(F\) or \(B\).
+
+At \(15\le m\le18\) there are at least eight slack units. With two marks, remove both. With one mark and the other end in \(F,B,C\), remove just the mark. In either case the remaining lengths \(u,v\) have \(7\le u\le17\), with one end in \(F,B\) and the other in \(F,B,C\). For remaining types \(z,b\), at remaining slack \(\sigma'\),
+\[
+  5v-8u=\big(u+5(4+w_z+w_b-\sigma')\big)/8 .
+\]
+With two removals \(\sigma'\ge4\), \(u\le16\), giving upper bounds \(2,-1,-4\) for \(FF,FB,BB\) after rounding down. With one removal \(\sigma'\ge6\), \(u\le17\), which also gives at most \(12,9\) for \(FC,BC\). Apply (3.2).
+
+If the opposite end is \(D,E,H,G\), first observe that \(n-m\le o_a+1\) permits removal of the mark followed by alternation. Otherwise change that opposite end by \(D\to C\) or \(H\to E\) at cost five, or by \(E\to D\) or \(G\to H\) at cost six or five. The first two changes strengthen the private condition. The last two voluntarily remove one outer \(B\) by \(0/1_0\). The lower limit holds by the extra room just noted. Induction applies to the changed claim.
+
+\subsection{Interior rows}\label{s4-4}
+\hd{Completing the slack argument}
+With no marks and \(\sigma\ge5\), use alternation for \(n=m,m+1\). Otherwise strengthen \(F,D,H\) to \(B,C,E\), respectively, when possible. Each costs five units. An end \(G\) can be changed to \(H\) by removing an outer \(B\) as above. We are left with two ends in \(\{B,C,E\}\). For \(m>15\) use the voluntary cut \(1*2_0\), preserving the type on the suffix, at cost five. At \(m=15\), the pairs \(BB,BC,CC\) require at most \(n=23,25,28\), covered by (3.2). For \(BE,CE,EE\), slack at least five is at least six, since the three residues modulo eight are \(6,4,7\). Use \(E\to D\). This finishes \S\,4.3 in all cases.
+
+\hd{What must be covered}
+In a fresh query \(A_i:B_j\), a cut with \(x<i,\ y-c\ge j\) separates the keys with \(A_i>B_j\). A cut with \(x\ge i,\ y<j\) does the reverse. Thus for fixed \(i\) two such cuts cover the row if the last low column is at least the high cutoff. If some cells remain, we must answer those separately, counting only further comparisons in a child that receives the answer.
+
+\hd{Two roundings}
+Now \(m\ge15\) and \(0\le\sigma<\lambda\le8\). Orient a fresh comparison \(A_i:B_j\) so \(i\le k=m+1-i\), reversing order and both lists if necessary. At equality put the earlier end in the order \(F,B,C,D,P,Q,R,S,T,U,E,H,G\) first. Write \(a,b\) for the near and far types. Except on the rows in \S\S\,4.5--4.6, put
+\[
+ p=\fl{(13i+w_a-2)/8},\qquad g=\fl{(13i+w_a-1)/8}.
+\]
+The following two cuts cover all columns because \(p\le g\).
+\[
+\begin{array}{c|c|c|c|c}
+ &\text{answer}&\text{cut}&\text{prefix}&\text{suffix}\\\hline
+ j\le g & > &(i-1)*(g+1)&aC&Bb\\
+ j> p   & < &i*p&aB&Cb
+\end{array}                                                       \tag{4.3}
+\]
+Both deficit sums equal \(d_a+d_b+1\). The near mark, if present, lies in the prefix and the far mark lies in the suffix. For \(i\le15\) use the two prefix references in \emph{Regular} in Appendix~\ref{tables}. Otherwise both prefix first lengths are at least 15. Their excesses \(8y-13x\) are at most \(w_a+20,w_a-2\), within the respective limits \(w_a+21,w_a-1\). Their length differences are at least \(6\) since \(i\ge16\) and \(w_a\ge-10\). That covers even \(Q\).
+
+The low and high suffix slacks are respectively
+\[
+ \sigma+8g-13i+8-w_a,\qquad \sigma+8p-13i+9-w_a,
+\]
+both in \([\sigma,\sigma+7]\). The first lengths are \(k,k-1\). We treat these and the exceptional suffixes together in \S\S\,4.7--4.8. The adjacent roundings save a key in the high prefix when \(13i+w_a\equiv1\pmod8\).
+
+\subsection{Exceptional rows at an unmarked end}\label{s4-5}
+\noindent
+For a low entry \(x/y_h\,z\) or \(x*y_h\,z\), use the cut for \(j\le y-c\) and answer \(>\). For a high entry use it for \(j>y\) and answer \(<\). The prefix inherits the old left bit and has right bit \(c\). The subscript is its required deficit and \(z\) is the new left type of the suffix. An inside entry answers the unique missing column, equal to the high entry's \(y\). Give that answer to the indicated prefix before counting its score.
+
+For \(C5,D5\), the answer \(A_5>B_8\) is retained in the whole problem. Types \(Q,P\), respectively, have the same weight and private bit as the old type and one larger deficit. They increase the number of marks. Here \(m_0\) stays at 15. As \(w_b-8(o_b+t_b)\ge-31\), we have \(8(n-m-o_b-t_b)\ge75+4+17-7-31>40\), sufficient for (4.1).
+
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}cccrl@{\hspace{1.8em}}cccrl@{}}\toprule
+$a,i$&Low&High&&Inside&$a,i$&Low&High&&Inside\\\midrule
+$F1$&$0/1_0\,F$&$1*1_0\,C$&&&$E2$&$1*4_1\,E$&$2*3_0\,G$&&\\
+$F5$&$4/7_0\,F$&$5*7_0\,C$&&&$E3$&$1/4_1\,D$&$3*4_0\,G$&&\\
+$F10$&$9*17_1\,B$&$11*17_0\,C$&&$<11*17_0\,C$&$E4$&$3*7_1\,E$&$4/6_0\,H$&&\\
+$F13$&$12*22_1\,B$&$13*20_0\,C$&&&$E5$&$4*10_2\,C$&$5/8_0\,H$&&\\
+$B1$&$0/1_0\,F$&$1/1_0\,F$&&&$E6$&$4*10_2\,C$&$6*9_0\,G$&&\\
+$B2$&$1*4_1\,B$&$2*3_0\,C$&&&$H1$&$0/1_0\,H$&$1*1_0\,G$&&\\
+$B5$&$4*8_1\,B$&$5/8_0\,F$&&$<6*8_0\,C$&$H2$&$1*4_1\,E$&$2*3_0\,G$&&\\
+$B11$&$10*18_1\,B$&$12*18_0\,C$&&$<12*18_0\,C$&$H3$&$2/6_1\,D$&$3*5_0\,G$&&\\
+$B14$&$13*23_1\,B$&$14*21_0\,C$&&&$H4$&$2/6_1\,D$&$4*6_0\,G$&&\\
+$C1$&$0/1_0\,D$&$1/1_0\,D$&&&$H5$&$4/9_1\,D$&$5*8_0\,G$&&\\
+$C2$&$1*4_1\,C$&$2*3_0\,E$&&&$H6$&$4/9_1\,D$&$6/10_0\,H$&&$>8*17_2\,C$\\
+$C4$&$3*7_1\,C$&$4/6_0\,D$&&&$H7$&$6*12_1\,E$&$7*11_0\,G$&&\\
+$C5$&$4*8_1\,C$&$5/8_0\,D$&&$>\,Q$&$H8$&$6*14_2\,C$&$8/13_0\,H$&&\\
+$C8$&$6/12_1\,F$&$8*12_0\,E$&&&$G1$&$0/2_1\,H$&$1*3_1\,G$&&$<1*3_1\,G$\\
+$D1$&$0/1_0\,D$&$1*1_0\,E$&&&$G2$&$1/4_1\,H$&$2*5_1\,G$&&$<3*6_1\,G$\\
+$D2$&$1*4_1\,C$&$2*3_0\,E$&&&$G3$&$2*7_2\,E$&$3*6_1\,G$&&\\
+$D3$&$2/6_1\,F$&$3*5_0\,E$&&&$G4$&$3/9_2\,D$&$4*8_1\,G$&&\\
+$D4$&$3*7_1\,C$&$4*6_0\,E$&&&$G5$&$3/9_2\,D$&$5*10_1\,G$&&$<6*11_1\,G$\\
+$D5$&$4/7_0\,D$&$5*8_0\,E$&&$>\,P$&$G6$&$5*12_2\,E$&$6*11_1\,G$&&\\
+$D6$&$5*10_1\,C$&$6*9_0\,E$&&&$G7$&$5*14_3\,C$&$7*13_1\,G$&&\\
+$D7$&$6*12_1\,C$&$7*11_0\,E$&&&$G9$&$7/16_2\,D$&$9*16_1\,G$&&\\
+$E1$&$0/1_0\,H$&$1/1_0\,H$&&&&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+For instance, \(F10\) has low cutoff \(16\) and high cutoff \(17\). At column \(17\) the high prefix must still force \(27\) comparisons after \(A_{10}<B_{17}\). The suffix keeps one unit of deficit at its near end. The prefix references for both tables are in \emph{Special}.
+
+\subsection{Exceptional rows at a marked end}\label{s4-6}
+\noindent
+A plus sign means a second, voluntary cut from the left of the first suffix. Only the first cut is used to answer the comparison. Each prefix carries its displayed deficit. The terminal letter describes the final suffix.
+
+For a mark \((r,s)\), if \(r\le x\) the entries have \(s\le y\), and the mark stays in the prefix. If \(r>x\) and \(s\le y-c\), the cut gives the fact. Otherwise pass \((r-x,s-y+c)\) to the suffix, with new private bit \(c\). Apply the same rule at a second cut. At every step the opposite end survives in the suffix.
+
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.52}
+\begin{tabular}{@{}ccc@{\hspace{1.8em}}ccc@{}}\toprule
+$a,i$&Low&High&$a,i$&Low&High\\\midrule
+$P1$&$0/2_1\,R$&$1*2_0\,+\,3/7_1\,D$&$R4$&$3*7_1\,C$&$4/6_0\,D$\\
+$P2$&$1/4_1\,+\,3*5_0\,C$&$2/4_0\,+\,2/4_0\,D$&$R5$&$4/9_1\,F$&$5*9_1\,C$\\
+$P3$&$2*9_3\,B$&$4/8_1\,D$&$S1$&$0/2_1\,U$&$1*2_0\,+\,1*4_1\,C$\\
+$P4$&$3*9_2\,C$&$4/8_1\,D$&$S2$&$1*4_1\,C$&$2/3_0\,D$\\
+$P5$&$4/11_2\,F$&$5*11_2\,C$&$S3$&$2/5_1\,F$&$3*5_1\,C$\\
+$Q1$&$0/2_1\,R$&$1*2_0\,+\,3/7_1\,D$&$T1$&$0/1_0\,+\,3*5_0\,B$&$1*1_0\,+\,3*7_1\,B$\\
+$Q2$&$1*4_1\,+\,3*7_1\,C$&$2/3_0\,+\,2/6_1\,F$&$T2$&$1/2_0\,+\,3*5_0\,B$&$2*2_0\,S$\\
+$Q3$&$2*9_3\,B$&$4/8_1\,D$&$T3$&$2/4_0\,F$&$3/4_0\,F$\\
+$Q4$&$3/9_2\,F$&$4/8_1\,D$&$T4$&$3/5_0\,F$&$4*5_0\,C$\\
+$Q5$&$4/10_2\,F$&$5*10_2\,C$&$T5$&$4/7_0\,F$&$5*7_0\,C$\\
+$R1$&$0/2_1\,T$&$1*2_0\,+\,3*7_1\,C$&$U1$&$0/1_0\,F$&$1/1_0\,F$\\
+$R2$&$1/4_1\,+\,3*5_0\,B$&$2*4_1\,S$&$U2$&$1/2_0\,F$&$2*2_0\,C$\\
+$R3$&$2/6_1\,F$&$4/6_0\,D$&$U3$&$2/4_0\,F$&$3*4_0\,C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{An example with two cuts}
+Read \(P2\) at \(j\le4\). The first cut \(1/4_1\) changes \((5,8)\) to \((4,4)\). The second cut \(3*5_0\) forces that fact across the two pieces. After both cuts we have removed \(4,8\) keys and the remaining end is \(C\). The prefix deficits total 1. Including \(C\) gives 2, the original contribution of \(P\), as permitted by one shared key and one voluntary split. The slack change is \(8\cdot8-13\cdot4+17-22=7\).
+
+On \(R2\) at \(j>4\), the cut \(2*4_1\) changes \((5,6)\) to \((3,3)\) with a prescribed \(B\). This is type \(S\), for which the exact slack change is zero. Such equalities are the reason for retaining the public comparison through a split.
+
+\subsection{How short can the suffix be?}\label{s4-7}
+\noindent
+In a reply with one or two cuts let \(X=\sum x\), \(Y=\sum(y-c)\), \(h\) be the sum of the prefix deficits, \(q=\sum c\), and \(p'\) the number of cuts. Write \(z\) for the new near end. Put \(u=m-X,\ v=n-Y\). Then
+\[
+ h+d_z\le d_a+q-(p'-1),\qquad
+ \delta=8Y-13X+w_z-w_a\ge0 .                                       \tag{4.4}
+\]
+These are respectively score addition and the gain in slack. For (4.3) they follow from \S\,4.4. For the two preceding tables add the displayed subscripts and substitute the weights. In particular \(x_{\rm low}<i\le x_{\rm high}\) for the first cuts, and \(y_{\rm high}\le y_{\rm low}-c_{\rm low}\) except at the nine indicated gaps, where the difference is one.
+
+\hd{The first length}
+In (4.3), \(X\le i\) and \(m\ge\max(15,2i-1)\), so \(u\ge7\). In the exceptional tables \(X\le\max(8,2i-8)\), again giving \(u\ge7\). If the new near end carries a mark then \(X\le2\), so \(u\ge13\). The two answers without a cut were settled separately in \S\,4.5.
+
+\hd{The second length}
+We claim
+\[
+ L=5\max(15,2i-1)+w_a-8(Y-X+o_z+t_z)\ \ge\ 20.                      \tag{4.5}
+\]
+In (4.3) the last parenthesis is \(g-i+2\) on the low side and \(p-i\) on the high side. Hence \(L\ge5(\max(15,2i-1)-i)-15\ge20\). For the exceptional entries the following are the minima of (4.5) and the maxima of \(\delta\). Each column uses only the rows with the indicated first letter.
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+a&F&B&C&D&P&Q&R&S&T&U&E&H&G\\\hline
+\min L&31&36&44&49&41&36&41&59&41&51&63&44&57\\
+\max\delta&8&13&13&8&20&20&20&20&16&16&13&8&7
+\end{array}
+\]
+For example the inside entry of \(F10\) has \(X=11,Y=16,z=C\), giving \(L=95-48=47\). Its low cut gives \(95-8(16-9+1)=31\).
+
+Now \(w_b-8o_b\ge-23\). Consequently
+\[
+ 8(v-u-o_z-o_b-t_zt_b)\ \ge\ L+4-23-\sigma\ \ge -6 .
+\]
+As a multiple of eight the left side is nonnegative. This also puts the far mark, if any, inside the suffix because \(u\ge7\) and \(v\ge7+o_b\ge s_b\) for mark \((r_b,s_b)\). Thus the cuts fit, including their shared keys. The new slack is \(\sigma+\delta\). Only the lower limit on the first length in (4.1) can fail.
+
+\subsection{Working backwards from a missing bound}\label{s4-8}
+\noindent
+For \(ab\) set \(m_* =13\) with two marks and \(7\) otherwise. Extend the conclusion of (4.1) to the following shorter lengths, except at the printed omissions. The range is
+\[
+ m_*\le m<m_0,\qquad
+ m+o_a+o_b+t_at_b\le n\le\fl{(13m+4+w_a+w_b)/8}.                    \tag{4.6}
+\]
+\S\,4.9 covers an initial interval at once. The table \emph{Short} gives the rest, with 75 dashes where no assertion is made. Only smaller totals are needed as suffixes.
+
+\hd{The inverse test}
+A suffix satisfying (4.1) or an undashed entry of (4.6) is proved by induction. To list all possible failures, start with a dash at \(zb,u,v\), trying both orientations. For a cut in row \(i\) at end \(a\) giving \(z\), the only possible parent has
+\[
+ m=u+X,\qquad n=v+Y,\qquad
+ \sigma=\underbrace{13u+4+w_z+w_b-8v}_{\sigma'}-\delta .
+\]
+Retain the candidate exactly when
+\[
+\begin{split}
+ m&\ge m_0(a,b),\qquad 2i\le m+1,\qquad 0\le\sigma<\lambda(a,b,m),\\
+ n&\ge m+o_a+o_b+t_at_b .
+\end{split}                                                        \tag{4.7}
+\]
+At \(2i=m+1\) also require the order in \S\,4.4. In (4.3) a low cut requires \(z=B,\ i\le u\), and a high cut requires \(z=C,\ i\le u+1\). Either gives \(u\le14\) for a dash and hence \(i\le15\). The remaining cuts are exactly the two small tables. In particular one discards every gain exceeding \(\sigma'\) before testing lengths.
+
+\hd{Discarding whole groups}
+For each possible near type \(z\) of the suffix, record \((u,\sigma')\) at every dash involving \(z\). Keep just the coordinatewise maximal pairs. A cut reaching a dash requires
+\[
+              \max(15,2i-1)-X\le u,\qquad \delta\le\sigma'.
+\]
+Both tests persist on increasing either coordinate. The 27 pairs at the top of \emph{Inverse test} thus suffice to discard cuts. For instance, at \(B\) they are \((11,1),(14,0)\), so gain one requires \(u\le11\) and larger gains never occur at a failure. The bottom table gives the 83 moves passing this test, obtained from (4.3) through row 15 and \S\S\,4.5--4.6. Apply (4.7) to their actual dashes.
+
+\hd{Reading from the other end}
+There are 210 rows after (4.7). Before replacing a row, put \(k=m+1-i\). When \(k\le15\), try the row at \(b,k\). Use it if all suffixes satisfy (4.1), an undashed (4.6), or, for an unmarked suffix, \S\,4.10 or \emph{Ranges}. Indeed \(8\le k\le15\), so the prefix proofs are tabulated. The row inequalities still hold. The only issue in reversing the orientation is the shorter remainder, which we have just checked. A surviving far mark fits by (4.1) or (4.6).
+
+For example \(FF,17,28,8\) would leave \(BF,10,16\). Use \(F10\) instead. The low suffix is \(BF,8,12\) and the high and inside suffixes are \(CF,6,12\), elementary since \(5\cdot12-8\cdot6=12\). Reversal settles 60 rows. The other 150 are in \emph{Escape}, sorted by the omitted suffix up to reversal. Two cuts fail in each of the rows \(FC,15,27,8\) and \(FG,19,38,10\). Use the replacement for the entire row, including the cells covered by the other original cut. A voluntary split proves the whole state.
+
+For instance \(BB,11,17\) has \(\sigma'=1\). At \(T1\) the low reply has \(X=3,Y=5\), so \(m=14\) is too small. The high reply has \(X=4,Y=6\) and gain \(1\). This gives \(TB,15,23\) with slack zero. Its replacement uses \(0/1_0\) for \(j=1\) and \(1/1_0\) for \(j>1\). The first suffix has fact \((5,3)\), implied by \(T\) at \(15,22\). The second has \((4,3)\) at \(14,22\), exactly line 1834. Both have deficit zero.
+
+\subsection{A common bound for short intervals}\label{s4-9}
+\noindent
+A numerical reference in Appendix~\ref{tables} cites a numbered line, a dot cites the elementary facts in \S\,4.10 and a pair of letters cites (4.1). Reverse the ends freely. Stronger private restrictions, stronger public facts and smaller deficits suffice. For example, a mark \((r',s')\) implies \((r,s)\) when \(r'\le r\) and \(s'\ge s\). The two completions in the stronger problem still witness ambiguity.
+
+\hd{Unmarked ranges}
+Write \(U_d(u,e)\) for an entry of \emph{Ranges}, where \(e\) counts prescribed ends. The claim is deficit \(d\) for every unmarked merge with
+\[
+                  u+[e=2]\le v\le U_d(u,e).
+\]
+The lower endpoint allows both prescribed ends. A dash makes no assertion. There is one useful extension rule. Whenever \(d\ge1\) and \(v>u\), a voluntary cut \(0/1_0\) at a prescribed end if possible reduces
+\[
+        (u,v,e,d)\quad\text{to}\quad (u,v-1,\max(0,e-1),d-1).
+\]
+Indeed the removed key meets the private requirement and withdrawing it costs one unit of deficit.
+
+For a paper check of each triple in \emph{Ranges}, take the strongest available \(e\) at each \(v\). Subtract the initial intervals supplied by \S\,4.10, the preceding deficit at the same \(e\), and the preceding deficit shifted by the extension rule. The 91 remaining cases and their proofs are in \emph{Frontier}. For instance at \(u=7,d=3\) the triple is \(18,18,18\). Use \(e=2\) above 7. The preceding triple \(16,16,15\) reaches 15 directly and 17 by the extension rule. Line 879 gives 18. Alternation covers 7.
+
+\hd{Removing the marks}
+For each pair \(ab\) in (4.6), erase each marked end by (4.2). Subtract its \(x,y-c\) from the lengths and replace its type by \(z\), obtaining \(u,v\) and two unmarked types. Let \(e\) count their prescribed ends and \(d\) sum their deficits. Each removal uses exactly the lost deficit contribution. The lower bound in (4.6) becomes \(v\ge u+[e=2]\), because \(y-c-x=o_a\) and \(e_z=t_a\) for a removed type \(a\). With one mark \(u\ge3\), and with two, \(u\ge5\). If a second mark remains, the first removal leaves at least nine \(A\)'s and at least \(9+o_b\) keys of type \(B\) for remaining end \(b\). Thus its ranks fit.
+
+For fixed \(ab,m\) the single test \(n\le U_d(u,e)+\sum(y-c)\) gives the entire initial interval, accounting for 5,995 claims. The table \emph{Short} lists only the upper tail, from the next integer to the cap in (4.6). A dash omits the claim. A numeral proves the original claim directly. The letter \(l\) removes just the left mark by (4.2), and \(y\) removes the right \(G\) by \(0/1_0\), replacing it by \(H\). Use a following reference on the remainder, or (4.6) or (4.1) at that smaller total if none is printed.
+
+For example \(FP\) at \(m=11\) needs \(16\le n\le21\). Removal at \(P\) gives an unmarked problem of lengths \(7,n-9\) at deficit zero. The table gives \(U_0(7,0)=11\), proving all five lengths through 20 at once. Only \(n=21\) needs a separate proof, line 1502.
+
+\subsection{Individual replies and elementary facts}\label{s4-10}
+\noindent
+After \(i.j\), a sign followed by a cut answers that cell inside the prefix. A tilde before the sign reverses the entire state and changes the cell to \((m+1-i,n+1-j)\) before interpreting both sign and cut. Give the prefix the corresponding mark, \((i,j)\) at the left for \(>\) or \((x+1-i,y+1-j)\) at the right for \(<\), using the oriented indices. A sign with a reference alone keeps the answer in the whole merge at deficit \(d+1\).
+
+For example line 118 uses \texttt{AQ/A} at lengths \(3,11\) and deficit 3. Its letter \texttt{Q} at row 2 gives \(1/4_1\) and \(2/6_1\) by \S\,4.11. Its middle row covers \(j\le4\) and \(j>6\) by cuts. At \(j=5\) give \(A_2>B_5\) and use line 116 with an extra prescribed end. At \(j=6\) give \(A_2<B_6\) and use line 117 reversed. In either case the score is \(1+(3+11-1-4)=10\). On line 1 the voluntary split \(1*1_0\) in \(2,1\) gives two scores of one.
+
+\hd{Elementary facts}
+Use score zero for a nonempty pure word satisfying its bits. For mixed lengths without a mark put \(e=e_a+e_b,\ Z=5n-8m\). Alternation gives deficit zero for \(n=m+1\), or \(n=m,\ e\le1\). For \(n\ge m+[e=2]\), Lemma~\ref{bounds} gives the following, strengthening private bits where necessary.
+\[
+\begin{array}{c|l}
+d&\text{condition}\\\hline
+0&Z\le2-3e,\quad\text{except }e=2,\ (m,n)=(5,7)\\
+1&Z\le12\text{ if } e\le1,\quad Z\le9\text{ otherwise}\\
+2&Z\le22,\quad (m,n)\notin\{(1,6),(3,9)\}
+\end{array}
+\]
+For \(m=1,\ n=2,3,4,5,6,8\), the scores are \(2,2,3,3,3,4\). Use also the local bounds of \S\S\,3.4--3.5, with the indicated private bits.
+\[
+\begin{array}{c|ll}
+d&\text{ends}& (m,n)\\\hline
+0& FF&(2,4),(4,7)\\
+0& FB&(3,5),(5,8)\\
+0& BB&(6,9),\ (m,m+2)\text{ for }m\ge6\\
+1& BB&(3,7)\\
+3& BB&(2,9),(3,10),(4,12)
+\end{array}
+\]
+For a single left mark \((r,s)\), alternation works at \(n=m+1,\ r>s\), or \(n=m,\ e\le1,\ r\ge s+2\) since the marked pair is nonadjacent. The remaining elementary facts are \S\,3.5, reflected when convenient. The mark is on the first prescribed end.
+\[
+\begin{array}{c|cll}
+d&\text{ends}&\text{mark}&(m,n)\\\hline
+0&BF&(2,1)&(3,5),(4,6),(5,7)\\
+0&BB&(2,1)&(6,8)\\
+1&BF&(2,2)&(3,7)\\
+1&BB&(2,2)&(2,4),(2,5),(3,5),(3,6),(4,7),(4,8),(5,9)\\
+2&BB&(2,2)&(2,6),(2,7)
+\end{array}
+\]
+
+\subsection{Two words for a marked merge}\label{s4-11}
+\noindent
+Each numbered line in \emph{Pairs} or \emph{Other lines} gives lengths, two bits \(F,B\) with any marks, and deficit \(d\). The subscript of a cut gives its prefix deficit \(h\). In explicit proofs the two references in brackets are in prefix, suffix order. A leading \(V\) is a voluntary cut.
+
+\hd{Four cuts, denoted by \(K\)}
+Read a single mark \((r,s)\) from the left. Take \(x=r-1,\ y=s+\epsilon+c\), where \(\epsilon,c\in\{0,1\}\). Use a voluntary cut if both unmarked pieces fit, both are mixed when shared and their deficits from \S\,4.10 or \emph{Ranges} sum to at most \(d+c-1\). Indeed \(B_s\) lies strictly before the second piece containing \(A_r\). On line 48, \(3*5_0\) leaves \(2,3\) with both ends prescribed. Both deficits are zero.
+
+\hd{The word lemma}
+Write \(a=r-1,\ u=m-a,\ v=n-s\). Read the first \(a\) letters of one word from the left and the first \(u\) of another from the right, reversing order and both lists on that side. At position \(i\), the letter selects a low cut \((x,y,c)\) and a high cut \((x',y',c')\) from row \(i\) of \emph{Patterns}. Suppose
+\[
+     x<i\le x',\qquad y-c\ge y',\qquad
+     \begin{cases}
+        x,x'\le a &\text{on the left},\\
+        x,x'\le u,\quad y,y'\le v &\text{on the right}.
+     \end{cases}
+\]
+Then all prefixes are unmarked. Provided the cuts fit, it suffices to prove each unmarked prefix at its printed bit or stronger and each residual at deficit \(d+c-h\) using the appropriate sharing bit.
+
+\pf The low answer covers \(j\le y-c\), the high answer \(j>y'\). Thus either word covers every column of each row it addresses. On the left the cut stops before \(A_r\). The mark passes to the residual as \((r-x,s-y+c)\) if \(s>y-c\), and otherwise follows from the cut. On the right the cut leaves \(B_s\) strictly outside its prefix. If \(x<u\), both old ranks remain on the left. If \(x=u\), the cut forces the mark. The same argument applies to the high cut. \S\,4.4 now gives the required score.\fin
+
+\hd{Using the lemma}
+In each use check that the outer bit printed in blue is at least the required bit. The blue superscript in \emph{Patterns} gives the outer bit and proof for each unmarked prefix in \emph{Words}. Its inner bit is \(c\). A printed \(B\) works at either outer bit. Each of the 177 prefix bounds therefore needs only one proof. Each use still needs the residual bounds, by \S\,4.10, \emph{Ranges}, \(K\), a shorter line, or (4.1). The 97 words contain 741 positions and supply 8,898 row uses.
+
+\hd{Example}
+Line 7 has lengths \(3,5\), mark \((3,2)\), free bits and deficit zero. Word 1 on both sides gives \texttt{BA} and \texttt{B}. The first pair \(0/1_0,1*1_0\) leaves \(3,4\) at deficit zero and \(2,5\) at deficit one on either side. The low residual marks are \((3,1)\) and \((3,2)\). The high residual on the left has mark \((2,2)\), and on the right it is unmarked. The remaining pair \(1*4_1,2*3_0\) leaves unmarked \(2,2\) and \(1,3\) at deficits zero and one. All six bounds are in \S\,4.10.
+
+\hd{Checking repeated requests}
+At fixed lengths keep just the maximal requests under the order in \S\,4.9, allowing reversal. Every request lies below a maximal one by finiteness. In particular, the residual \((3,4)\) with mark \((3,2)\) above supplies the one with \((3,1)\) too. For paired and direct rows together, 40,250 child occurrences give 6,106 distinct requests and 2,532 maximal ones. The optional reference sheet matches each occurrence to a maximal request and gives its source. The counts play no role in the proof.
+
+\subsection{Closing the induction}\label{s4-12}
+\noindent
+Induct on total length. For fixed total, take states with more marks first, and for a fixed number of marks take states with more prescribed ends first. For each total, prove the numbered lines and (4.1) in this order of marks and bits, numbered lines first at a tie. After all of them prove \emph{Ranges} and then (4.6).
+
+\hd{Direct strings}
+For the 135 direct proofs in \emph{Other lines}, read the letters before the slash from the left and those after it from the right. Identical ends need just the first half, rounded up. Use \emph{Patterns} as in \S\,4.11, checking both children with the actual marks as in \S\,4.6. The blue prefix citations are for paired words only. A dash omits a cut. Discard the publicly forced cells. A plus directs the reader to \emph{Inside} for the gaps.
+
+One answer \(A_i>B_j\) covers every \(A_p:B_q\) with \(p\ge i, q\le j\). Privately follow the same strategy and reveal just the weaker answer. Both public completions remain available. Reverse both inequalities for \(<\). For example, on line 1731, \texttt{ACMgk/} leaves columns 9--16 in rows 4 and 5. The replies \(A_4<B_9\), \(A_5>B_{11}\) and \(A_5<B_{12}\) cover all sixteen cells.
+
+\hd{Numbered lines}
+Every split shortens both totals, including at a shared key. The only equal-length answers add a public mark and are cited by number. Thus even a stronger marked claim at that length is available. In the lines with two cuts for a row, the two cutoffs and these rectangles cover all cells outside the two public rectangles. For each state proved by answering queries, at least one cell lies outside those rectangles unless the target is zero. These deductions prove the indicated scores by the splitting lemma. The initial states admit intended words because the sums of the two mark ranks fit the respective lengths. Put enough \(B\)'s before and after the \(A\)'s to meet the marks and bits at the two ends. With a single \(B\) required at both ends of a pure word the same letter suffices.
+
+\hd{The main claims}
+The changes of a private bit in \S\S\,4.3--4.4 precede their original claim in the stated order. Every prefix invocation in the two tables and (4.3) is on a shorter piece, as is every use of (4.6) for a suffix. The two retained answers in \S\,4.5 add one mark. The replacement cuts in \S\,4.8 obey the same rules. These replies cover every fresh query, and a voluntary cut, when given, dispenses with the query. This proves (4.1) at the current stage.
+
+\hd{Reading the tables}
+For \emph{Regular} read the two prefix references in (4.3), low then high. A dash leads to \emph{Special}, in order of low, high and any inside cut. A plus joins consecutive prefixes. In \emph{Inverse test}, L, H and I indicate low, high and inside. The replacement in \emph{Escape} uses the same cut conventions. The numbers in the two lists are disjoint and need not be consecutive.
+
+\hd{Short claims}
+Every use of \emph{Ranges} within a line is for a strictly smaller total. At the current total, \emph{Frontier} invokes only numbered lines and (4.1), already proved. The extension rule in \S\,4.9 decreases the total. Any citation for a short claim after a removal concerns a smaller total. This verifies the order for all the deductions.
+
+Taking \(FF\) in (4.1) proves the slightly stronger statement
+\[
+ M(m,n)=m+n-1\qquad(m\ge15,\quad m\le n,\quad 8n\le13m+4).
+\]
+For \(m<15\) and \(8n\le13m\), use Theorem~\ref{main} since \(5n-8m\le m/8<2\). Comparing the two heads gives the matching upper bound. This proves Theorem~\ref{thm}.\fin

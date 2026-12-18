@@ -1,5 +1,15 @@
 # When is tape merge optimal?
 
+**Current paper** · [The worst-case optimality of tape merge beyond the golden ratio](ams/tape_merge.pdf) · [Reading and verification guide](ams/README.md) · [XeLaTeX sources](ams/tape_merge_sources.zip)
+
+The AMS article combines the three inductions and their finite deductions. It answers the deterministic golden-ratio conjecture as stated by [Li, Sun, and Zhang](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51). For $1\le m\le n$,
+
+$$19n\le31m+5\quad\Longrightarrow\quad M(m,n)=m+n-1.$$
+
+For $m\ge15$ the intercept increases to 8. The exact threshold remains open. Sections 6 and 7 give a bound at ratio two, distinguish three threshold questions, and describe the limits of the proof method. Appendix C records stronger results that require separate computer verification.
+
+## Earlier versions of the proof
+
 [Complete proof through 31/19, 58 pages](factor/tape_merge_paired.pdf) · [Reading guide](factor/README.md) · [Child bounds](factor/references.txt) · [Reversed rows](factor/reversals.txt) · [13-page extension](hand31/proof31.pdf)
 
 [Complete 13/8 manuscript](hand13/tape_merge_13_8.pdf) · [Guide to the cases](hand13/README.md) · [Ten-page 8/5 proof](manuscript/tape_merge.pdf) · [LaTeX source](manuscript/tape_merge.tex) · [Guide to the proof](manuscript/README.md)

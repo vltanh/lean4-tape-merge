@@ -1,0 +1,78 @@
+\clearpage
+\section{Finite deductions for the endpoint induction}\label{tables}
+
+The following 23 sheets are part of the proof of (4.1).  Each has a
+local number B/1 through B/23.  A number in a proof column refers to
+a line, not a sheet.  Keep the line numbers even where a sequence
+has gaps.  They identify the same statements in all the tables.
+
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+Sheets & Contents & Reading rule \\
+\midrule
+1 & Regular and special prefixes & \S\S\,4.5--4.6 \\
+2--3 & Ranges and short bounds & \S\S\,4.9--4.10 \\
+4--6 & Inverse test and replacement rows & \S\,4.8 \\
+7--9 & Patterns and words & \S\,4.11 \\
+10--11 & Additional inside answers & \S\,4.12 \\
+12--16 & Paired sequences & \S\,4.11 \\
+17--23 & Direct, voluntary, and corner deductions & \S\,4.12 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{How to check a line}
+First read its two lengths, end conditions and target deficit.
+For a paired line take the two words from B/9.  Stop at the lengths
+specified in \S\,4.11, using the row number in its own orientation.
+For a direct line take the letters on the two sides of the slash
+as printed.  In either case, use B/7--8 to recover the cuts,
+check coverage of every fresh column, and apply the child rule of
+\S\,4.4.  Check the residual lengths, marks and bits before using
+a score at a smaller length.  The example of line 7 in \S\,4.11
+illustrates each step.  
+\hd{The small case that gives the intercept five}
+Line 1972 on B/22 has lengths \((14,23)\), two free ends and
+deficit zero.  The string \texttt{BABAAAA/} expands as follows.
+Identical ends allow us to reverse rows 8 through 14.
+\[
+\begin{array}{c|ccccccc}
+i&1&2&3&4&5&6&7\\\hline
+\text{low}&0/1_0&1*4_1&2*5_1&3*7_1&4/7_0&5*10_1&6*12_1\\
+\text{high}&1*1_0&2*3_0&3*4_0&4*6_0&5*7_0&6*9_0&7*11_0
+\end{array}
+\]
+The low cuts cover columns through \(1,3,4,6,7,9,11\), respectively.
+The high cuts cover the rest.  All child bounds follow from
+\S\,4.10 except the high suffix of row 5.  Its lengths are
+\((14-5,23-7+1)=(9,17)\), with its first \(B\) prescribed and
+deficit one.  The entry \(18/17/16\) on B/2 gives this bound via
+line 893, forgetting its mark and reversing.  Thus this answer
+alone gives \(1+11+24=36\), as required.
+
+\hd{Scope of the finite argument}
+The 1,576 lines consist of 411 voluntary splits, 88 corner deductions,
+942 paired lines and 135 direct lines.  They give sufficient scores.
+An omission in a range table makes no assertion about the true
+optimal merging number.  Sections 4.8 and 5.7--5.8 explain how to
+exclude or repair a use of an omitted bound.
+
+\hd{Optional indices}
+The accompanying
+\href{https://github.com/vltanh/lean4-tape-merge/blob/b48944960f3b04d2204186d83a9ae5498f0de701/factor/references.txt}{child index}
+groups identical or weaker requests.  The
+\href{https://github.com/vltanh/lean4-tape-merge/blob/b48944960f3b04d2204186d83a9ae5498f0de701/factor/reversals.txt}{reversal index}
+lists the 60 rows answered from the opposite end.
+The indices use the same line numbers.  The printed proof can also
+be checked by looking up each request separately.
+
+\clearpage
+\newcommand{\deductions}[2]{%
+  \thispagestyle{empty}%
+  \pdfbookmark[2]{B/#1. #2}{sheet#1}%
+  \AddToHookNext{shipout/background}{%
+    \put(0,-\paperheight){\includegraphics[page=#1,width=\paperwidth,height=\paperheight]{tables.pdf}}}%
+  \null\clearpage}
+\input{sheets.tex}
+\input{certificate.tex}

@@ -1,0 +1,263 @@
+\begin{abstract}
+How unequal can two sorted lists be before an adaptive comparison
+algorithm can improve on merging their heads?  Write \(\alpha(m)\)
+for the largest \(n\ge m\) for which tape merge is optimal in the
+deterministic worst case.  A conjecture stated by Li, Sun, and Zhang
+predicts \(\alpha(m)=\varphi m+o(m)\), where \(\varphi\) is the golden
+ratio.  We disprove this prediction.  Every deterministic algorithm
+merging lists of \(m\le n\) distinct keys requires \(m+n-1\) comparisons
+in the worst case if \(19n\le31m+5\), or even if \(19n\le31m+8\) for
+\(m\ge15\).  Thus \(\liminf\alpha(m)/m\ge31/19>\varphi\).
+Our adversary can keep an answered comparison inside a smaller
+merge while privately prescribing its first or last key.  This gives an elementary bound
+of \(8/5\), followed by two weighted inductions.  A determinant-one
+identity reduces the last induction to five exceptional uses of short
+suffixes.  We print the finite deductions.  For lists of lengths
+\(m,2m\) the same proof yields a lower bound of \((583/206)m-6\)
+comparisons.
+\end{abstract}
+
+\maketitle
+\markboth{Tape merge beyond the golden ratio}{Tape merge beyond the golden ratio}
+
+\section{Introduction}\label{intro}
+Two increasing lists \(A_1<\cdots<A_m\) and \(B_1<\cdots<B_n\)
+contain distinct keys.  An algorithm knows the two internal orders.
+It may compare any pair of keys, adaptively, and must report the
+total order.  Write \(M(m,n)\) for the minimum, over deterministic
+algorithms, of the maximum number of comparisons on an input of these
+lengths.  By symmetry assume \(1\le m\le n\).
+
+\emph{Tape merge} compares the two current heads, emits the smaller
+one, and repeats until a list is exhausted.  It makes at most \(m+n-1\)
+comparisons, with equality when the last two keys come from different
+lists.  Can an algorithm that looks arbitrarily far ahead save even
+one comparison in the worst case?
+
+Put
+\[
+ \alpha(m)=\max\{n\ge m:M(m,n)=m+n-1\},\qquad
+ \varphi=\frac{1+\sqrt5}{2}.
+\]
+The maximum exists.  Alternation gives equality at \(n=m\), whereas
+locating each \(A_i\) independently among the \(B\)'s costs at most
+\(m\lceil\log_2(n+1)\rceil\) comparisons.  Li, Sun, and Zhang
+\cite[pp.~51:2--51:3]{lsz} state the conjecture
+\[
+                       \alpha(m)=\varphi m+o(m).
+\]
+We answer this asymptotic question in the negative.  The exact threshold
+remains open.  Li, Sun, and Zhang
+\cite[Theorems~1 and~3]{lsz} established asymptotic bounds of
+\(38/25\) and \(2\).  We raise the lower bound to \(31/19\).
+
+\begin{theorem}\label{result}
+Let \(1\le m\le n\).  Then
+\[
+             19n\le31m+5\quad\Longrightarrow\quad M(m,n)=m+n-1 .
+\]
+For \(m\ge15\), the same conclusion holds under \(19n\le31m+8\).
+\end{theorem}
+
+\begin{corollary}\label{threshold}
+The deterministic threshold satisfies
+\[
+ \liminf_{m\to\infty}\frac{\alpha(m)}m
+       \ \ge\ \frac{31}{19}\ >\ \frac{13}{8}\ >\ \varphi .
+\]
+\end{corollary}
+\begin{proof}
+Take \(n=\lfloor31m/19\rfloor\).  The strict inequalities follow from
+\(8\cdot31-19\cdot13=1\) and \(13^2-13\cdot8-8^2=1\).
+\end{proof}
+
+No assumption that the optimal values of \(n\) form an interval is
+needed.  The theorem gives equality at \emph{every} integer in its
+range.  At \(m=95\) the successive slopes \(38/25,8/5,13/8,31/19\)
+reach \(144,152,154,155\), respectively.  At the last pair, all
+249 comparisons are necessary.  The improvement from \(13/8\) to
+\(31/19\) is \(1/152\) in slope, so even this last step adds an
+unbounded number of lengths as \(m\) grows.
+
+\subsection{Contributions and proof strategy}
+How can an adversary force the full comparison count even after
+giving the algorithm useful information?  A split that immediately separates the
+queried keys can lose one comparison.  In that situation we sometimes
+put both keys in the same smaller merge, give the answer to that merge
+for free, and prove a bound on the comparisons still required.
+For instance, for lengths \(6,8\), the public information \(A_5<B_8\)
+can leave all thirteen comparisons necessary, as shown in \S\,3.5.  A private endpoint
+condition has a different role.  It makes it possible to concatenate
+the adversary's intended answers without telling the algorithm how
+the two pieces fit together.
+
+Three steps give the theorem.
+\begin{enumerate}
+\item In \S\,3, six bounds up to reversal prove optimality under
+\(5n\le8m+2\).  Two cuts, one at the queried row and one just before
+it, have equal capacities before rounding.  All local arguments of
+this step are in the text.
+\item In \S\,4, thirteen types of ends give \(8n\le13m+4\) for
+\(m\ge15\), already crossing \(\varphi\).  We trace missing short
+bounds back to their possible parents.  For a public fact \(A_r>B_s\)
+we read the first \(r-1\) rows from one end and the rest from the
+other.  This makes the same unmarked prefix bounds available in many
+different merges.  In the finite part, 97 sequences of cuts
+suffice for 942 of the numbered claims.
+\item In \S\,5 we pass to \(31/19\).  The determinant of the two
+slopes is one, so the distances from the two bounding lines determine
+the first length exactly.  Changing how the deficit is divided
+between the children resolves a rounding obstruction.  All five
+remaining exceptions in the suffix test are handled by the same two
+cuts in row 3.
+\end{enumerate}
+
+Section~\ref{rates} gives quantitative consequences, including
+\(M(m,2m)\ge (583/206)m-6\), a sharp rounding criterion for the
+two cuts, and an application to the final
+merge in a list-sorting schedule.  Section~\ref{questions} separates
+the uniform ratio from the last optimal length and the onset of
+linear savings.  It also asks how many public comparisons an
+adversary must retain and whether the finite proof can be replaced
+by a rule for choosing cuts.
+
+\subsection{Scope of verification}
+The proof of Theorem~\ref{result} includes Appendices~\ref{special}
+and~\ref{tables}.  We used computers to discover strategies, select
+shared sequences, and check finite inequalities.  The printed
+deductions specify the required cuts and bounds.  They involve
+substantial casework.  No precomputed table of optimal merging numbers
+is assumed.  Appendix~\ref{assisted} describes separate refinements
+whose proofs use machine-readable certificates.  Nothing in the
+proof of Theorem~\ref{result} depends on those refinements.
+For comparison, the separate certificates give the intercept 11
+for \(m\ge16\) and the lower bound \(985/347\) for the limiting
+ratio \(M(m,2m)/m\).
+
+\section{Prior work}\label{literature}
+
+\subsection{Linear merge and the threshold}
+The classical diagonal argument, attributed independently to Graham
+and Karp by Knuth \cite[\S\,5.3.2]{knuth}, fixes an alternating output.
+Each adjacent pair from different lists must be compared, because
+interchanging an unqueried adjacent pair preserves all comparisons
+made.  This proves the diagonal result and extends to a difference
+of one.  At larger differences a single output cannot have enough
+adjacent unlike pairs.  For \(n>m+1\) it has at most \(2m<m+n-1\).
+The adversary needs the freedom to change which output it will use.
+
+For \(n=m+d\), Stockmeyer and Yao \cite{sy} credit Hwang and Lin
+with \(d=2,3\) and Knuth with \(d=4\).  They proved equality for
+\(m\ge2d-2\), that is, through \(\lfloor3m/2\rfloor+1\).
+Murphy and Paull \cite{mp} used a two-player merging game for lists
+of comparable sizes.  Li, Sun, and Zhang \cite{lsz,journal} credit
+the \(3/2\) range independently to these two groups and to Christen
+\cite{straight}.  The additive unit matters at small lengths.
+In particular, a stronger slope by itself need not subsume every
+small instance of a previous bound.
+
+Li, Sun, and Zhang \cite[Theorem~1]{lsz} proved equality when
+\(25n\le38m\), with the journal account in \cite{journal}.
+They developed inequalities for Knuth's disjunctive adversary,
+in which the response separates the query into subproblems.
+Their Theorem~2 bounds the power of that restricted adversary.
+For \(n\ge9\lceil m/5\rceil\) it cannot force \(m+n-1\).
+This restriction on a lower-bound method provides no faster
+algorithm for unrestricted merging.  In the extended version
+\cite[\S\,7]{long}, the authors propose a hierarchy that permits
+delaying the split.  Our strategy uses a specific form of delay.
+We record a public comparison by its ranks from an end, permit
+a cut with that comparison inside one child, and sometimes carry
+the comparison through further cuts.  We do not need to evaluate
+the general hierarchy.
+
+\subsection{Exact values and algorithms for unequal lengths}
+For \(m=1\) the insertion problem has value
+\(\lceil\log_2(n+1)\rceil\).  Work on fixed small \(m\) includes
+Graham's solution for \(m=2\), reported by Knuth \cite{knuth},
+the independent solution by Hwang and Lin \cite{hl2}, results
+of Hwang \cite{hwang3} and Murphy \cite{murphy} for three elements,
+and Schulte M\"onting's analysis of four and five
+\cite{monting}.  These results treat arbitrarily long second lists
+while keeping the first length fixed.  In the present problem
+both lengths grow together.
+
+Smith and Lang \cite{smith} combined game search, reuse of positions,
+and bounds specific to merging.  Their result \(M(7,12)=17\),
+also reported in \cite[p.~51:2]{lsz}, saves one comparison.
+Consequently a uniform theorem for all pairs cannot include
+the ratio \(12/7\).  A single exceptional pair, however, gives no
+asymptotic upper bound on \(\alpha(m)/m\).  The finite work here
+serves a different purpose.  A local lower bound can be weaker than
+the exact minimax value and still suffice to carry an induction.
+
+Hwang and Lin's binary merge \cite{hl} uses blocks of the longer list
+and binary insertion.  With \(b=\lfloor\log_2(n/m)\rfloor\) its
+comparison bound is
+\[
+             m(1+b)+\lfloor n/2^b\rfloor-1 .
+\]
+For \(m\le n<2m\) this agrees with tape merge.  Other approaches
+include the insertive algorithms of Hwang and Deutsch \cite{hd},
+Christen's forward testing and backward insertion \cite{christen},
+and Manacher's improvements for large ratios \cite{manacher}.
+An exact comparison of two algorithms does not establish a lower
+bound against all decision trees.
+
+Knuth's conjectured inequalities, as recorded in
+\cite[p.~51:2]{lsz}, are
+\[
+ M(m,n+1)\le M(m,n)+1\le M(m+1,n)\qquad(m\le n).
+\]
+The first inequality would imply that \(m+n-1-M(m,n)\) never
+decreases with \(n\).  In particular, a single strict saving would
+give an upper bound on \(\alpha(m)\).  Absent such an argument,
+upper bounds must cover a whole tail of lengths.
+The upper bounds of Li, Sun, and Zhang \cite[Theorem~3]{lsz}
+give \(\alpha(m)\le 2m-3\) for \(m\ge7\) and
+\(M(m,2m)\le3m-3\) for \(m\ge10\).  The first statement uses
+their bounds at \(2m-2\) and at all larger lengths.  Thus the
+remaining asymptotic interval for the last optimal length is
+bounded by \(31/19\) and \(2\).
+
+\subsection{Counting, partial information, and randomization}
+There are \(\binom{m+n}{m}\) possible interleavings.  Every leaf of
+a correct decision tree identifies one, so its worst-case depth
+is at least \(\lceil\log_2\binom{m+n}{m}\rceil\).  At fixed
+\(r=n/m>1\), the binomial theorem bounds the logarithm above by
+\[
+ m\big((1+r)\log_2(1+r)-r\log_2 r\big).
+\]
+The coefficient is strictly smaller than \(1+r\).  The difference
+vanishes at \(r=1\) and has derivative \(1-\log_2(1+1/r)>0\)
+for \(r>1\).  Thus counting alone loses a linear term in precisely
+the range where we need to rule out a saving of one comparison.
+
+Linial \cite{linial} allows arbitrary given relations between the two
+chains.  With \(N\) linear extensions, his upper bound is
+\(\log_2 N/\log_2\varphi\), with the best possible constant in that
+generality.  Our public facts also specify partial orders on two
+chains, but we need lower bounds accurate to an additive unit for
+a particular family.  The appearance of \(\varphi\) in Linial's
+multiplicative bound concerns a different extremal question.
+
+Fernandez de la Vega, Kannan, and Santha \cite{fks} study randomized
+merging and an average-case lower bound.  Their randomized result
+gives a linear improvement over binary merge at fixed ratios above
+\(\varphi\) in the range relevant here.  Average comparisons under an
+input distribution, the maximum over inputs of an expected cost,
+and the maximum depth of a deterministic tree are distinct objectives.
+Li, Sun, and Zhang \cite[pp.~51:2--51:4]{lsz} attribute the
+golden-ratio prediction to \cite{fks}.  We use the explicit
+deterministic formulation in \cite{lsz}.  Corollary~\ref{threshold}
+rules out that formulation and is consistent with the randomized
+improvement.
+
+One can quantify the distinction on the very ray used here.
+Let \(s=(\sqrt5-1)/2\).  The first branch of the randomized bound
+in \cite[eq.~(1)]{lsz}, attributed there to \cite{fks}, gives leading
+term \(sn+(1+s)m\) for \(1+s\le n/m\le2+s\).
+At \((19t,31t)\) the deterministic optimum is \(50t-1\), whereas
+the worst-input expected cost of that randomized procedure is at
+most \((19+50s)t+o(t)\).  Thus the difference is at least
+\((31-50s)t-o(t)\), with \(31-50s>0\).
