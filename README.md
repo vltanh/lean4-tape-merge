@@ -1,6 +1,6 @@
 # When is tape merge optimal?
 
-[Complete proof through 31/19, 69 pages](short/tape_merge_short.pdf) · [Reading guide](short/README.md) · [Row references](short/references.txt) · [13-page extension](hand31/proof31.pdf)
+[Complete proof through 31/19, 58 pages](factor/tape_merge_paired.pdf) · [Reading guide](factor/README.md) · [Child bounds](factor/references.txt) · [Reversed rows](factor/reversals.txt) · [13-page extension](hand31/proof31.pdf)
 
 [Complete 13/8 manuscript](hand13/tape_merge_13_8.pdf) · [Guide to the cases](hand13/README.md) · [Ten-page 8/5 proof](manuscript/tape_merge.pdf) · [LaTeX source](manuscript/tape_merge.tex) · [Guide to the proof](manuscript/README.md)
 
@@ -14,7 +14,9 @@ $$M(m,n)=m+n-1 \qquad (1\le m\le n,\quad 19n\le31m).$$
 
 For $m\ge15$ the argument gives $19n\le31m+8$. The key identity $8\cdot31-19\cdot13=1$ limits the possible lengths of an instance beyond the earlier endpoint bounds. Just five uses of unavailable short suffixes survive the length and slack tests. Two cuts in row 3 cover all five.
 
-The [69-page proof](short/tape_merge_short.pdf) reduces the earlier 156-page appendix to 34 pages. A common interval bound proves 5,995 short claims. Four cuts handle many cases with a known comparison, and one answer can cover an entire rectangle of queries. The number of auxiliary deductions falls from 2,539 to 1,665. The [guide](short/README.md) explains the reductions and gives the optional check. The [earlier 190-page version](hand31/tape_merge_31_19.pdf) remains available.
+The [58-page proof](factor/tape_merge_paired.pdf) groups rows by which side of a known comparison they lie on. This leaves every prefix in the grouped rows unmarked. A collection of 97 sequences reuses 177 prefix bounds across 942 claims. Reading from the opposite end also eliminates 60 of the 210 replacement rows. The [guide](factor/README.md) explains the reductions and the optional arithmetic checks.
+
+The finite appendix now takes 23 pages. The [69-page proof](short/tape_merge_short.pdf) and the [original 190-page proof](hand31/tape_merge_31_19.pdf) remain available.
 
 Computer searches helped discover the proof and software checked the finite deductions. The complete argument can be followed on paper, with substantial casework. Independent review remains open.
 

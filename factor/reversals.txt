@@ -1,0 +1,69 @@
+TAPE MERGE THROUGH 31/19    /    Reversals in the inverse test
+
+[A], Section 8. Of the 210 rows reaching the inverse test, the 60 below
+use the opposite end. The other 150 appear in Escape. Each suffix is read
+from the new near end. Its deficit is the sum for its two types. The
+order is low, high, then inside where present. A dot means page 10 and U
+means Ranges. (1) and (6) refer to the numbered bounds in [A].
+
+Ends   m  n  i    Omitted      Reverse   Suffixes and proofs
+ BB   19 30  9    BB.11.17     B11       BB.9.13 (6)   CB.7.13 (6)   CB.7.13 (6)
+ DB   20 35 10    BB.11.17     B11       BD.10.18 (6)   CD.8.18 (6)   CD.8.18 (6)
+ FB   18 29  8    BB.11.17     B11       BF.8.12 (6)   CF.6.12 .   CF.6.12 .
+ FB   21 34 11    BB.11.17     B11       BF.11.17 (6)   CF.9.17 (6)   CF.9.17 (6)
+ PB   20 35 10    BB.11.17     B11       BP.10.18 (6)   CP.8.18 (6)   CP.8.18 (6)
+ RB   20 33 10    BB.11.17     B11       BR.10.16 (6)   CR.8.16 (6)   CR.8.16 (6)
+ TB   20 31 10    BB.11.17     B11       BT.10.14 (6)   CT.8.14 (6)   CT.8.14 (6)
+ CB   24 41 11    BB.14.22     B14       BC.11.19 (6)   CC.10.21 (6)
+ DB   23 40 10    BB.14.22     B14       BD.10.18 (6)   CD.9.20 (6)
+ EB   25 45 12    BB.14.22     B14       BE.12.23 (6)   CE.11.25 (6)
+ PB   23 40 10    BB.14.22     B14       BP.10.18 (6)   CP.9.20 (6)
+ QB   24 41 11    BB.14.22     B14       BQ.11.19 (6)   CQ.10.21 (6)
+ RB   23 38 10    BB.14.22     B14       BR.10.16 (6)   CR.9.18 (6)
+ SB   21 35  8    BB.14.22     B14       BS.8.13 (6)   CS.7.15 (6)
+ TB   23 36 10    BB.14.22     B14       BT.10.14 (6)   CT.9.16 (6)
+ UB   21 33  8    BB.14.22     B14       BU.8.11 (6)   CU.7.13 (6)
+ BF   18 29  9    BF.10.16     F10       BB.9.13 (6)   CB.7.13 (6)   CB.7.13 (6)
+ FF   17 28  8    BF.10.16     F10       BF.8.12 (6)   CF.6.12 .   CF.6.12 .
+ CF   23 40 11    BF.13.21     F13       BC.11.19 (6)   CC.10.21 (6)
+ DF   22 39 10    BF.13.21     F13       BD.10.18 (6)   CD.9.20 (6)
+ EF   24 44 12    BF.13.21     F13       BE.12.23 (6)   CE.11.25 (6)
+ PF   22 39 10    BF.13.21     F13       BP.10.18 (6)   CP.9.20 (6)
+ QF   23 40 11    BF.13.21     F13       BQ.11.19 (6)   CQ.10.21 (6)
+ RF   22 37 10    BF.13.21     F13       BR.10.16 (6)   CR.9.18 (6)
+ SF   20 34  8    BF.13.21     F13       BS.8.13 (6)   CS.7.15 (6)
+ TF   22 35 10    BF.13.21     F13       BT.10.14 (6)   CT.9.16 (6)
+ UF   20 32  8    BF.13.21     F13       BU.8.11 (6)   CU.7.13 (6)
+ QB   16 28  8    CB.8.15      B9        BQ.8.15 (6)   CQ.7.16 (6)
+ BG   15 31  7    CG.8.22      G9        DB.8.15 (6)   GB.6.16 U
+ BG   17 34  9    CG.8.22      G9        DB.10.18 (6)   GB.8.19 (6)
+ FG   16 33  8    CG.8.22      G9        DF.9.17 (6)   GF.7.18 (6)
+ PG   16 36  8    CG.8.22      G9        DP.9.20 (6)   GP.7.21 (6)
+ QG   16 35  8    CG.8.22      G9        DQ.9.19 (6)   GQ.7.20 (6)
+ QG   17 37  9    CG.8.22      G9        DQ.10.21 (6)   GQ.8.22 (6)
+ RG   16 34  8    CG.8.22      G9        DR.9.18 (6)   GR.7.19 (6)
+ SG   16 34  8    CG.8.22      G9        DS.9.18 (6)   GS.7.19 (6)
+ TG   16 32  8    CG.8.22      G9        DT.9.16 (6)   GT.7.17 (6)
+ UG   16 32  8    CG.8.22      G9        DU.9.16 (6)   GU.7.17 (6)
+ BG   15 31  6    CG.9.24      G10       BB.6.9 .   CB.5.10 U
+ EG   18 41  9    CG.9.24      G10       BE.9.19 (6)   CE.8.20 (6)
+ QG   17 37  8    CG.9.24      G10       BQ.8.15 (6)   CQ.7.16 (6)
+ BH   16 31  6    CH.10.24     H11       BB.6.9 .   CB.5.10 U
+ EH   19 41  9    CH.10.24     H11       BE.9.19 (6)   CE.8.20 (6)
+ QH   18 37  8    CH.10.24     H11       BQ.8.15 (6)   CQ.7.16 (6)
+ QH   15 32  8    CH.7.19      H8        CQ.9.19 (6)   HQ.7.19 (6)
+ UH   15 29  8    CH.7.19      H8        CU.9.16 (6)   HU.7.16 (6)
+ CG   16 35  8    EG.8.24      G9        DC.9.19 (6)   GC.7.20 (6)
+ CH   17 35  8    EH.9.24      H10       BC.8.14 (6)   CC.7.15 (6)
+ DH   16 34  7    EH.9.24      H10       BD.7.13 (6)   CD.6.14 .
+ EG   17 39  6    GG.11.31     G12       BE.6.13 .   CE.5.14 U
+ GG   20 46  9    GG.11.31     G12       BG.9.20 (6)   CG.8.21 (6)
+ EH   15 34  6    GH.9.26      H10       BE.6.13 .   CE.5.14 U
+ HD   19 39  8    HD.11.26     D12       BH.8.17 (6)   CH.7.18 (6)
+ HD   16 34  8    HD.8.21      D9        BH.8.17 (6)   CH.7.18 (6)
+ HE   18 39  8    HE.10.26     E11       BH.8.17 (6)   CH.7.18 (6)
+ HE   21 44  8    HE.13.31     E14       BH.8.17 (6)   CH.7.18 (6)
+ HG   19 43  8    HG.11.30     G12       BH.8.17 (6)   CH.7.18 (6)
+ HG   21 46  8    HG.13.33     G14       BH.8.17 (6)   CH.7.18 (6)
+ HH   20 43  8    HH.12.30     H13       BH.8.17 (6)   CH.7.18 (6)
+ HH   22 46  8    HH.14.33     H15       BH.8.17 (6)   CH.7.18 (6)
