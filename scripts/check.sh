@@ -7,6 +7,7 @@ mkdir -p "$scratch"
 work=$(mktemp -d -p "$scratch" deductions.XXXXXXXX)
 export TMPDIR="$work" PYTHONDONTWRITEBYTECODE=1
 unset PYTHONOPTIMIZE
+g++ -std=c++17 -fsyntax-only research/paired/search/*.cpp
 mkdir "$work/factor"
 cp research/factor/{check.py,references.py,tables.txt} "$work/factor/"
 python3 research/factor/check.py

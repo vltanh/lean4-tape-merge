@@ -123,7 +123,7 @@ for num,m,n,left,right,d,code,*_ in proof.data['Lines']:
             out.append(f'  {side}    '+'      '.join(items[start:start+3]))
     out.append('')
 assert hits==proof.children
-Path(__file__).with_name('references.txt').write_text('\n'.join(out)+'\n')
+Path(__file__).with_name('references.txt').write_text('\n'.join(out).rstrip()+'\n')
 print(sum(counts.values()),'child uses,',len(strong),'maximal bounds',dict(sources))
 
 # List the reversals separately so all the cases discarded between the

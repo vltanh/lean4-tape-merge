@@ -75,5 +75,5 @@ for num,m,n,left,right,d,code,*_ in proof.data['Lines']:
             out.append(f'  {side}    '+'      '.join(items[start:start+3]))
     out.append('')
 assert count==sum(proof.frequency.values())
-Path(__file__).with_name('references.txt').write_text('\n'.join(out)+'\n')
+Path(__file__).with_name('references.txt').write_text('\n'.join(out).rstrip()+'\n')
 print(count,'row references')

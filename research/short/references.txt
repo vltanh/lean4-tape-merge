@@ -6611,4 +6611,3 @@ Line 2538    (18,43)    B  B    d=6    AJCEGNGDD/
   L    1A  .,U5  .,2531      2J  .,U5  .,2520      3C  .,CG  .,U5
   L    4E  U2,DG  .,U6      5G  .,U4  U1,U6      6N  U3,U4  .,U5
   L    7G  U3,U4  .,U5      8D  U3,U4  .,U5      9D  U4,U3  U2,U5
-

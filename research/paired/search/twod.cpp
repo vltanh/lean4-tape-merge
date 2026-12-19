@@ -9,7 +9,7 @@ void labels(int mode){
  if(mode>0){
  int vec[]={58,47,35,56,45,33,23,54,44,43,32,42,57,46,34,31,22,53,24,11,12,21}; for(int z=0;z<22;z++){if(!((mode>>z)&1))continue;int v=vec[z];
  for(int a:{0,1}) lab.push_back({a,v/10,v%10});
- 
+
  }}
  ns=lab.size(); memset(indexer,-1,sizeof(indexer));
  for(int i=0;i<ns;i++){auto [a,r,s]=lab[i];indexer[a][r][s]=i;}
