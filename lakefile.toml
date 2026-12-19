@@ -1,0 +1,22 @@
+name = "TapeMerge"
+version = "0.1.0"
+keywords = ["math", "algorithms"]
+defaultTargets = ["TapeMerge", "Palomar"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "TapeMerge"
+globs = ["TapeMerge", "TapeMerge.+"]
+
+[[lean_lib]]
+name = "Palomar"
+roots = ["Palomar.Challenge", "Palomar.Solution"]

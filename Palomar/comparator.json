@@ -1,0 +1,43 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "TapeMerge.Palomar.affine",
+    "TapeMerge.Palomar.affine_large",
+    "TapeMerge.Palomar.last_exists",
+    "TapeMerge.Palomar.golden",
+    "TapeMerge.Palomar.elementary",
+    "TapeMerge.Palomar.one_extra",
+    "TapeMerge.Palomar.exception",
+    "TapeMerge.Palomar.crossing",
+    "TapeMerge.Palomar.crossing_large",
+    "TapeMerge.Palomar.endpoint_eight",
+    "TapeMerge.Palomar.endpoint_nineteen",
+    "TapeMerge.Palomar.elementary_savings",
+    "TapeMerge.Palomar.linear_savings",
+    "TapeMerge.Palomar.certificate_savings",
+    "TapeMerge.Palomar.outer",
+    "TapeMerge.Palomar.twice",
+    "TapeMerge.Palomar.counting",
+    "TapeMerge.Palomar.gap",
+    "TapeMerge.Palomar.limit",
+    "TapeMerge.Palomar.shape",
+    "TapeMerge.Palomar.first_saving",
+    "TapeMerge.Palomar.threshold_chain",
+    "TapeMerge.Palomar.rounding",
+    "TapeMerge.Palomar.last_merge",
+    "TapeMerge.Palomar.examples",
+    "TapeMerge.Palomar.blocks",
+    "TapeMerge.Palomar.ray",
+    "TapeMerge.Palomar.seven",
+    "TapeMerge.Palomar.at_two",
+    "TapeMerge.Palomar.double_example"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

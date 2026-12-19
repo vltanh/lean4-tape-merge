@@ -1,0 +1,256 @@
+version: "v0.4"
+
+project:
+  name: The worst-case optimality of tape merge beyond the golden ratio
+  description: >-
+    For sorted lists of distinct keys of lengths 1 ≤ m ≤ n, every deterministic
+    adaptive comparison tree needs m+n−1 comparisons in the worst case when
+    19n ≤ 31m+5, or when m ≥ 15 and 19n ≤ 31m+8. Consequently the lower
+    limit of the last optimal length divided by m is at least 31/19,
+    strictly above the golden ratio. The proof gives bounds on savings,
+    exact finite comparison counts, and a continuous concave limiting rate.
+  authors:
+    - The-Anh Vu-Le
+  responsible_maintainers:
+    - name: The-Anh Vu-Le
+      github: vltanh
+  license: Apache-2.0
+
+classification:
+  arxiv: [cs.DS]
+  msc2020: ["68P10", "68Q25", "68R05"]
+
+sources:
+  - title: The worst-case optimality of tape merge beyond the golden ratio
+    type: manuscript
+    location: docs/paper/main.pdf
+    relationship: formalizes
+    note: >-
+      The manuscript gives affine optimality ranges and estimates for
+      savings. The formal proof follows the bounds in Appendix C.
+  - title: On the Optimality of Tape Merge of Two Lists with Similar Size
+    type: conference paper
+    authors: [Qian Li, Xiaoming Sun, Jialin Zhang]
+    location: https://doi.org/10.4230/LIPIcs.ISAAC.2016.51
+    relationship: background
+    note: The deterministic threshold conjecture and the 38/25 bound.
+  - title: Minimum comparison merging of sets of approximately equal size
+    type: technical report
+    authors: [P. E. Murphy, M. C. Paull]
+    location: https://doi.org/10.7282/T33200CN
+    relationship: background
+    note: Constrained endpoint oracles and sharing a boundary column.
+  - title: A simple algorithm for merging two disjoint linearly ordered sets
+    type: article
+    authors: [F. Hwang, S. Lin]
+    location: https://doi.org/10.1137/0201004
+    relationship: adapts
+    note: The block upper bound uses a free power of two as the block size.
+  - title: Values of the merging function and algorithm design as a game
+    type: manuscript
+    authors: [W. D. Smith, K. J. Lang]
+    location: https://rangevoting.net/WarrenSmithPages/homepage/mergepap.ps
+    relationship: independently-proves
+    note: Independent rank interval searches give trees at (7,12) and (9,15).
+related_formalizations: []
+
+status:
+  scope: >-
+    Rank words represent sorted interleavings, and comparison trees must
+    identify the word on every input. The Lean proofs cover the affine
+    ranges, private endpoints, splitting, row coverage, corrected integer
+    endpoints, savings estimates, counting gap, limiting rate, comparison
+    between thresholds, rounding criterion and final run sizes. The run
+    model describes only lengths and comparisons of distinct keys.
+    The exact asymptotic threshold and the randomized problem remain open here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: Codex
+      tool_setup: >-
+        Lean and Mathlib v4.37.0-rc2, formalize-math-paper, Lean elaborators
+        constructing proofs of finite inequalities, Python tree search,
+        and separate C++ and Python arithmetic checks.
+      cost:
+        wall_time: not tracked across the manuscript and formalization
+        spend_usd: not tracked
+        hardware: local machine
+      prompting_notes: Compare the deterministic threshold with prior work and verify the results in Lean.
+  spend_usd: not tracked
+  notes: The maintainer specified the mathematical source, scope and repository conventions.
+
+fidelity:
+  divergences: >-
+    The proof uses a sufficient subfamily of the Appendix C affine bounds
+    and kernel-checked finite deductions. The elementary and intermediate
+    ranges follow from the stronger endpoint. The detailed printed
+    inductions in Sections 3 through 5 and their table numbering are not
+    reproduced line by line. The limiting rate is defined by a supremum
+    and identified with the joint limit. The fixed merge schedule is a
+    model of run lengths, without a verification of the kernel's C code.
+review:
+  status: agent-reviewed
+  reviewers:
+    - Automated review of the word model, splitting rules and source statements
+  notes: No independent human review is claimed.
+
+alignment:
+  namespace: TapeMerge
+  statements:
+    - source: "Theorem 1"
+      lean: TapeMerge.Palomar.affine
+      module: Palomar.Solution
+      status: proved
+      note: Theorem 1. The all-size comparison threshold.
+    - source: "Theorem 1"
+      lean: TapeMerge.Palomar.affine_large
+      module: Palomar.Solution
+      status: proved
+      note: Theorem 1. The larger intercept from length fifteen.
+    - source: "§1"
+      lean: TapeMerge.Palomar.last_exists
+      module: Palomar.Solution
+      status: proved
+      note: The last optimal length exists for every positive first length.
+    - source: "Corollary 2"
+      lean: TapeMerge.Palomar.golden
+      module: Palomar.Solution
+      status: proved
+      note: Corollary 2. The deterministic threshold cannot approach the golden ratio.
+    - source: "Theorem 3"
+      lean: TapeMerge.Palomar.elementary
+      module: Palomar.Solution
+      status: proved
+      note: Theorem 3. Optimality through the elementary affine range.
+    - source: "§6.1"
+      lean: TapeMerge.Palomar.one_extra
+      module: Palomar.Solution
+      status: proved
+      note: The first extra integer has one exception.
+    - source: "§6.1 and Smith and Lang §5.1"
+      lean: TapeMerge.Palomar.exception
+      module: Palomar.Solution
+      status: proved
+      note: A depth-22 tree attains the lower bound at the exceptional pair.
+    - source: "Theorem 8"
+      lean: TapeMerge.Palomar.crossing
+      module: Palomar.Solution
+      status: proved
+      note: Optimality for the uniform ratio 13/8.
+    - source: "Theorem 8"
+      lean: TapeMerge.Palomar.crossing_large
+      module: Palomar.Solution
+      status: proved
+      note: Theorem 8. Affine version for large first lengths.
+    - source: "Appendix C"
+      lean: TapeMerge.Palomar.endpoint_eight
+      module: Palomar.Solution
+      status: proved
+      note: Residue corrections for the sufficient endpoint at slope 13/8.
+    - source: "Appendix C"
+      lean: TapeMerge.Palomar.endpoint_nineteen
+      module: Palomar.Solution
+      status: proved
+      note: Sufficient endpoint at slope 31/19 with small-length corrections.
+    - source: "Corollary 7"
+      lean: TapeMerge.Palomar.elementary_savings
+      module: Palomar.Solution
+      status: proved
+      note: Corollary 7. The residue-sensitive bound through ratio 13/6.
+    - source: "Proposition 9"
+      lean: TapeMerge.Palomar.linear_savings
+      module: Palomar.Solution
+      status: proved
+      note: Proposition 9. The block bound through ratio 25/12.
+    - source: "Proposition 12"
+      lean: TapeMerge.Palomar.certificate_savings
+      module: Palomar.Solution
+      status: proved
+      note: Proposition 12. The ceiling bound through ratio 77/36.
+    - source: "Proposition 12"
+      lean: TapeMerge.Palomar.outer
+      module: Palomar.Solution
+      status: proved
+      note: The outer ray of the savings bound.
+    - source: "Corollary 7, Propositions 9 and 12"
+      lean: TapeMerge.Palomar.twice
+      module: Palomar.Solution
+      status: proved
+      note: Bounds when the longer list has twice as many keys.
+    - source: "§2"
+      lean: TapeMerge.Palomar.counting
+      module: Palomar.Solution
+      status: proved
+      note: Counting possible interleavings gives a depth lower bound.
+    - source: "§3, comparison with counting"
+      lean: TapeMerge.Palomar.gap
+      module: Palomar.Solution
+      status: proved
+      note: The gap above the real logarithm grows at least linearly.
+    - source: "Proposition 10"
+      lean: TapeMerge.Palomar.limit
+      module: Palomar.Solution
+      status: proved
+      note: Proposition 10. A joint limit along any approach to the specified ratio.
+    - source: "Proposition 10"
+      lean: TapeMerge.Palomar.shape
+      module: Palomar.Solution
+      status: proved
+      note: Proposition 10. The equality set of the limiting rate is a closed interval.
+    - source: "§6.3"
+      lean: TapeMerge.Palomar.first_saving
+      module: Palomar.Solution
+      status: proved
+      note: Bounds on the infimum of ratios admitting any strict saving.
+    - source: "§6.3"
+      lean: TapeMerge.Palomar.threshold_chain
+      module: Palomar.Solution
+      status: proved
+      note: The last equality and the onset of linear savings.
+    - source: "Lemma 11"
+      lean: TapeMerge.Palomar.rounding
+      module: Palomar.Solution
+      status: proved
+      note: Lemma 11. The exact span criterion for adjacent shared cuts.
+    - source: "§6.5"
+      lean: TapeMerge.Palomar.last_merge
+      module: Palomar.Solution
+      status: proved
+      note: The final merge for the indicated run lengths.
+    - source: "§1, §6.5 and Appendix C"
+      lean: TapeMerge.Palomar.examples
+      module: Palomar.Solution
+      status: proved
+      note: Exact values on the comparison rays and the final-merge examples.
+    - source: "§2 and Hwang and Lin"
+      lean: TapeMerge.Palomar.blocks
+      module: Palomar.Solution
+      status: proved
+      note: Block merging gives a comparison tree at every power of two.
+    - source: "§1"
+      lean: TapeMerge.Palomar.ray
+      module: Palomar.Solution
+      status: proved
+      note: Exact comparison counts on the ray of slope 31/19.
+    - source: "Smith and Lang, table of bounds"
+      lean: TapeMerge.Palomar.seven
+      module: Palomar.Solution
+      status: proved
+      note: An independent tree realizes the saving at lengths seven and twelve.
+    - source: "Proposition 10"
+      lean: TapeMerge.Palomar.at_two
+      module: Palomar.Solution
+      status: proved
+      note: The equality endpoint reaches two exactly when the limiting cost per short key is three.
+    - source: "Appendix C"
+      lean: TapeMerge.Palomar.double_example
+      module: Palomar.Solution
+      status: proved
+      note: An explicit lower bound for lists of lengths one thousand and two thousand.
+
+acknowledgements: Lean, Mathlib and the authors cited in the manuscript.

@@ -1,0 +1,123 @@
+\section{Separate computer-assisted refinements}\label{assisted}
+
+This appendix records a second argument, with larger finite inputs.
+The results in it depend on the electronic certificates linked below.
+We describe the inputs explicitly so that the deduction for arbitrary
+lengths can be checked separately from their verification.  The
+notation for scores and bits is that of \S\,3.2, and \(E=19n-31m\).
+
+\subsection{Two integer endpoints}
+The first
+\href{https://github.com/vltanh/lean4-tape-merge/tree/b48944960f3b04d2204186d83a9ae5498f0de701/paired}{certificate and proof}
+use eight residue classes at slope \(13/8\).  They give
+\(M(m,n)=m+n-1\) for \(1\le m\le n\le L_8(m)\), where
+\[
+     L_8(m)=\fl{\frac{13m+6}{8}}-\ind{m\in\{7,9,10,12,15\}}.
+\]
+The
+\href{https://github.com/vltanh/lean4-tape-merge/tree/b48944960f3b04d2204186d83a9ae5498f0de701/hand}{second certificate and proof}
+reuse the finite scores from the first one.  They replace the residue
+classes by a single weight for each pair of ends and budget.  They
+give the same conclusion for \(1\le m\le n\le L_{19}(m)\), where
+\[
+ L_{19}(m)=\fl{\frac{31m+11}{19}}
+ -\ind{m\in\{7,9,12,15\}}+\ind{m\in\{2,18,21\}}.
+\]
+For example, \((1000,1632)\) requires 2631 comparisons under this
+bound.  Neither formula purports to give the last optimal length.
+
+\subsection{What the certificate supplies}
+For \(m\ge26\), \(n\ge m\), and unmarked ends with at most one
+private bit, the following weights give sufficient conditions
+\(E\le W(a,b,d)\) for deficit \(d\).  End 0 is free and end 1
+prescribes \(B\).  For two prescribed ends take \(n>m\).
+\[
+\begin{array}{cc|rrrrrrrr}
+ a&b\,\backslash\, d&0&1&2&3&4&5&6&7\\\hline
+0&0&11&64&116&163&207&249&287&318\\
+1&0&-2&52&104&152&197&242&280&307\\
+1&1&-14&40&92&142&187&232&276&299
+\end{array}
+\]
+In particular the free row at zero, together with the small lengths,
+gives \(L_{19}\).  To see how the weights are used, take the free row
+at excess 11.  A shared reply at \((x,y)\) costs at most one unit
+between its two children.  Writing \(z=19y-31x\), their excesses
+are \(z\) and \(30-z\).  The two allocations \((0,1),(1,0)\)
+give \([-22,-2]\) and \([32,52]\).  Their span 74 suffices by
+Lemma~\ref{span} when the children meet the length conditions.
+
+The induction uses a subset of the labels for the local scores.
+It checks the boundary at \(26\le m\le55\),
+then handles rows \(i\le27\) from either end separately.  Interior
+cuts have \(x=i,i-1\) with \(-114\le19y-31x\le171\).
+The separate proof gives the length estimates and the reduction for
+small \(n\).  Here are the further finite inputs needed below.
+For \(m<26\) and \(m\le n\le77m/36\) the bounds in
+Proposition~\ref{extra} are checked directly.  Three blocks have the
+indicated deficits and decreases of \(E\) under a voluntary shared cut.
+\[
+\begin{array}{rr|cc|rr}
+ x&y&\text{left bit}&\text{right bit}&d&19(y-1)-31x\\\hline
+ 30&64&0&1&6&267\\
+ 37&80&0&1&8&354\\
+ 36&78&1&1&8&347
+\end{array}
+\]
+For \(1\le u\le25\), \(v\ge u\), the check for bits \((1,0)\)
+gives deficit \(r\) for \(1\le r\le7\) when \(36v\le77u+5\) and
+\(19v-31u\le4+\fl{347r/8}\).  It gives deficit two when
+\(36v\le77u+42\) and \(19v-31u\le91\).
+
+\subsection{From the finite inputs to all lengths}
+\begin{prop}[Using the preceding certificate bounds]\label{extra}
+For \(1\le m\le n\le77m/36\),
+\[
+ S(m,n)\le\max\left\{0,\cl{\frac{8(E-c)}{347}}\right\},
+ \qquad c=\begin{cases}5&m<16,\\11&m\ge16.\end{cases}
+\]
+Consequently \(M(36t,77t)\ge105t-1\) for every positive integer \(t\)
+and \(\mu(2)\ge985/347\).
+\end{prop}
+\begin{proof}
+The small lengths are among the inputs.  Suppose \(m\ge26\), so
+the free row suffices for \(E\le11\).  Otherwise write
+\[
+ d=\cl{8(E-11)/347}=8k+r,\qquad 0\le r\le7.
+\]
+If \(k=0\), use \(W(0,0,r)\ge11+\fl{347r/8}\).  For \(k\ge1\)
+take one initial block followed by \(k-1\) copies of \((36,78)\).
+Each block shares its last \(B\) with its successor.  Thus the
+terminal piece has bits \((1,0)\) and the deficits add.
+
+For \(r>0\) start with \((37,80)\).  The terminal lengths are
+\(u=m-36k-1\), \(v=n-77k-2\) and the terminal excess satisfies
+\[
+ 4+347(r-1)/8 < E'=E-347k-7 \le4+\fl{347r/8}.
+\]
+Since \(36v\le77u+5\), we have \(E'\le(347u+95)/36\), forcing
+\(u\ge1\) and then \(v>u\).  The upper bound is at most
+\(W(1,0,r)\) for \(1\le r\le7\).  Use that row if \(u\ge26\)
+and the short terminal bound otherwise.  The cost is \(8k+r\).
+
+For \(r=0\) start with \((30,64)\).  Now
+\(u=m-36k+6\), \(v=n-77k+14\), and
+\[
+ 91-347/8 < E'=E-347k+80\le91.
+\]
+Here \(36v\le77u+42\), so \(E'\le(347u+798)/36\) forces
+\(u\ge3\), and again \(v>u\).  The terminal cost is at most two
+by \(W(1,0,2)=104\) or the short bound.  The total cost is
+\(6+8(k-1)+2=8k\).  Positivity of the terminal lengths in both cases
+justifies all earlier cuts.  Substitution of \(E=347t\) and
+\(E=7m\), respectively, gives the two consequences.
+\end{proof}
+
+\hd{Reproduction}
+Run \texttt{bash research/hand/verify.sh} from the repository root.
+The verifier checks file hashes, local and boundary scores, initial
+inequalities, voluntary cuts and short rows. A separate implementation
+checks the remaining scores and the interior row residues. Both use the
+same finite data and splitting argument. The Lean proof of
+Proposition~\ref{extra} constructs its own deductions from the rules
+of the comparison game.

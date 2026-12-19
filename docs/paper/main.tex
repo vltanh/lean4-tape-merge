@@ -1,0 +1,41 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.23in,textheight=8.75in,centering,headheight=14pt,headsep=19pt]{geometry}
+\usepackage{fontspec,unicode-math,booktabs,graphicx,xcolor}
+\setmainfont[Ligatures=TeX,SmallCapsFont=Latin Modern Roman Caps]{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\definecolor{navy}{HTML}{16495D}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true,hypertexnames=false,pdftitle={The worst-case optimality of tape merge beyond the golden ratio}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}{Question}
+\newcommand{\pf}{\par\noindent\textit{Proof.}\enspace}
+\newcommand{\fin}{\unskip\nobreak\hfill\qedsymbol\par}
+\newcommand{\hd}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}[1]{[#1]}
+\newcommand{\ord}{\mathbin{/}}
+\newcommand{\sh}{\mathbin{*}}
+\newcommand{\Score}{\mathcal S}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\renewcommand{\shortauthors}{}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\title[Tape merge beyond the golden ratio]{The worst-case optimality of tape merge\\ beyond the golden ratio}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 68P10. Secondary 68Q25, 68R05.}
+\keywords{Minimum-comparison merging, tape merge, comparison decision trees, adversary arguments}
+\input{opening.tex}
+\input{elementary.tex}
+\input{endpoints.tex}
+\input{extension.tex}
+\input{consequences.tex}
+\input{prior.tex}
+\appendix
+\input{special.tex}
+\input{finite.tex}
+\end{document}

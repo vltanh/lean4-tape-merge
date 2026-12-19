@@ -1,89 +1,103 @@
-# When is tape merge optimal?
+# The worst-case optimality of tape merge beyond the golden ratio, in Lean 4
 
-**Current paper** · [The worst-case optimality of tape merge beyond the golden ratio](ams/tape_merge.pdf) · [Reading and verification guide](ams/README.md) · [XeLaTeX sources](ams/tape_merge_sources.zip)
+[![Lean Action CI](https://github.com/vltanh/lean4-tape-merge/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-tape-merge/actions/workflows/lean.yml?query=branch%3Amain)
 
-The AMS article combines the three inductions and their finite deductions. It answers the deterministic golden-ratio conjecture as stated by [Li, Sun, and Zhang](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51). For $1\le m\le n$,
+How unequal can two sorted lists be before looking ahead saves a comparison? Tape merge compares the current heads and takes the smaller key. For lists of distinct keys of lengths $1\le m\le n$, its worst case costs $m+n-1$ comparisons. Even a deterministic algorithm free to compare any pair adaptively needs that many when
 
-$$19n\le31m+5\quad\Longrightarrow\quad M(m,n)=m+n-1.$$
+$$
+19n\le 31m+5 \qquad\text{or}\qquad m\ge 15 \ \text{ and }\ 19n\le 31m+8.
+$$
 
-For $m\ge15$ the intercept increases to 8. The exact threshold remains open. Sections 6 and 7 give a bound at ratio two, distinguish three threshold questions, and describe the limits of the proof method. Appendix C records stronger results that require separate computer verification.
+Let $\alpha(m)$ be the largest $n\ge m$ for which tape merge is optimal. The bound gives
 
-## Earlier versions of the proof
+$$
+\liminf_{m\to\infty}\frac{\alpha(m)}m \ \ge\ \frac{31}{19} \ >\ \frac{13}{8} \ >\ \frac{1+\sqrt5}{2}.
+$$
 
-[Complete proof through 31/19, 58 pages](factor/tape_merge_paired.pdf) · [Reading guide](factor/README.md) · [Child bounds](factor/references.txt) · [Reversed rows](factor/reversals.txt) · [13-page extension](hand31/proof31.pdf)
+This rules out the deterministic golden-ratio prediction stated by [Li, Sun and Zhang](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51). Whether $\alpha(m)/m$ converges remains open.
 
-[Complete 13/8 manuscript](hand13/tape_merge_13_8.pdf) · [Guide to the cases](hand13/README.md) · [Ten-page 8/5 proof](manuscript/tape_merge.pdf) · [LaTeX source](manuscript/tape_merge.tex) · [Guide to the proof](manuscript/README.md)
+[Manuscript (PDF)](docs/paper/main.pdf) · [Manuscript source](docs/paper/) · [Results](docs/results.md) · [Prior work](docs/prior-work.md)
 
-Let $M(m,n)$ be the fewest comparisons needed in the deterministic worst case to merge two sorted lists of distinct keys. An algorithm may compare any pair adaptively. Tape merge compares the two current heads and uses at most $m+n-1$ comparisons.
+![At m equal to 95 the sufficient bounds reach n equal to 144, 152, 154 and 155.](docs/figures/endpoints.svg)
 
-## Tape merge through 31/19
+*For $m=95$, the $31/19$ bound reaches $n=155$. Every correct tree needs at least 249 comparisons on some input. Each dot marks the reach of a sufficient condition. The last optimal length could be larger.*
 
-The [13-page extension](hand31/proof31.pdf) gives
+## Definitions
 
-$$M(m,n)=m+n-1 \qquad (1\le m\le n,\quad 19n\le31m).$$
+An interleaving is determined by the number $w_i$ of keys from list $B$ preceding each $A_i$. These ranks form a nondecreasing sequence in $[0,n]$. A comparison asks whether $j\le w_i$. At a leaf of a correct tree all remaining inputs agree on every rank. Write $M(m,n)$ for the minimum worst-case depth.
 
-For $m\ge15$ the argument gives $19n\le31m+8$. The key identity $8\cdot31-19\cdot13=1$ limits the possible lengths of an instance beyond the earlier endpoint bounds. Just five uses of unavailable short suffixes survive the length and slack tests. Two cuts in row 3 cover all five.
+[Rank words and trees](TapeMerge/Defs.lean) · [Realization by distinct keys](TapeMerge/Words.lean) · [Minimum and limiting rate](TapeMerge/Rate.lean)
 
-The [58-page proof](factor/tape_merge_paired.pdf) groups rows by which side of a known comparison they lie on. This leaves every prefix in the grouped rows unmarked. A collection of 97 sequences reuses 177 prefix bounds across 942 claims. Reading from the opposite end also eliminates 60 of the 210 replacement rows. The [guide](factor/README.md) explains the reductions and the optional arithmetic checks.
+## Results
 
-The finite appendix now takes 23 pages. The [69-page proof](short/tape_merge_short.pdf) and the [original 190-page proof](hand31/tape_merge_31_19.pdf) remain available.
+[Challenge](Palomar/Challenge.lean) states the results independently. [Solution](Palomar/Solution.lean) proves them in the namespace `TapeMerge.Palomar`. The [result map](docs/results.md) gives hypotheses, formulas, source locations and supporting lemmas.
 
-Computer searches helped discover the proof and software checked the finite deductions. The complete argument can be followed on paper, with substantial casework. Independent review remains open.
+| Declaration | Statement |
+| --- | --- |
+| `affine`, `affine_large`, `ray` | The $31/19$ bounds above give $M(19t,31t)=50t-1$ for $t\ge1$. |
+| `last_exists`, `golden` | The last optimal length exists for every positive $m$. Its ratio cannot tend to the golden ratio. |
+| `elementary`, `one_extra`, `exception` | Tape merge is optimal through $5n\le8m+3$ except at $(9,15)$, where $M=22$. |
+| `crossing`, `crossing_large` | Optimality holds for $8n\le13m$, or $8n\le13m+4$ when $m\ge15$. |
+| `endpoint_eight`, `endpoint_nineteen` | The [integer endpoints](TapeMerge/Endpoints.lean) include the small-length corrections in Appendix C. |
+| `counting`, `gap`, `blocks` | Counting interleavings gives a lower bound. The gap above their logarithm grows linearly on $8/5\le n/m\le2$. Block merging supplies upper bounds. |
+| `elementary_savings`, `linear_savings`, `certificate_savings` | Explicit bounds on $m+n-1-M(m,n)$ extend beyond the optimality interval. |
+| `twice`, `outer`, `double_example` | In particular $\mu(2)\ge985/347$ and $M(1000,2000)\ge2837$. |
+| `limit`, `shape`, `at_two` | The limiting rate $\mu(r)$ is continuous, nondecreasing and concave. It equals $1+r$ on a closed interval $[1,\lambda]$. |
+| `first_saving`, `threshold_chain` | The infimum $\rho_0$ of ratios with a saving lies in $[31/19,5/3]$. The limiting lower and upper ratios of $\alpha(m)$ lie between $\rho_0$ and $\lambda\le2$. |
+| `rounding`, `last_merge`, `examples`, `seven` | The span criterion determines when adjacent cuts cover a row. Applications include the last merge in a run schedule and exact finite costs. |
 
-## A proof by cases through 13/8
+## Proof outline
 
-The [complete manuscript](hand13/tape_merge_13_8.pdf) gives
+An adversary can promise privately that a particular list supplies the first or last key. The algorithm sees only the comparisons it has made. When adjacent subproblems share a pivot, private promises let the adversary combine their lower bounds without revealing the pivot's position.
 
-$$M(m,n)=m+n-1 \qquad (1\le m\le n,\quad 8n\le13m).$$
+A comparison can also stay inside a smaller problem as a public constraint. The induction keeps track of these constraints, the private endpoints and how many comparisons a bound falls short of $m+n-1$. Finite deductions handle short lists. For long lists the excess $19n-31m$ determines which cuts pay for both children.
 
-For $m\ge15$ the same argument allows $8n\le13m+4$. In particular $13/8>(1+\sqrt{5})/2$ since $13^2-13\cdot8-8^2=1$.
+| Argument | Lean |
+| --- | --- |
+| Comparison trees, tape merge and binary insertion | [Basic](TapeMerge/Basic.lean), [Threshold](TapeMerge/Threshold.lean) |
+| Private endpoints, shared cuts and public answers | [Split](TapeMerge/Split.lean), [Responses](TapeMerge/Responses.lean), [Rows](TapeMerge/Rows.lean) |
+| Finite deductions and induction on lengths | [Replay](TapeMerge/Replay.lean), [Band](TapeMerge/Band.lean), [Interior](TapeMerge/Interior.lean), [Main](TapeMerge/Main.lean) |
+| Savings, limits, exact trees and applications | [Consequences](TapeMerge/Consequences.lean), [Rate](TapeMerge/Rate.lean), [Nine](TapeMerge/Nine.lean), [Schedule](TapeMerge/Schedule.lean) |
 
-The 11-page induction uses two rounded cuts and 13 endpoint types. The 156-page appendix supplies the short arguments explicitly, including 210 replacement rows and 2,539 numbered deductions. The final ten pages reproduce the elementary results used in the induction. A computer found and checked the cases. The printed deductions can be checked on paper. The [guide](hand13/README.md) gives page ranges and an optional arithmetic check.
+The paper develops successive inductions through $8/5$, $13/8$ and $31/19$. Lean proves the stronger Appendix C estimates directly and derives the affine ranges from them. The [verification guide](docs/verification.md) explains how the finite proof terms and the separate arithmetic checks work.
 
-## Shorter hand proof through 8/5
+## Prior work
 
-**Theorem 1.** For all positive integers $m\le n$,
+[Murphy and Paull](https://doi.org/10.7282/T33200CN) used endpoint restrictions and a shared column. [Stockmeyer and Yao](https://doi.org/10.1137/0209006) proved optimality through $\lfloor3m/2\rfloor+1$. [Li, Sun and Zhang](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51) reached $38/25$ and studied the limits of an adversary that separates the queried keys. [Smith and Lang](https://rangevoting.net/WarrenSmithPages/homepage/mergepap.ps) gave a [tree at $(9,15)$](https://rangevoting.net/WarrenSmithPages/homepage/M.9.15.ps). That single saving bounds $\rho_0$ from above. It leaves the behavior of $\alpha(m)$ at large $m$ undecided.
 
-$$5n\le 8m+2 \quad\Longrightarrow\quad M(m,n)=m+n-1.$$
+[Prior work and search scope](docs/prior-work.md) · [Open questions](docs/results.md#open-questions)
 
-This increases the sufficient ratio from $38/25$ in [Li, Sun and Zhang, ISAAC 2016, Theorem 1](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51) to $8/5$. For example, lists of lengths 100 and 160 require 259 comparisons in the worst case.
+## Verification
 
-The proof uses six endpoint bounds up to symmetry. At a handful of queries, the adversary answers inside a small piece and keeps track of that public answer. One key example is that a merge of lengths 6 and 8 can still require 13 comparisons after the algorithm learns $A_5 < B_8$.
+Lean and Mathlib are pinned at `v4.37.0-rc2`. Run from the repository root. [Prerequisites and checks](docs/verification.md)
 
-**Corollary 5.** For $m\le n\le 13m/6$, write $S=m+n-1-M(m,n)$. When $5n-8m>2$, let $5n-8m=17h+r$ with $0\le r<17$. Then
+```sh
+lake exe cache get
+lake build
+bash scripts/check.sh
+lake env lean scripts/Audit.lean
+python3 scripts/check_sync.py
+lake env lake comparator --config=Palomar/comparator.json
+```
 
-$$S\le 2h+1+[r\ge13],\qquad M(m,2m)\ge\lceil47m/17\rceil-2.$$
+[Comparator configuration](Palomar/comparator.json) · [Palomar metadata](Palomar/formalization.yaml)
 
-The bracket is 1 when its condition holds and 0 otherwise. The bound at $2m$ holds for every positive $m$.
+## Layout
 
-Computer experiments helped discover the weights and cuts. The manuscript proves every required small case directly. It can be read independently of all code, data and companion papers.
+```text
+TapeMerge/  comparison trees, adversaries, finite deductions and asymptotic bounds
+Palomar/    Challenge, Solution, Comparator configuration and metadata
+docs/       manuscript, figures, result map, prior work and verification guide
+research/   companion proofs, search programs and arithmetic certificates
+scripts/    axiom audit, statement checks, tree search and certificate checks
+```
 
-## Extension by one key
+[Library entry point](TapeMerge.lean) · [Repository guide](docs/layout.md)
 
-[One more key in the tape merge bound](manuscript/one_more_key.pdf) gives $5n\le8m+3$ with $(9,15)$ excluded. This covers the full $31/19$ interval through $m=26$. The first pair it misses in that interval is $(27,44)$. A search supplied the cuts for the six short bounds. The supplement prints all 146 deductions so that they can be checked from the manuscripts alone.
+## Credits
 
-## Earlier reduction through 13/8
+The-Anh Vu-Le maintains the repository. [Credits](docs/CREDITS.md)
 
-[The seven-page reduction](manuscript/reduction.pdf) uses 13 endpoint types. For any fixed types and first length in the initial range, at most one second length needs checking. Two adjacent roundings handle the interior rows. The implication from 898 short score bounds to the unrestricted ratio $13/8$ is proved by hand. This earlier approach uses a computer to prove the short bounds. The new proof above bypasses that recurrence. [The recurrence and verification instructions](manuscript/README.md#additional-manuscripts) need no precomputed scores.
+## License
 
-## Earlier computer-assisted proof through 31/19
-
-The [longer proof](derivation/proof.pdf) and its [finite deductions](derivation/cases.pdf) give an earlier **computer-assisted** proof of the same ratio
-
-$$M(m,n)=m+n-1 \qquad (1\le m\le n\le 31m/19).$$
-
-Either of the ratios $13/8$ and $31/19$ would rule out the deterministic asymptotic for the optimality threshold formulated on pp. 51:2–51:3 of [Li, Sun and Zhang](https://doi.org/10.4230/LIPIcs.ISAAC.2016.51). The exact threshold remains undetermined here.
-
-Part I gives the induction for first length at least 37 on pages 6–10. Part II records the finite base, including 1,247 exceptional rows and 3,105 auxiliary states. The [verification guide](derivation/README.md) describes the checks and the page index. To rerun the arithmetic checks for this companion only, use the following command from the repository root.
-
-~~~sh
-python3 derivation/deduce.py
-~~~
-
-## Earlier versions and additional bounds
-
-- [Savings estimate through 77/36](hand/extension.pdf) and [verification instructions](hand/README.md). The computer-assisted bound is $S\le\max(0,\lceil8(19n-31m-5)/347\rceil)$ for $m\le n\le77m/36$. The constant 5 can be replaced by 11 for $m\ge16$.
-- [Compact proof through 31/19](paper/proof.pdf) and [table replay](paper/README.md).
-- [Original result through 13/8](paired/paired_merge.pdf) and [finite certificate](paired/README.md).
-
-These are research manuscripts. Independent review and Lean formalization remain open.
+[Apache-2.0](LICENSE).

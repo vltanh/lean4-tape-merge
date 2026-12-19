@@ -5,6 +5,6 @@
 *.log
 *.out
 __pycache__/
-/paired/check
-/paired/audit
-/paired/*.dat
+/research/paired/check
+/research/paired/audit
+/research/paired/*.dat

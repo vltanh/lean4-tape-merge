@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 304" role="img" aria-labelledby="title desc">
+  <title id="title">Sufficient endpoints with a first list of length 95</title>
+  <desc id="desc">At slopes 38/25, 8/5, 13/8 and 31/19 the respective bounds certify optimality through 144, 152, 154 and 155. A dashed line marks 95 times the golden ratio at about 153.71.</desc>
+  <rect width="960" height="304" rx="14" fill="#f5f8fa"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#183949" font-size="18">
+    <g font-size="14" font-weight="bold" letter-spacing="1.2" fill="#435d6a">
+      <text x="29" y="33">SUFFICIENT CONDITION</text>
+      <text x="282" y="33">SECOND LIST LENGTH  n</text>
+    </g>
+    <g text-anchor="end">
+      <text x="240" y="90">25n ≤ 38m</text>
+      <text x="240" y="139">5n ≤ 8m + 2</text>
+      <text x="240" y="188">8n ≤ 13m + 4</text>
+      <text x="240" y="237" font-weight="bold">19n ≤ 31m + 8</text>
+    </g>
+    <path d="M280 57V255 M368 57V255 M456 57V255 M544 57V255 M632 57V255 M720 57V255 M808 57V255 M896 57V255" stroke="#d6e1e7"/>
+    <path d="M280 84H368 M280 133H720 M280 182H808" stroke="#79a9ba" stroke-width="9"/>
+    <path d="M280 231H852" stroke="#007469" stroke-width="10"/>
+    <g fill="#285d73">
+      <circle cx="368" cy="84" r="7"/><circle cx="720" cy="133" r="7"/><circle cx="808" cy="182" r="7"/>
+      <text x="383" y="90">144</text><text x="735" y="139">152</text><text x="823" y="188">154</text>
+    </g>
+    <circle cx="852" cy="231" r="8" fill="#007469"/>
+    <text x="868" y="237" font-weight="bold" fill="#006259">155</text>
+    <path d="M795.38 49V255" stroke="#bd6018" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="795.38" text-anchor="middle" y="34" fill="#9a480b" font-weight="bold">95φ ≈ 153.71</text>
+    <path d="M280 255H896" stroke="#9aadb7"/>
+    <g font-size="15" text-anchor="middle" fill="#425e6d">
+      <text x="280" y="280">142</text><text x="368" y="280">144</text>
+      <text x="456" y="280">146</text><text x="544" y="280">148</text>
+      <text x="632" y="280">150</text><text x="720" y="280">152</text>
+      <text x="808" y="280">154</text><text x="896" y="280">156</text>
+    </g>
+  </g>
+</svg>
